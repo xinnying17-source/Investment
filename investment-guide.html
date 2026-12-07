@@ -497,8 +497,9 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .nstk{display:flex;flex-wrap:wrap;gap:6px}
 .stk{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface2);font-weight:600;white-space:nowrap}
 .stk small{color:var(--muted);font-weight:500}
-.artview{position:fixed;inset:0;z-index:58;background:var(--bg);overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
-.avbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.artview{position:fixed;inset:0;z-index:58;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+.avscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+.avbar{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
 .avbar .iconbtn{margin:0}
 .avbody{max-width:720px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
 .avbody h1{font-family:var(--body);font-weight:700;font-size:clamp(22px,5vw,28px);line-height:1.35}
@@ -516,6 +517,8 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .avsrc{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
 .avtl li{margin-bottom:6px}
 body.noscroll{overflow:hidden}
+/* home-screen app on notch / Dynamic Island iPhones: keep full-screen page headers clear of the status bar */
+@media (display-mode: standalone){.avbar{padding-top:max(calc(env(safe-area-inset-top,0px) + 8px),54px)}.drawer{padding-top:max(env(safe-area-inset-top,0px),46px)}}
 /* bookmarks & relearn */
 .chip .mk{font-size:12px;margin-left:2px}
 .chip:not(.marked) .mk{display:none}
@@ -2147,13 +2150,33 @@ function nGet(path){const c=window.APP_CONFIG;const k='q:'+path;const hit=newsCa
  const tok=window.SB?window.SB.auth.getSession().then(({data})=>data&&data.session&&data.session.access_token).catch(()=>null):Promise.resolve(null);
  return tok.then(t=>fetch(c.SUPABASE_URL+'/rest/v1/'+path,{headers:Object.assign({apikey:c.SUPABASE_ANON_KEY},t?{Authorization:'Bearer '+t}:{})})).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{newsCache[k]={t:Date.now(),d};return d;});}
 const dayStr=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+// ===== Back navigation for full-screen pages (article, lesson): system back, back button and iPhone-style edge swipe
+const NAV=[];
+function navPush(st){try{history.pushState({ig:st},'');}catch(e){}NAV.push(st);}
+function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform='';}document.body.classList.remove('noscroll');}
+let skipPop=0;
+function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
+ if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
+function navBack(kind){if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')openArticle(prev.id,true);else closeArt();}else closeCard();}
+window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
+ if(top.k==='art'){if(prev&&prev.k==='art')openArticle(prev.id,true);else closeArt();}
+ else if(top.k==='card')closeCard(true);});
+const isStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swipe back (handled through history), so only in the home-screen app
+ let x0=null,y0=0,dx=0,t0=0,horiz=null;
+ el.addEventListener('touchstart',e=>{if(!isStandalone()||e.touches.length!==1)return;const t=e.touches[0];if(t.clientX>30){x0=null;return;}x0=t.clientX;y0=t.clientY;dx=0;t0=Date.now();horiz=null;el.style.transition='none';},{passive:true});
+ el.addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0];dx=Math.max(0,t.clientX-x0);const dy=Math.abs(t.clientY-y0);
+  if(horiz==null&&(dx>8||dy>8))horiz=dx>dy;if(!horiz)return;e.preventDefault();el.style.transform='translateX('+dx+'px)';},{passive:false});
+ el.addEventListener('touchend',()=>{if(x0==null)return;const fast=dx>40&&Date.now()-t0<250;el.style.transition='transform .2s ease';
+  if(horiz&&(dx>innerWidth*0.3||fast)){el.style.transform='translateX(100%)';setTimeout(()=>{el.style.transition='';onBack();},190);}else{el.style.transform='';setTimeout(()=>{el.style.transition='';},210);}x0=null;})
+ el.addEventListener('touchcancel',()=>{if(x0==null)return;x0=null;el.style.transition='transform .2s ease';el.style.transform='';setTimeout(()=>{el.style.transition='';},210);});}
 const SEFF={up:'🟢',down:'🔴',mixed:'🟠',watch:'🟡'};
 function artText(it,lang){let a=it['article_'+lang]||it.article_zh||it.article_en;try{a=typeof a==='string'?JSON.parse(a):a;}catch(e){a=[];}return Array.isArray(a)?a:[];}
-function openArticle(id){let v=$('#artView');if(!v){v=document.createElement('div');v.id='artView';v.className='artview';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');document.body.appendChild(v);}
+function openArticle(id,fromHist){let v=$('#artView');if(!v){v=document.createElement('div');v.id='artView';v.className='artview';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');document.body.appendChild(v);edgeSwipe(v,()=>navBack('art'));}
  const show=it=>{window._nItems[it.id]=it;const lang=isEN()?'en':'zh',L=(f)=>it[f+'_'+lang]||it[f+'_zh']||it[f+'_en']||'';const srcs=it.sources||[];const multi=srcs.length>1;
   const ind=((NEWS_I[it.country]||[]).find(i=>i[0]===it.industry)||['','📰','','']);
   const paras=artText(it,lang).map(p=>'<p>'+p.map(l=>esc(l.t)+(multi&&l.src?'<sup>'+l.src.map(n=>n+1).join(',')+'</sup>':'')).join(isEN()?' ':'')+'</p>').join('');
-  v.innerHTML='<div class="avbar"><button class="iconbtn" id="avBack" aria-label="'+tr('返回','Back')+'">←</button><span>'+ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||'')+'</span></div><div class="avbody">'+
+  v.innerHTML='<div class="avbar"><button class="iconbtn" id="avBack" aria-label="'+tr('返回','Back')+'">←</button><span>'+ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||'')+'</span></div><div class="avscroll" id="avScroll"><div class="avbody">'+
    '<h1>'+esc(L('title'))+'</h1>'+(isEN()||!it.title_en?'':'<p class="aven">'+esc(it.title_en)+'</p>')+
    (L('summary')?'<p class="avlead">'+esc(L('summary'))+'</p>':'')+
    ((it.points||[]).length?'<div class="avbox"><h3>🔢 '+tr('关键事实与数字','Key facts & numbers')+'</h3><ul>'+it.points.map(p=>'<li>'+esc(isEN()?p.en:p.zh)+'</li>').join('')+'</ul></div>':'')+
@@ -2162,9 +2185,10 @@ function openArticle(id){let v=$('#artView');if(!v){v=document.createElement('di
    ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><b class="stk '+x.effect+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small></b><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'</div>':'')+
    '<div id="avRel"></div>'+
    '<div class="avbox"><h3>🔗 '+tr('来源','Sources')+'</h3><ol class="avsrc">'+(srcs.length?srcs:[{outlet:it.source,title:it.title_en,url:it.url}]).map(x=>'<li>'+esc(x.outlet||'')+' — <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' ↗</a></li>').join('')+'</ol></div>'+
-   '<p class="note">'+tr('这篇由 AI 读完原文后用中文写成，每一句都标明出处并由程序核对过数字，没有出处的内容已删除。「这代表什么」是 AI 的分析，不是事实，也不是投资建议。','Written by AI after reading the original article(s); every sentence cites its source and numbers were checked by a program; anything without a source was removed. “What it means” is AI analysis, not fact and not investment advice.')+'</p></div>';
-  v.hidden=false;document.body.classList.add('noscroll');v.scrollTop=0;
-  $('#avBack').onclick=()=>{v.hidden=true;document.body.classList.remove('noscroll');};
+   '<p class="note">'+tr('这篇由 AI 读完原文后用中文写成，每一句都标明出处并由程序核对过数字，没有出处的内容已删除。「这代表什么」是 AI 的分析，不是事实，也不是投资建议。','Written by AI after reading the original article(s); every sentence cites its source and numbers were checked by a program; anything without a source was removed. “What it means” is AI analysis, not fact and not investment advice.')+'</p></div></div>';
+  const wasOpen=!v.hidden;v.hidden=false;v.style.transform='';document.body.classList.add('noscroll');$('#avScroll').scrollTop=0;
+  if(!wasOpen||!fromHist)navPush({k:'art',id:it.id});
+  $('#avBack').onclick=()=>navBack('art');
   const rel=(it.related||[]).filter(Boolean);
   if(rel.length)nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&id=in.('+rel.join(',')+')&order=day.desc').then(rs=>{const el=$('#avRel');if(!el||!rs.length)return;
    el.innerHTML='<div class="avbox"><h3>🧵 '+tr('来龙去脉（相关旧闻）','The backstory (related earlier news)')+'</h3><ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a><br><span class="note">'+esc(isEN()?(r.summary_en||''):(r.summary_zh||r.summary_en||''))+'</span></li>').join('')+'</ol></div>';
@@ -2581,7 +2605,8 @@ let cur=null, lastTab='intro';
 function markViewed(id,t){const v=S.viewed[id]||(S.viewed[id]={});if(!v[t]){v[t]=1;save();updateProgress();const b=document.querySelector('.ltab[data-t="'+t+'"]');if(b&&!b.querySelector('.seen'))b.insertAdjacentHTML('beforeend','<span class="seen">✓</span>');}}
 function openCard(id){
   cur=id; const c=byId[id], b=c[1], v=cv(c);
-  const dr=$('#drawer'); dr.className='drawer on b-'+b; $('#scrim').classList.add('on');
+  const dr=$('#drawer'); const wasOn=dr.classList.contains('on'); dr.className='drawer on b-'+b; dr.style.transform=''; $('#scrim').classList.add('on');
+  if(!wasOn)navPush({k:'card'}); if(!dr._swipe){dr._swipe=1;edgeSwipe(dr,()=>closeCard());}
   const list=inBranch(b), i=list.indexOf(c);
   $('#dTag').textContent=BR[b].ico+' '+brN(b); $('#dPos').textContent=(i+1)+' / '+list.length;
   const scene=v.pic.map((f,j)=>(j?'<span class="arrow" aria-hidden="true">→</span>':'')+'<div class="frame"><span class="pe">'+f[0]+'</span><span class="pl">'+esc(f[1])+'</span></div>').join('');
@@ -2622,7 +2647,7 @@ function openCard(id){
 }
 function setKnowBtn(){const sh=$('#aiSheet');if(sh)sh.hidden=true;const ak=$('#dAsk span');if(ak)ak.textContent=tr('问AI','Ask AI');const k=!!S.known[cur]; const b=$('#dKnow'); b.textContent=k?tr('🔁 还不熟悉，重新学','🔁 Not sure, relearn'):(relearning(cur)?tr('🔁 重学中 · 学完按这里','🔁 Relearning · tap when done'):tr('我懂了','Got it')); b.classList.toggle('relearn',k); b.classList.remove('done');
   const m=$('#dMark');if(m){const on=isMarked(cur);m.textContent=on?'⭐':'☆';m.setAttribute('aria-pressed',on);m.setAttribute('aria-label',on?tr('取消重点','Remove bookmark'):tr('标记为重点','Bookmark this topic'));m.classList.toggle('on',on);}}
-function closeCard(){$('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); const ch=document.querySelector('.chip[data-id="'+cur+'"]'); if(ch) ch.focus();}
+function closeCard(fromHist){if(!fromHist)navDrop('card');const dr0=$('#drawer');dr0.style.transform='';$('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); const ch=document.querySelector('.chip[data-id="'+cur+'"]'); if(ch) ch.focus();}
 function step(dir){lastTab='intro';const c=byId[cur], l=inBranch(c[1]); let i=l.indexOf(c)+dir; if(i<0||i>=l.length){const bi=(ORDER.indexOf(c[1])+dir+ORDER.length)%ORDER.length; const nl=inBranch(ORDER[bi]); openCard((dir>0?nl[0]:nl[nl.length-1])[0]);} else openCard(l[i][0]);}
 $('#dClose').onclick=closeCard; $('#scrim').onclick=closeCard;
 $('#dPrev').onclick=()=>step(-1); $('#dNext').onclick=()=>step(1);
