@@ -8,7 +8,7 @@
   --bg:#EEF3F1; --surface:#FFFFFF; --surface2:#F6F9F8; --ink:#17302A; --muted:#5A6D68; --line:#D3DEDA;
   --accent:#0D7A63; --accent-ink:#FFFFFF; --good:#13804F; --bad:#B42318; --warn-bg:#FFF4E5; --warn-ink:#8A4B00;
   --b-base:#2F68C8; --b-tools:#0E8565; --b-talk:#C24A0C; --b-analyze:#7442D6; --b-safe:#BE1F48;
-  --b-money:#A8670A;--b-money-soft:#FBF0DC;--b-base-soft:#E6EEFB; --b-tools-soft:#E2F4EE; --b-talk-soft:#FDEEE4; --b-analyze-soft:#EFE8FC; --b-safe-soft:#FCE7EC;
+  --b-money:#A8670A;--b-money-soft:#FBF0DC;--b-chart:#0A7489;--b-chart-soft:#DDF1F5;--b-base-soft:#E6EEFB; --b-tools-soft:#E2F4EE; --b-talk-soft:#FDEEE4; --b-analyze-soft:#EFE8FC; --b-safe-soft:#FCE7EC;
   --display:"ZCOOL KuaiLe","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
   --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --shadow:0 10px 30px rgba(23,48,42,.12);
@@ -18,7 +18,7 @@
   --bg:#0F1A17; --surface:#16241F; --surface2:#1B2C27; --ink:#E4EFEB; --muted:#9DB2AB; --line:#2B403A;
   --accent:#3CC4A0; --accent-ink:#06231B; --good:#4ADE94; --bad:#FF8A80; --warn-bg:#3A2A12; --warn-ink:#FFCB80;
   --b-base:#7EA8F5; --b-tools:#4FD1A5; --b-talk:#F59A62; --b-analyze:#B596FA; --b-safe:#F67A9A;
-  --b-money:#F2B950;--b-money-soft:#3A2C12;--b-base-soft:#1B2840; --b-tools-soft:#123228; --b-talk-soft:#3A2416; --b-analyze-soft:#28203F; --b-safe-soft:#3B1A24;
+  --b-money:#F2B950;--b-money-soft:#3A2C12;--b-chart:#5DD3DE;--b-chart-soft:#12313A;--b-base-soft:#1B2840; --b-tools-soft:#123228; --b-talk-soft:#3A2416; --b-analyze-soft:#28203F; --b-safe-soft:#3B1A24;
   --shadow:0 10px 30px rgba(0,0,0,.45);
  --s0:#7D918B; --s1:#86AEF7; --s2:#4FD1A5; --s3:#5F8EE8; --s4:#F0AE58; --s5:#B596FA; --s6:#A5CF5A; --s7:#F59A62; --s8:#5DD3DE; --s9:#F67A9A; --s10:#E5C85A;
  color-scheme:dark}}
@@ -26,7 +26,7 @@
   --bg:#0F1A17; --surface:#16241F; --surface2:#1B2C27; --ink:#E4EFEB; --muted:#9DB2AB; --line:#2B403A;
   --accent:#3CC4A0; --accent-ink:#06231B; --good:#4ADE94; --bad:#FF8A80; --warn-bg:#3A2A12; --warn-ink:#FFCB80;
   --b-base:#7EA8F5; --b-tools:#4FD1A5; --b-talk:#F59A62; --b-analyze:#B596FA; --b-safe:#F67A9A;
-  --b-money:#F2B950;--b-money-soft:#3A2C12;--b-base-soft:#1B2840; --b-tools-soft:#123228; --b-talk-soft:#3A2416; --b-analyze-soft:#28203F; --b-safe-soft:#3B1A24;
+  --b-money:#F2B950;--b-money-soft:#3A2C12;--b-chart:#5DD3DE;--b-chart-soft:#12313A;--b-base-soft:#1B2840; --b-tools-soft:#123228; --b-talk-soft:#3A2416; --b-analyze-soft:#28203F; --b-safe-soft:#3B1A24;
   --shadow:0 10px 30px rgba(0,0,0,.45);
  --s0:#7D918B; --s1:#86AEF7; --s2:#4FD1A5; --s3:#5F8EE8; --s4:#F0AE58; --s5:#B596FA; --s6:#A5CF5A; --s7:#F59A62; --s8:#5DD3DE; --s9:#F67A9A; --s10:#E5C85A;
  color-scheme:dark}
@@ -60,7 +60,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* mind map */
 .map{position:relative;display:grid;gap:28px 40px;grid-template-columns:1fr minmax(180px,220px) 1fr;
-  grid-template-areas:"base center tools" "analyze center safe" "money money money" "talk talk talk"}
+  grid-template-areas:"base center tools" "analyze center safe" "money money money" "talk talk talk" "chart chart chart"}
 .map svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .center{grid-area:center;align-self:center;justify-self:center;width:190px;height:190px;border-radius:50%;
   background:var(--ink);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;position:relative;z-index:1;box-shadow:var(--shadow)}
@@ -69,7 +69,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .center small{opacity:.75;font-size:12px}
 .cluster{position:relative;z-index:1;background:var(--surface);border:2px solid var(--c);border-radius:20px;padding:14px;min-width:0}
 .cluster[data-b="base"]{grid-area:base}.cluster[data-b="tools"]{grid-area:tools}.cluster[data-b="talk"]{grid-area:talk}
-.cluster[data-b="analyze"]{grid-area:analyze}.cluster[data-b="money"]{grid-area:money}.cluster[data-b="safe"]{grid-area:safe}
+.cluster[data-b="analyze"]{grid-area:analyze}.cluster[data-b="chart"]{grid-area:chart}.cluster[data-b="money"]{grid-area:money}.cluster[data-b="safe"]{grid-area:safe}
 .chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .chead .ico{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px;flex:none}
 .chead h3{color:var(--c);font-size:21px}
@@ -82,10 +82,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chip.known{background:var(--soft);border-color:var(--c)}
 .chip.known::after{content:"✓";color:var(--c);font-weight:700}
 .b-base{--c:var(--b-base);--soft:var(--b-base-soft)}.b-tools{--c:var(--b-tools);--soft:var(--b-tools-soft)}
-.b-money{--c:var(--b-money);--soft:var(--b-money-soft)}
+.b-money{--c:var(--b-money);--soft:var(--b-money-soft)}.b-chart{--c:var(--b-chart);--soft:var(--b-chart-soft)}
 .b-talk{--c:var(--b-talk);--soft:var(--b-talk-soft)}.b-analyze{--c:var(--b-analyze);--soft:var(--b-analyze-soft)}.b-safe{--c:var(--b-safe);--soft:var(--b-safe-soft)}
 @media (max-width:820px){
-  .map{grid-template-columns:1fr;grid-template-areas:"center" "money" "base" "tools" "talk" "analyze" "safe";gap:22px}
+  .map{grid-template-columns:1fr;grid-template-areas:"center" "money" "base" "tools" "talk" "chart" "analyze" "safe";gap:22px}
   .center{width:160px;height:160px}
 }
 
@@ -142,6 +142,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ctag.R{background:var(--b-base-soft);color:var(--b-base)}.ctag.K{background:var(--b-tools-soft);color:var(--b-tools)}.ctag.S{background:var(--b-analyze-soft);color:var(--b-analyze)}
 .cbox{background:var(--surface2);border-radius:12px;padding:8px 6px 6px;overflow-x:auto}
 svg.chart{width:100%;min-width:420px;max-width:760px;margin:0 auto;height:auto;display:block;font-family:var(--body)}
+svg.chart.fit{min-width:0;max-width:520px}
 svg.chart .grid{stroke:var(--line);stroke-width:1}
 svg.chart .axis0{stroke:var(--muted);stroke-width:1.5}
 svg.chart .tick{fill:var(--muted);font-size:13px}
@@ -892,9 +893,10 @@ const BR = {
   analyze:{name:'分析方法',ico:'🔍',why:'怎么判断好不好、贵不贵？'},
   safe:{name:'避坑心法',ico:'🛡️',why:'怎样不亏大钱、不被骗？'},
   talk:{name:'市场话术',ico:'💬',why:'听懂别人在说什么'},
-  money:{name:'钱的基本功',ico:'🪙',why:'先管好钱，再去投资'}
+  money:{name:'钱的基本功',ico:'🪙',why:'先管好钱，再去投资'},
+  chart:{name:'看懂行情',ico:'📊',why:'看懂交易平台上的图、数字和用词'}
 };
-const ORDER = ['money','base','tools','talk','analyze','safe'];
+const ORDER = ['money','base','tools','talk','chart','analyze','safe'];
 // [id, branch, emoji, title, en, oneLiner, pic[[emoji,label]], example, trap, quiz[q, opts, answerIdx, why]]
 const C = [
 ['inflation','base','🍜','通胀','Inflation','东西越来越贵，同样的 RM100 能买到的东西越来越少。',
@@ -1125,7 +1127,47 @@ const C = [
  [['💳','借钱'],['🔍','放大镜'],['💥','亏损也被放大']],
  '用自己的 RM1 万 + 借来的 RM1 万买股，股价跌 30%（亏 RM6,000），你自己的钱就亏了 60%，还要付利息。',
  '「这次很有把握，借一点没关系。」',
- ['自有 RM1 万 + 借 RM1 万，股价跌 30%，你自己的钱亏了？',['30%','60%','15%'],1,'RM2 万 × 30% = RM6,000，对你自己的 RM1 万来说就是 60%。']]
+ ['自有 RM1 万 + 借 RM1 万，股价跌 30%，你自己的钱亏了？',['30%','60%','15%'],1,'RM2 万 × 30% = RM6,000，对你自己的 RM1 万来说就是 60%。']],
+['kline','chart','🕯️','K 线（蜡烛图）','Candlestick (K-line)','一根 K 线 = 一段时间里的四个价钱：开盘、最高、最低、收盘。',
+ [['🟩','收盘 > 开盘：上涨'],['🟥','收盘 < 开盘：下跌'],['📏','细线 = 最高到最低']],
+ '阿明面包店今天开盘 RM2.00，最高 RM2.15，最低 RM1.96，收盘 RM2.10。收盘比开盘高，所以是一根绿色（上涨）K 线：粗的实体从 2.00 到 2.10，上面的细线到 2.15，下面的细线到 1.96。',
+ '颜色各地不同：马来西亚、美国、香港的平台通常绿涨红跌；中国内地和台湾是红涨绿跌。先看清楚平台的设定，别看反了。',
+ ['开盘 RM1.50、收盘 RM1.40，这根 K 线是？',['上涨 K 线','下跌 K 线','看不出来'],1,'收盘比开盘低，就是下跌 K 线（马来西亚的平台通常显示红色）。']],
+['pctchg','chart','📈','涨跌与涨幅','Change & % change','涨跌 = 现价 − 昨天收盘价；涨幅 = 涨跌 ÷ 昨天收盘价。',
+ [['📌','以「昨收」为准'],['➕','+0.10 = 涨 10 仙'],['％','+5% = 涨幅']],
+ '阿明面包店昨天收盘 RM2.00，今天 RM2.10。平台会显示「+0.10（+5.00%）」或「▲0.10 5.00%」：0.10 是涨了多少钱，5% 是 0.10 ÷ 2.00。',
+ '百分比要连同起点一起看：RM0.10 的仙股涨 1 仙就是 +10%，看起来很厉害，其实只是最小的一跳。',
+ ['昨收 RM4.00，现在 RM3.80，涨跌和涨幅是？',['−0.20（−5%）','−0.20（−20%）','+0.20（+5%）'],0,'3.80 − 4.00 = −0.20；−0.20 ÷ 4.00 = −5%。']],
+['quote','chart','🧾','报价页用词','Quote page terms','报价页上那些英文缩写，就是这只股票的「身份证 + 今天的成绩单 + 估值」。',
+ [['🆔','代码与名称'],['📋','今天的价钱和成交'],['🏷️','估值数字']],
+ '在平台上查 Maybank：Bursa 代码是 1155（在 Yahoo Finance 等国际网站写成 1155.KL）。报价页会列出 Open（开盘）、High / Low（最高 / 最低）、Prev Close（昨收）、Volume（成交量）、Mkt Cap（市值）、P/E（市盈率）、Div Yield（股息率）等。',
+ 'P/E、股息率这些数字，不同网站的算法和更新时间不同，常常对不上；做重要决定前，要回去看公司公告和财报。',
+ ['Prev Close 是什么意思？',['今天开盘价','前一个交易日的收盘价','52 周最高价'],1,'Previous Close = 上一个交易日的收盘价，也是计算当天涨跌的基准。']],
+['vol','chart','📊','成交量','Volume','成交量 = 这段时间里换手的股数。价格告诉你「往哪里走」，成交量告诉你「多少人一起走」。',
+ [['📊','K 线图下方的柱子'],['👥','越高 = 越多人买卖'],['🔍','放量 / 缩量']],
+ '阿明面包店平时一天成交约 2 万股。某天公布好业绩，股价涨 8%，成交量放大到 15 万股：很多人认同这个上涨。如果同样涨 8%，却只成交 5 千股，可能只是少数人推上去的。',
+ '成交量突然暴增、却找不到任何新闻或公告，可能有人在炒作；查一查 Bursa 有没有发出 UMA（异常交易询问）。',
+ ['股价创新高，但成交量比平时少很多，通常代表？',['上涨很有力','上涨力量可能不足','公司要派股息'],1,'很少人参与的上涨，比较容易失败。']],
+['ma','chart','〰️','移动平均线（MA）','Moving average (MA)','MA20 = 最近 20 天收盘价的平均。每天算一次，连起来就是一条平滑的趋势线。',
+ [['〰️','把价格的上下抖动抹平'],['⬆️','价在线上：偏强'],['⬇️','价在线下：偏弱']],
+ '阿明面包店最近 5 天收盘：2.00、2.02、2.04、2.06、2.08，MA5 = 10.20 ÷ 5 = RM2.04。今天收 2.08，在 MA5 之上，短期偏强。',
+ '均线是用「过去」的价格算出来的，一定比价格慢半拍；它不能预测未来，在上上下下的横盘里还会不停发出假信号。',
+ ['最近 4 天收盘 1.00、1.10、1.20、1.30，MA4 是？',['1.15','1.30','4.60'],0,'(1.00 + 1.10 + 1.20 + 1.30) ÷ 4 = 4.60 ÷ 4 = 1.15。']],
+['timeframe','chart','🗓️','时间周期与图表类型','Timeframes & chart types','同一只股，切换 1D、1M、1Y、5Y，看到的「故事」可以完全不同。',
+ [['⏱️','1D / 5D：短期'],['📅','1M–1Y：中期'],['🗓️','5Y / Max：长期']],
+ '阿明面包店这个月跌了 8%（1M 图往下），但切到 5Y，它 5 年来从 RM1.20 涨到 RM2.10，涨了 75%。长期投资者应该多看长周期，少被一天、一个月的颜色影响。',
+ '只看短周期很容易被情绪带着走；而挑特定的起点和终点，也能让同一只股「看起来」大涨或大跌。看别人贴的图，先看时间范围。',
+ ['你打算持有 10 年，最该常看哪种图？',['1 分钟 K 线','1 天','1 年 / 5 年'],2,'看和你的持有时间相配的周期。']],
+['orderbook','chart','📋','买卖盘与下单','Order book & orders','买卖盘是一张排队表：一边是想买的人出的价（Bid），一边是想卖的人要的价（Ask）。',
+ [['🙋','Bid：买方出价'],['🏷️','Ask / Offer：卖方要价'],['↔️','两者之差：价差']],
+ '阿明面包店的买卖盘：最高买价 RM2.09，有 50 手在排；最低卖价 RM2.10，有 30 手。你用 RM2.10 下买单，会马上和卖方成交；用 RM2.08 挂单，就要排队，等有人愿意用 2.08 卖给你。',
+ '冷门股的价差可能很大（例如买价 0.50、卖价 0.55）：用 0.55 买进后马上用 0.50 卖出，一来一回就先亏约 9%。下单前看一眼价差和排队数量。',
+ ['Bid 1.00，Ask 1.02，你想马上买到，应该用？',['RM1.00 挂单','RM1.02 下单','RM0.98 挂单'],1,'要马上成交，就要接受卖方的要价（Ask）。']],
+['tags','chart','🏷️','平台符号与标记','Platform symbols & tags','股票名称旁边的小字母和符号，常常在提醒你重要的事。',
+ [['▲▼','比昨收涨 / 跌'],['[S]','伊斯兰教法认可'],['⚠️','PN17 / UMA']],
+ '在马股平台上，你可能看到「MAYBANK [S]」：[S] 表示它在证监会的伊斯兰教法认可名单上。股价旁的 ▲ 代表比昨收涨、▼ 代表跌；看到 PN17 要特别小心，那是财务陷入困难的公司。',
+ '有些平台把凭单（warrant）和母股放在一起，名称只差后面几个字母（例如 -WA、-WB）。凭单的价格波动比母股大很多，而且有到期日，别买错。',
+ ['看到某公司被列为 PN17，代表？',['公司赚很多钱','公司财务出现问题，需要提出重组计划','公司要派特别股息'],1,'PN17 是 Bursa 主板对财务困难公司的标记；ACE 市场对应的是 GN3。']],
 ];
 // ===== New branch: money basics & Malaysian tools =====
 C.push(
@@ -1181,6 +1223,33 @@ const KLCI_X=['1996','97','98','99','2000','01','02','03','04','05','06','07','0
 const KLCI_V=[1237,594,586,812,680,696,646,794,908,899,1096,1445,877,1273,1519,1531,1689,1867,1761,1693,1642,1797,1691,1589,1627,1568,1495,1455,1642];
 const OPR={k:'line',step:1,x:['2019.5','2020.1','2020.3','2020.5','2020.7','2022.5','2022.7','2022.9','2022.11','2023.5','2025.7'],s:[['OPR',[3.00,2.75,2.50,2.00,1.75,2.00,2.25,2.50,2.75,3.00,2.75],B1]],u:'%',m:[[4,'疫情：降到历史低点 1.75%'],[9,'加回 3.00%'],[10,'2025 年 7 月降至 2.75%']],src:'国家银行 BNM 历次 OPR 调整（按公布顺序排列，横轴间距不代表时间长短）'};
 const EXTRA={
+kline:{deep:['实体（粗的部分）：开盘到收盘之间。实体越长，那段时间买方或卖方越占上风。','影线（细线）：上影线顶端 = 最高价，下影线底端 = 最低价。长上影线 = 曾经涨上去、但被卖回来；长下影线 = 曾经跌下去、但被买回来。','十字星（Doji）：开盘 ≈ 收盘，实体很小，代表买卖双方打成平手，方向未明。','一根 K 线可以代表 1 分钟、1 天、1 周或 1 个月，看你选的时间周期。最常用的是日 K（一天一根）。','单独一根 K 线说明不了什么，要连同前后走势和成交量一起看。'],
+ cases:[{tag:'S',t:'一根 K 线怎么看',c:{k:'anatomy'},x:'左边：收盘比开盘高，是上涨 K 线；右边：收盘比开盘低，是下跌 K 线。粗的实体是开盘到收盘，上下的细线是当天最高和最低价。',l:'先学会读一根，再看很多根连起来的走势。'},
+ {tag:'S',t:'五种常见的 K 线形态（模拟）',c:{k:'ohlc',d:[[2.00,2.13,1.99,2.12],[2.00,2.20,1.99,2.03],[2.03,2.05,1.86,2.02],[2.00,2.06,1.94,2.00],[2.12,2.13,1.99,2.00]],x:['大阳线','长上影线','长下影线','十字星','大阴线']},x:'大阳线：开低收高，买方强。长上影线：盘中冲高，但收盘被卖回，上方有卖压。长下影线：盘中急跌，但被买回，下方有人接。十字星：开收几乎一样，多空僵持。大阴线：开高收低，卖方强。',l:'形态只是线索，不是保证；一定要配合趋势和成交量一起看。'}],
+ drills:[['K 线：开 3.00，高 3.30，低 2.98，收 3.02。','收盘比开盘高，是上涨 K 线，但实体很小、上影线很长：盘中冲到 3.30 后被卖回，上方有卖压。'],['你用一个中国内地的平台看马股，看到一片红色。','先确认颜色设定：中国内地平台的红色代表上涨。']]},
+pctchg:{deep:['当天涨跌的基准是「昨收」（前一个交易日收盘价），不是今天的开盘价。所以 K 线可能是红色（收盘 < 开盘），当天涨跌却是正数（收盘 > 昨收）。','不同时段的涨幅：1D（1 天）、5D、1M、YTD（今年以来，从去年最后一个交易日算起）、1Y。时段不同，同一只股可以一个正、一个负。','涨和跌不对称：跌 50% 后，要涨 100% 才回本。','52 周高 / 低（52W High / Low）：过去一年最高和最低价。离 52 周高很远不代表便宜，要找出它跌的原因。','百分点 vs 百分比：利率从 3% 升到 3.5%，是升了 0.5 个百分点，也等于升了约 16.7%（0.5 ÷ 3）。新闻常把两者混着用。'],
+ cases:[{tag:'K',t:'K 线颜色 vs 当天涨跌：为什么红色 K 线也可以是「涨」？（模拟）',c:{k:'table',h:['','昨收','今天开盘','今天收盘','K 线颜色','当天涨跌'],r:[['阿明面包店','2.00','2.20','2.10','红（收盘 < 开盘）','+0.10（+5%）']]},x:'今天高开到 2.20，之后被卖回到 2.10。和今天开盘比是跌（所以 K 线是红色），和昨收 2.00 比却还涨了 5%。',l:'平台上的「+5%」是和昨收比；K 线颜色是和当天开盘比。'},
+ {tag:'K',t:'跌了多少，要涨多少才回本',c:{k:'bar',x:['跌 10%','跌 25%','跌 50%','跌 75%'],s:[['需要涨',[11,33,100,300],RD]],u:'%'},x:'跌 10% 要涨约 11%；跌 25% 要涨约 33%；跌 50% 要涨 100%；跌 75% 要涨 300%。',l:'看到「跌 50%」，要知道它得翻倍才回到原点。'}],
+ drills:[['平台显示：RM1.23 ▼0.04（−3.15%）。','比昨收跌了 4 仙；昨收是 1.27，0.04 ÷ 1.27 ≈ 3.15%。'],['朋友说「这只股今年涨了 200%」，股价从 RM0.05 到 RM0.15。','只涨了 10 仙，但是 3 倍。仙股流动性低、波动大，百分比很容易显得夸张。']]},
+quote:{deep:['价钱类：Last / Price（最新成交价）、Open（开盘）、High / Low（今天最高 / 最低）、Prev Close（昨收）、Day Range（今天的价格区间）、52W Range（52 周区间）。','交易类：Volume（成交股数）、Value / Turnover（成交金额）、Bid / Ask（买价 / 卖价）、Lot（手）：Bursa 一手 = 100 股。','估值类：Mkt Cap（市值 = 股价 × 总股数）、EPS（每股盈利）、P/E（市盈率）、Div Yield（股息率）、NTA / NAV（每股净资产）、P/B（股价 ÷ 每股净资产）。','Bursa 的最小价格跳动（tick）：RM1 以下是 0.5 仙；RM1–9.99 是 1 仙；RM10–99.98 是 2 仙；RM100 以上是 10 仙。所以 RM0.50 的股，跳一格就是 1%。','TTM / FY：TTM = 过去 12 个月；FY = 财政年。估值数字旁常有这些标注，先看清楚是哪段时间的数据。'],
+ cases:[{tag:'S',t:'一个报价页长什么样（阿明面包店，模拟数据）',c:{k:'table',h:['项目','数值','白话'],r:[['Last','2.10','最新成交价'],['Change','+0.10（+5.00%）','比昨收涨 10 仙'],['Open / Prev Close','2.02 / 2.00','今天开盘 / 昨天收盘'],['Day Range','1.98 – 2.15','今天最低到最高'],['52W Range','1.60 – 2.40','过去一年最低到最高'],['Volume','25,000','今天成交 2.5 万股（250 手）'],['Mkt Cap','RM2.10M','2.10 × 100 万股'],['P/E (TTM)','10.5','2.10 ÷ 每股年赚 0.20'],['Div Yield','4.8%','每股股息 0.10 ÷ 2.10']]},x:'每一行都能拆成白话。看报价页时，先看 Last 和 Change（今天怎样），再看 52W Range（在一年里的位置），最后看估值数字（贵不贵）。',l:'看不懂的缩写，先分清它是「价钱」「交易」还是「估值」类，就容易理解。'}],
+ drills:[['平台显示 Volume 3,500,000，这只股在 Bursa 交易。','成交 350 万股 = 35,000 手（一手 100 股）。'],['一只股 RM0.30，你想挂 RM0.305 买。','可以，RM1 以下的 tick 是 0.5 仙。但 RM1.50 的股就不能挂 1.505，因为那个价位的 tick 是 1 仙。']]},
+vol:{deep:['成交量柱一般在 K 线图下方，颜色跟那根 K 线一样（涨绿跌红）。','放量：成交量明显比平常大；缩量：明显比平常小。比较的基准常用最近 20 天的平均成交量。','量价配合：涨时放量、跌时缩量，通常被视为健康的上升；下跌时放量要小心，代表很多人急着卖。','成交量 vs 成交额：成交量是股数，成交额是金额（RM）。仙股的成交量常常很大，但金额可能很小。','流动性：成交量太低的股票，想卖时可能卖不出去，或者要压低价钱才卖得掉。'],
+ cases:[{tag:'S',t:'放量上涨、缩量上涨、放量下跌（模拟）',c:{k:'ohlc',vol:true,d:[[2.00,2.03,1.98,2.01,20],[2.01,2.04,1.99,2.02,18],[2.02,2.05,2.00,2.03,22],[2.03,2.05,2.01,2.02,19],[2.02,2.18,2.02,2.16,150],[2.16,2.22,2.14,2.20,90],[2.20,2.26,2.18,2.24,60],[2.24,2.30,2.23,2.29,8],[2.29,2.33,2.28,2.32,6],[2.32,2.34,2.20,2.21,70]],x:['1','2','3','4','5','6','7','8','9','10'],m:[[4,'好业绩：放量大涨'],[8,'缩量上涨'],[9,'放量下跌']]},x:'第 5 天公布好业绩，成交量是平常的 7 倍多，股价大涨。第 8、9 天继续涨，但成交量很小，力量变弱；第 10 天放量下跌，很多人趁高卖出。',l:'看涨跌时，顺便看看下面的成交量柱。'}],
+ drills:[['某小型股一年都没有消息，今天成交量是平常的 50 倍，涨 30%。','小心炒作；查公司公告和 Bursa 有没有发出 UMA 询问。'],['一只股 RM0.02，成交量 5,000 万股。','成交额只有约 RM100 万（5,000 万 × 0.02）。成交量大，不代表资金多。']]},
+ma:{deep:['常见的均线：MA5 / MA10（短期）、MA20 / MA50（中期）、MA100 / MA200（长期）。数字是天数（看日线时）。','SMA 是简单平均；EMA 是指数移动平均，比较看重最近几天，所以反应比较快。','价格站在长期均线（例如 MA200）之上，常被视为长期趋势向上；跌破则偏弱。','黄金交叉：短期均线由下往上穿过长期均线（例如 MA50 穿过 MA200），被视为转强；死亡交叉相反。它们都是滞后信号，出现时通常已经涨或跌了一段。','均线也常被当作支撑或阻力：价格回落到均线附近时，有些人会在那里买。'],
+ cases:[{tag:'S',t:'价格与 MA20 / MA50（模拟）',c:{k:'ohlc',ma:[[20,'var(--b-talk)','MA20'],[50,'var(--b-base)','MA50']],gen:{n:100,seed:9,drift:[[0,-0.003],[40,0.0005],[65,0.003]]}},x:'前段价格在均线下面，均线向下；中段横盘，价格在均线附近穿来穿去（假信号多）；后段价格站上两条均线，MA20 由下往上穿过 MA50（圆圈），趋势转强。',l:'均线帮你看清方向，但它总是慢一拍。'}],
+ drills:[['价格 RM3.20，MA200 是 RM2.50。','价格在长期均线之上，长期趋势偏强；但离均线很远，也代表短期已经涨了不少。'],['一个月内 MA20 和 MA50 交叉了 4 次。','这是横盘的典型现象，这种时候均线信号不太可靠。']]},
+timeframe:{deep:['常见按钮：1D（今天）、5D、1M、3M、6M、YTD（今年以来）、1Y、5Y、Max（上市以来）。','图表类型：线图（只连收盘价，最简单）、K 线图（看开高低收）、面积图（线图下面涂色）。看长期走势，用线图就够了。','K 线周期：日 K、周 K、月 K。周 K 的一根代表一整周，可以过滤每天的杂音。','对数刻度（Log scale）：纵轴按百分比等距。看很长期（例如 20 年）的图，用对数刻度才能公平比较早期和后期的涨幅。','复权（Adjusted）：派息、送红股、拆股后，股价会突然跳动。复权价格把这些调整掉，看长期回报更准确。'],
+ cases:[{tag:'S',t:'同一只股：看 1 个月 vs 看 5 年（模拟）',c:{k:'line',x:['2021','2022','2023','2024','2025','2026'],s:[['阿明面包店（年底价）',[1.20,1.35,1.30,1.60,1.85,2.10],G]],u:'RM',m:[[5,'这个月跌 8%，5 年却涨了 75%']]},x:'如果只看最近一个月，你会觉得它在跌；拉长到 5 年，它其实一直往上走。',l:'先看长周期决定方向，再看短周期找时机。'}],
+ drills:[['同一只股，1Y 图涨 40%，YTD 图跌 5%。','去年涨了很多，今年以来回落一点。两个都对，只是起点不同。'],['你看一个指数 20 年的线图，前 10 年看起来几乎是平的。','可能用的是一般刻度；切换到对数刻度，早期的涨幅才看得清楚。']]},
+orderbook:{deep:['买卖盘（Market depth）：通常显示最好的 5 档或 10 档买价、卖价，以及每档排队的数量（手）。','限价单（Limit）：只在你设定的价钱或更好的价钱成交，可能排不到；市价单（Market）：用现有最好的价钱马上成交，但可能买贵。新手多用限价单。','订单状态：Queued / Pending（排队中）、Matched / Filled（已成交）、Partially filled（部分成交）、Cancelled（已取消）、Expired（已过期）。','交割：Bursa 是 T+2（成交后第二个交易日交收）；美股从 2024 年起是 T+1。卖股后的钱，要等交割才真正到账。','Bursa 交易时间（马来西亚时间）：上午 9:00–12:30，下午 2:30–5:00。美股常规时段是美国东部时间 9:30–16:00，约等于马来西亚晚上 9:30 或 10:30 到隔天清晨 4:00 或 5:00（视美国夏令时间而定）。'],
+ cases:[{tag:'S',t:'阿明面包店的买卖盘（模拟）',c:{k:'table',h:['买量（手）','买价 Bid','卖价 Ask','卖量（手）'],r:[['50','2.09','2.10','30'],['120','2.08','2.11','80'],['200','2.07','2.12','150'],['90','2.06','2.13','60'],['300','2.05','2.14','40']]},x:'最好的买价 2.09 和最好的卖价 2.10 差 1 仙，这就是价差。你要买 100 手：用 2.10 只能买到 30 手，剩下 70 手要用 2.11 才买得到。',l:'下单数量比第一档多时，平均成交价会比你看到的价钱高。'}],
+ drills:[['你下了限价买单 RM2.05，现在价格是 2.10。','订单会排队，直到有人愿意用 2.05 卖给你；如果一直没成交，订单可能在收市后过期。'],['星期一买了 Bursa 的股票，什么时候交收？','T+2，即星期三（遇到公共假期就顺延）。']]},
+tags:{deep:['涨跌符号：▲ / + / 绿色 = 比昨收涨；▼ / − / 红色 = 比昨收跌；没变动常显示灰色。','[S]：列在证监会的伊斯兰教法认可证券名单上，这份名单每年 5 月和 11 月更新。','XD（除息）：从除息日起买进的人，拿不到这次股息；所以除息日股价常会大约扣掉股息的金额。XB / XR 是除红股 / 除附加股。','PN17（主板）/ GN3（ACE 市场）：财务困难的公司，必须在限期内提出重组计划，否则可能被除牌。UMA：Bursa 对异常交易发出的询问。Suspended：暂停交易。','市场板块：Main Market（主板）、ACE Market（创业板，风险较高）、LEAP Market（只限成熟投资者）。名称后面带 -WA、-WB 等的，通常是公司凭单，不是普通股。'],
+ cases:[{tag:'S',t:'平台上常见的标记',c:{k:'table',h:['标记','意思','你该怎么做'],r:[['▲ +0.10','比昨收涨 10 仙','看涨幅，也看成交量'],['[S]','伊斯兰教法认可','需要符合伊斯兰教法的投资者可参考'],['XD','除息','除息日当天或之后才买，拿不到这次股息'],['PN17 / GN3','财务困难','新手避开，除非非常了解重组计划'],['UMA','异常交易询问','先看公司回复，别追高'],['Suspended','暂停交易','买卖不了，等公告'],['-WA / -WB','公司凭单','不是普通股，波动更大，有到期日']]},x:'这些标记大多是提醒，不是买卖建议。看到不熟悉的标记，先查清楚再下单。',l:'标记 = 平台在跟你说「注意」。'}],
+ drills:[['某股票的除息日（XD）是 12 月 10 日，你 12 月 10 日买进。','拿不到这次股息；要在除息日之前（12 月 9 日或更早）买进，才有这次股息。'],['你发现自己买的是 ABC-WB，不是 ABC。','你买的是凭单：有行使价和到期日，到期时没有价值就会归零，要马上了解它的条款。']]},
+
 inflation:{deep:['通胀率是「一篮子日常东西」平均涨价多少，统计局 DOSM 每月公布，叫 CPI（消费者物价指数）。','你感觉到的通胀常比官方数字高，因为你常买的东西（外食、房租）可能涨得比平均更快。','72 法则：72 ÷ 通胀率 ≈ 购买力减半的年数。通胀 3% → 大约 24 年后，RM100 只剩一半的购买力。','对抗通胀：长期来说，股票、REIT、EPF 的回报一般高于储蓄户口，但它们会上下波动。'],
  cases:[{tag:'K',t:'RM100 的购买力会怎么缩水（假设每年通胀 3%）',c:{k:'bar',x:['今天','5 年后','10 年后','20 年后','30 年后'],s:[['购买力',[100,86.3,74.4,55.4,41.2],B1]],u:'RM'},x:'钱的数字没有变，但 30 年后，今天的 RM100 只能买到现在约 RM41 的东西。',l:'长期要用的钱，不能只放在利息低于通胀的地方。'},
  {tag:'R',t:'马来西亚每年的通胀率（CPI，约数）',c:{k:'bar',x:['2019','2020','2021','2022','2023','2024'],s:[['通胀率',[0.7,-1.2,2.5,3.3,2.5,1.8],O]],u:'%',src:'DOSM 年度 CPI 变化，约数，请以 DOSM 官方数据核对'},x:'2020 年疫情期间油价大跌，物价反而下降（负通胀）；2022 年经济重开后，通胀升到约 3.3%。通胀每年都不一样，但长期多数年份是正数。',l:'看新闻时，把「通胀」和「你的存款利率」放在一起比较。'}],
@@ -1355,6 +1424,7 @@ function chartSVG(c){
   if(c.k==='table') return '<div class="ctable"><table><thead><tr>'+c.h.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+c.r.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?'':' class="rh"')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   if(c.k==='anatomy') return anatomy();
   if(c.k==='candle') return candles();
+  if(c.k==='ohlc') return ohlcChart(c);
   const W=640,H=c.k==='range'?40+c.x.length*44:280,L=58,R=18,T=18,Bm=c.k==='range'?24:40;
   let out='<svg viewBox="0 0 '+W+' '+H+'" class="chart" role="img">';
   if(c.k==='range'){
@@ -1383,10 +1453,29 @@ function chartSVG(c){
     out+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(by<y?by+22:by)+'" class="lead"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="'+bx+'" y="'+by+'" width="'+tw+'" height="22" rx="6" class="callout"/><text x="'+(bx+tw/2)+'" y="'+(by+15)+'" class="ctext" text-anchor="middle">'+esc(m[1])+'</text>';});
   return out+'</svg>'+legend(c.s);
 }
-function anatomy(){let o='<svg viewBox="0 0 640 240" class="chart" role="img">';
+function anatomy(){let o='<svg viewBox="0 0 470 240" class="chart fit" role="img">';
   const k=(x,op,cl,hi,lo,col,t)=>{const Y=v=>20+(2.2-v)/0.3*180;o+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(hi)+'" y2="'+Y(lo)+'" stroke="'+col+'" stroke-width="3"/><rect x="'+(x-22)+'" y="'+Y(Math.max(op,cl))+'" width="44" height="'+(Math.abs(Y(op)-Y(cl)))+'" fill="'+col+'" rx="3"/>';
     o+='<text x="'+(x+34)+'" y="'+(Y(hi)+4)+'" class="lab">'+tr('最高 ','High ')+hi.toFixed(2)+'</text><text x="'+(x+34)+'" y="'+(Y(Math.max(op,cl))+12)+'" class="lab">'+(cl>op?tr('收盘 ','Close '):tr('开盘 ','Open '))+Math.max(op,cl).toFixed(2)+'</text><text x="'+(x+34)+'" y="'+(Y(Math.min(op,cl)))+'" class="lab">'+(cl>op?tr('开盘 ','Open '):tr('收盘 ','Close '))+Math.min(op,cl).toFixed(2)+'</text><text x="'+(x+34)+'" y="'+(Y(lo)+4)+'" class="lab">'+tr('最低 ','Low ')+lo.toFixed(2)+'</text><text x="'+x+'" y="232" class="lab" text-anchor="middle" font-weight="700">'+t+'</text>';};
-  k(120,2.00,2.10,2.15,1.96,'var(--good)',tr('上涨 K 线','Up candle'));k(420,2.10,2.00,2.12,1.94,'var(--bad)',tr('下跌 K 线','Down candle'));return o+'</svg>';}
+  k(60,2.00,2.10,2.15,1.96,'var(--good)',tr('上涨 K 线','Up candle'));k(285,2.10,2.00,2.12,1.94,'var(--bad)',tr('下跌 K 线','Down candle'));return o+'</svg>';}
+// K-line chart from given data: c.d=[[open,high,low,close,volume?],...] or c.gen={n,seed,drift:[[fromIndex,dailyDrift],...]};
+// c.x = labels under each candle (few candles), c.vol = draw volume bars, c.ma=[[days,color,label],...], c.m=[[index,label],...]
+function ohlcChart(c){let d=c.d;
+  if(c.gen){let seed=c.gen.seed||7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};d=[];let p=c.gen.start||2.0;
+    for(let i=0;i<c.gen.n;i++){let dr=0;(c.gen.drift||[]).forEach(z=>{if(i>=z[0])dr=z[1];});const op=p,cl=Math.max(0.2,op*(1+dr+(rnd()-0.5)*0.04)),hi=Math.max(op,cl)*(1+rnd()*0.015),lo=Math.min(op,cl)*(1-rnd()*0.015);d.push([op,hi,lo,cl,(0.5+rnd())*(dr>0.003?1.5:1)]);p=cl;}}
+  const N=d.length,few=N<=12,vol=!!c.vol,W=640,L=50,R=12,PT=16,PH=vol?178:(few?200:220),VT=PT+PH+24,VH=vol?54:0,LB=few?34:10,H=VT+VH+LB;
+  const lo=Math.min(...d.map(x=>x[2])),hi=Math.max(...d.map(x=>x[1])),pad=(hi-lo)*0.08||0.05,Y=v=>PT+(hi+pad-v)/(hi-lo+2*pad)*PH,cw=(W-L-R)/N,X=i=>L+cw*(i+0.5),vm=vol?Math.max(...d.map(x=>x[4]||0)):1;
+  let o='<svg viewBox="0 0 '+W+' '+H+'" class="chart" role="img">';
+  niceTicks(lo-pad,hi+pad,4).forEach(t=>{if(t>=lo-pad&&t<=hi+pad)o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" class="grid"/><text x="'+(L-6)+'" y="'+(Y(t)+4)+'" class="tick" text-anchor="end">'+t.toFixed(2)+'</text>';});
+  const bw=few?Math.min(44,cw*0.5):cw*0.7;
+  d.forEach((x,i)=>{const col=x[3]>=x[0]?'var(--good)':'var(--bad)';o+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(x[1])+'" y2="'+Y(x[2])+'" stroke="'+col+'" stroke-width="'+(few?2.5:1)+'"/><rect x="'+(X(i)-bw/2)+'" y="'+Y(Math.max(x[0],x[3]))+'" width="'+bw+'" height="'+Math.max(1.5,Math.abs(Y(x[0])-Y(x[3])))+'" fill="'+col+'" rx="'+(few?3:0)+'"/>';
+    if(vol)o+='<rect x="'+(X(i)-bw/2)+'" y="'+(VT+VH-(x[4]||0)/vm*VH)+'" width="'+bw+'" height="'+((x[4]||0)/vm*VH)+'" fill="'+col+'" opacity=".55"/>';
+    if(few&&c.x&&c.x[i]!=null)o+='<text x="'+X(i)+'" y="'+(H-12)+'" class="lab" text-anchor="middle">'+esc(c.x[i])+'</text>';});
+  if(vol)o+='<text x="'+L+'" y="'+(VT-6)+'" class="lab">'+tr('成交量','Volume')+'</text>';
+  const mas=(c.ma||[]).map(m=>d.map((x,i)=>i<m[0]-1?null:d.slice(i-m[0]+1,i+1).reduce((a,b)=>a+b[3],0)/m[0]));
+  (c.ma||[]).forEach((m,k)=>{const v=mas[k];o+='<path d="'+v.map((y,i)=>y==null?'':((i===m[0]-1?'M':'L')+X(i)+','+Y(y))).join(' ')+'" fill="none" stroke="'+m[1]+'" stroke-width="2.5"/><text x="'+(L+6+k*70)+'" y="'+(PT+12)+'" class="lab" fill="'+m[1]+'" font-weight="700">'+esc(m[2])+'</text>';});
+  if(mas.length===2){for(let i=Math.floor(N/2);i<N;i++){const a0=mas[0][i-1],b0=mas[1][i-1],a1=mas[0][i],b1=mas[1][i];if(a0!=null&&b0!=null&&a0<b0&&a1>=b1){o+='<circle cx="'+X(i)+'" cy="'+Y(a1)+'" r="7" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="'+X(i)+'" y="'+(Y(a1)+24)+'" class="lab" text-anchor="middle" font-weight="700">'+tr('黄金交叉','Golden cross')+'</text>';break;}}}
+  (c.m||[]).forEach((m,k)=>{const i=m[0],x=d[i],up=x[3]>=x[0],yy=up?Y(x[1])-10:Y(x[2])+18;o+='<text x="'+Math.min(W-R-4,Math.max(L+4,X(i)))+'" y="'+yy+'" class="lab" text-anchor="'+(X(i)>W-120?'end':X(i)<L+80?'start':'middle')+'" font-weight="700">'+esc(m[1])+'</text>';});
+  return o+'</svg>';}
 function candles(){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};const N=60,d=[];let p=2.0;
   for(let i=0;i<N;i++){const drift=i<20?-0.004:i<40?0.002:0.009;const op=p,cl=Math.max(1.2,op*(1+drift+(rnd()-0.5)*0.05)),hi=Math.max(op,cl)*(1+rnd()*0.02),lo=Math.min(op,cl)*(1-rnd()*0.02),vol=(i>40?1.6:1)*(0.5+rnd());d.push([op,cl,hi,lo,vol]);p=cl;}
   const ma=d.map((x,i)=>i<19?null:d.slice(i-19,i+1).reduce((a,b)=>a+b[1],0)/20);
@@ -1473,6 +1562,15 @@ t180:'← Previous',t181:'Got it',t182:'Next →',t191:'⑨ Financial news',t195
 
 // English for the 45 concepts: [title, one-liner, picture labels, example, trap, [quiz q, options, why]]
 const C_EN={
+kline:['Candlestick (K-line)','One candle = four prices for a period: open, high, low and close.',['Close > open: up','Close < open: down','Thin line = high to low'],'Ah Meng Bakery opened at RM2.00 today, went as high as RM2.15 and as low as RM1.96, and closed at RM2.10. It closed above the open, so it’s a green (up) candle: the thick body runs from 2.00 to 2.10, the thin line above reaches 2.15 and the one below 1.96.','Colours differ by place: apps in Malaysia, the US and Hong Kong usually show green for up and red for down; mainland China and Taiwan use red for up and green for down. Check your app’s setting so you don’t read it backwards.',['Open RM1.50, close RM1.40. This candle is…',['an up candle','a down candle','impossible to tell'],'It closed below the open, so it’s a down candle (usually red on Malaysian apps).']],
+pctchg:['Change & % change','Change = current price − yesterday’s close; % change = change ÷ yesterday’s close.',['Based on the previous close','+0.10 = up 10 sen','+5% = % change'],'Ah Meng Bakery closed at RM2.00 yesterday and trades at RM2.10 today. Apps show “+0.10 (+5.00%)” or “▲0.10 5.00%”: 0.10 is how much it rose, and 5% is 0.10 ÷ 2.00.','Read percentages with the starting price: a RM0.10 penny stock rising 1 sen is +10%, which sounds huge but is just the smallest possible step.',['Previous close RM4.00, now RM3.80. The change is…',['−0.20 (−5%)','−0.20 (−20%)','+0.20 (+5%)'],'3.80 − 4.00 = −0.20; −0.20 ÷ 4.00 = −5%.']],
+quote:['Quote page terms','The abbreviations on a quote page are the stock’s ID card, today’s report card and its valuation.',['Code & name','Today’s prices & trading','Valuation numbers'],'Look up Maybank: its Bursa code is 1155 (written 1155.KL on international sites such as Yahoo Finance). The quote page lists Open, High / Low, Prev Close, Volume, Mkt Cap (market value), P/E, Div Yield and more.','Numbers like P/E and dividend yield are calculated and updated differently on different sites and often don’t match; check the company’s announcements and reports before a big decision.',['What does Prev Close mean?',['today’s opening price','the closing price of the previous trading day','the 52-week high'],'Previous Close = the last trading day’s close, and the base for today’s change.']],
+vol:['Volume','Volume = the number of shares that changed hands in the period. Price tells you where it’s going; volume tells you how many people are going along.',['Bars under the chart','Taller = more trading','High / low volume'],'Ah Meng Bakery usually trades about 20,000 shares a day. One day it reports good results, the price rises 8% and volume jumps to 150,000 shares: many people agree with the move. If it rose 8% on only 5,000 shares, a few people may have pushed it up.','A sudden surge in volume with no news or announcement may be manipulation; check whether Bursa has issued a UMA (unusual market activity) query.',['The price hits a new high on much lower volume than usual. This usually means…',['a very strong rise','the rise may lack strength','a dividend is coming'],'A rise with few participants is more likely to fail.']],
+ma:['Moving average (MA)','MA20 = the average closing price of the last 20 days. Worked out every day and joined up, it becomes a smooth trend line.',['Smooths out the wiggles','Price above it: stronger','Price below it: weaker'],'Ah Meng Bakery’s last 5 closes: 2.00, 2.02, 2.04, 2.06, 2.08. MA5 = 10.20 ÷ 5 = RM2.04. Today’s close of 2.08 is above the MA5, so it’s stronger in the short term.','An average is built from past prices, so it always lags; it can’t predict the future, and in a sideways market it keeps giving false signals.',['Last 4 closes 1.00, 1.10, 1.20, 1.30. The MA4 is…',['1.15','1.30','4.60'],'(1.00 + 1.10 + 1.20 + 1.30) ÷ 4 = 4.60 ÷ 4 = 1.15.']],
+timeframe:['Timeframes & chart types','Switch the same stock between 1D, 1M, 1Y and 5Y and you can see completely different stories.',['1D / 5D: short term','1M–1Y: medium term','5Y / Max: long term'],'Ah Meng Bakery fell 8% this month (the 1M chart points down), but on 5Y it went from RM1.20 to RM2.10, up 75%. Long-term investors should look at long timeframes more and worry less about one day’s or one month’s colour.','Watching only short timeframes pulls you along with emotions, and picking a convenient start and end date can make the same stock look like a big winner or loser. Check the date range of any chart someone shows you.',['You plan to hold for 10 years. Which chart should you look at most?',['1-minute candles','1 day','1 year / 5 years'],'Use a timeframe that matches how long you hold.']],
+orderbook:['Order book & orders','The order book is a queue: one side shows the prices buyers offer (bid), the other the prices sellers ask (ask).',['Bid: buyers’ price','Ask / offer: sellers’ price','The gap: the spread'],'Ah Meng Bakery’s order book: the best bid is RM2.09 with 50 lots waiting; the best ask is RM2.10 with 30 lots. Buy at RM2.10 and you trade immediately with a seller; bid RM2.08 and you join the queue until someone is willing to sell at 2.08.','Thinly traded stocks can have wide spreads (e.g. bid 0.50, ask 0.55): buy at 0.55 and sell straight back at 0.50 and you lose about 9% on the round trip. Check the spread and queue sizes before ordering.',['Bid 1.00, ask 1.02. To buy right now you should…',['queue at RM1.00','order at RM1.02','queue at RM0.98'],'To trade immediately you accept the seller’s ask.']],
+tags:['Platform symbols & tags','The little letters and symbols next to a stock name often warn you about something important.',['Up / down vs previous close','Shariah-compliant','PN17 / UMA'],'On Malaysian apps you may see “MAYBANK [S]”: [S] means it’s on the Securities Commission’s list of Shariah-compliant securities. ▲ beside the price means up from the previous close and ▼ down; be especially careful with PN17, which marks a financially distressed company.','Some apps list warrants next to the mother share, with names that differ only by a suffix (e.g. -WA, -WB). Warrants swing much more than the share and have an expiry date, so don’t buy the wrong one.',['A company is classified as PN17. This means…',['it is very profitable','it is in financial difficulty and must submit a regularisation plan','it will pay a special dividend'],'PN17 is Bursa’s Main Market tag for distressed companies; the ACE Market equivalent is GN3.']],
+
 inflation:['Inflation','Things keep getting more expensive, so the same RM100 buys less and less.',['A bowl used to be RM5','A few years pass','Now RM7'],'If your bank pays 2% and prices rise 3% a year, the number in your account grows, but what it can buy shrinks by about 1% a year. The first job of investing is to beat inflation.','Thinking money in a savings account “can’t lose”. The number doesn’t fall, but its buying power quietly does.',['Prices rise 3% a year and your deposit earns 2%. Your money actually…',['grows','buys less than before','stays exactly the same'],'The number rose 2%, but things got 3% more expensive, so you can buy less.']],
 compound:['Compound interest','Interest earns more interest, like a snowball that grows faster as it rolls.',['Principal','Earns interest','Interest earns interest'],'Put in RM300 a month at an assumed 6% a year: after 20 years you have put in RM72,000 and end with about RM138,600. The extra RM66,600 is “money made by money” (an assumption, not a guarantee). Try the Compounding tab.','Waiting “until I have more money”. Compounding needs time most of all; the earlier you start, the longer the snowball rolls. Withdrawing often also breaks the snowball.',['The biggest key to compounding is…',['putting in a lot at once','enough time, without interruption','trading every day'],'A snowball needs a long slope. Time is compounding’s fuel.']],
 risk:['Risk and return','To earn more, you must accept bigger price swings, and even losses.',['Fixed deposit: slow but steady','Funds: medium','Stocks: a roller coaster'],'A fixed deposit almost never loses in a year, but pays little. Stocks might be +20% one year and −20% the next. “High return with zero risk” does not exist.','Someone promises “10% a month, guaranteed, zero risk”. That is almost certainly a scam.',['Which sentence is most suspicious?',['Long-term average around 6%, some years lose','Guaranteed 5% a month, never loses','Fixed deposits pay little but are stable'],'“Guaranteed” + “high return” + “no risk” together is the classic scam recipe.']],
@@ -1522,6 +1620,33 @@ borrow:['Don’t borrow to invest','Borrowing to invest magnifies losses; you ca
 
 // English for deeper notes, cases (with chart label overrides `c`) and practice drills
 const EXTRA_EN={
+kline:{deep:['Body (the thick part): between the open and the close. The longer the body, the more buyers or sellers dominated that period.','Wicks (thin lines): the top of the upper wick is the high; the bottom of the lower wick is the low. A long upper wick = it rose but was sold back down; a long lower wick = it fell but was bought back up.','Doji: open ≈ close with a tiny body, meaning buyers and sellers ended even and the direction is unclear.','A candle can stand for 1 minute, 1 day, 1 week or 1 month, depending on the timeframe you pick. Daily candles are the most common.','One candle alone tells you little; read it with the trend around it and with volume.'],
+ cases:[{t:'How to read one candle',x:'Left: closed above the open, an up candle; right: closed below the open, a down candle. The thick body is open to close; the thin lines show the day’s high and low.',l:'Learn to read one candle before reading a whole run of them.'},
+ {t:'Five common candle shapes (simulated)',c:{x:['Strong up','Long upper wick','Long lower wick','Doji','Strong down']},x:'Strong up: opened low, closed high, buyers in control. Long upper wick: pushed up during the day but sold back by the close, selling pressure above. Long lower wick: dropped sharply but bought back, buyers below. Doji: open and close almost equal, a stand-off. Strong down: opened high, closed low, sellers in control.',l:'Shapes are clues, not guarantees; always read them with the trend and volume.'}],
+ drills:[['Candle: open 3.00, high 3.30, low 2.98, close 3.02.','It closed above the open, so it’s an up candle, but the body is tiny and the upper wick long: it reached 3.30 and was sold back, so there’s selling pressure above.'],['You view Malaysian stocks on a mainland Chinese app and see a sea of red.','Check the colour setting first: on mainland Chinese apps red means up.']]},
+pctchg:{deep:['Today’s change is measured from the previous close (the last trading day’s close), not today’s open. So a candle can be red (close < open) while the day’s change is positive (close > previous close).','Changes over different periods: 1D, 5D, 1M, YTD (year to date, from last year’s final trading day) and 1Y. Over different periods the same stock can be up on one and down on another.','Gains and losses aren’t symmetrical: after a 50% fall you need a 100% rise to get back to even.','52-week high / low: the highest and lowest price over the past year. Being far below the 52-week high doesn’t make a stock cheap; find out why it fell.','Percentage points vs percent: a rate rising from 3% to 3.5% is up 0.5 percentage points, which is also a rise of about 16.7% (0.5 ÷ 3). The news often mixes them up.'],
+ cases:[{t:'Candle colour vs the day’s change: how can a red candle be “up”? (simulated)',c:{h:['','Prev close','Today’s open','Today’s close','Candle colour','Day’s change'],r:[['Ah Meng Bakery','2.00','2.20','2.10','Red (close < open)','+0.10 (+5%)']]},x:'It opened high at 2.20 and was sold back to 2.10. Compared with today’s open it fell (hence the red candle), but compared with yesterday’s close of 2.00 it’s still up 5%.',l:'The app’s “+5%” compares with the previous close; the candle colour compares with today’s open.'},
+ {t:'How much you need to gain to recover a loss',c:{x:['Down 10%','Down 25%','Down 50%','Down 75%'],s:['Gain needed']},x:'Down 10% needs about +11%; down 25% needs about +33%; down 50% needs +100%; down 75% needs +300%.',l:'When you see “down 50%”, remember it must double to get back.'}],
+ drills:[['The app shows: RM1.23 ▼0.04 (−3.15%).','Down 4 sen from the previous close of 1.27; 0.04 ÷ 1.27 ≈ 3.15%.'],['A friend says “this stock is up 200% this year”; it went from RM0.05 to RM0.15.','It rose only 10 sen, though that’s 3 times. Penny stocks trade thinly and swing a lot, so percentages easily look dramatic.']]},
+quote:{deep:['Price terms: Last / Price (latest trade), Open, High / Low (today’s highest / lowest), Prev Close, Day Range and 52W Range.','Trading terms: Volume (shares traded), Value / Turnover (money traded), Bid / Ask (buy / sell prices) and Lot: on Bursa one lot = 100 shares.','Valuation terms: Mkt Cap (market value = price × total shares), EPS (earnings per share), P/E, Div Yield, NTA / NAV (net assets per share) and P/B (price ÷ net assets per share).','Bursa’s minimum price step (tick): 0.5 sen below RM1; 1 sen from RM1 to 9.99; 2 sen from RM10 to 99.98; 10 sen from RM100. So for a RM0.50 stock, one tick is 1%.','TTM / FY: TTM = trailing twelve months; FY = financial year. Valuation numbers often carry these labels, so check which period the data covers.'],
+ cases:[{t:'What a quote page looks like (Ah Meng Bakery, simulated data)',c:{h:['Item','Value','In plain words'],r:[['Last','2.10','Latest trade price'],['Change','+0.10 (+5.00%)','Up 10 sen from the previous close'],['Open / Prev Close','2.02 / 2.00','Today’s open / yesterday’s close'],['Day Range','1.98 – 2.15','Today’s low to high'],['52W Range','1.60 – 2.40','Past year’s low to high'],['Volume','25,000','25,000 shares (250 lots) traded today'],['Mkt Cap','RM2.10M','2.10 × 1 million shares'],['P/E (TTM)','10.5','2.10 ÷ 0.20 earnings per share'],['Div Yield','4.8%','0.10 dividend per share ÷ 2.10']]},x:'Every row can be put in plain words. On a quote page, look at Last and Change first (how today went), then 52W Range (where it sits in the year), then the valuation numbers (expensive or not).',l:'For any unfamiliar abbreviation, first work out whether it’s about price, trading or valuation.'}],
+ drills:[['The app shows Volume 3,500,000 for a Bursa stock.','3.5 million shares = 35,000 lots (100 shares per lot).'],['A stock is at RM0.30 and you want to bid RM0.305.','That’s allowed: below RM1 the tick is 0.5 sen. But you can’t bid 1.505 on a RM1.50 stock, because the tick at that price is 1 sen.']]},
+vol:{deep:['Volume bars usually sit under the candlestick chart, coloured like their candle (green up, red down).','High volume = clearly above normal; low volume = clearly below. The usual yardstick is the average volume of the last 20 days.','Price and volume together: rising on high volume and falling on low volume is usually seen as a healthy uptrend; falling on high volume deserves caution, as many people are rushing to sell.','Volume vs value: volume counts shares, value counts money (RM). Penny stocks often show huge volume but little money.','Liquidity: with very low volume you may be unable to sell when you want, or only by cutting the price.'],
+ cases:[{t:'Rising on high volume, rising on low volume, falling on high volume (simulated)',c:{m:['Good results: jumps on high volume','Rises on low volume','Falls on high volume']},x:'On day 5 good results come out; volume is over 7 times normal and the price jumps. On days 8 and 9 it keeps rising but on tiny volume, so the move weakens; on day 10 it falls on high volume as many people sell into the strength.',l:'When you check the price move, glance at the volume bars below too.'}],
+ drills:[['A small stock with no news all year trades 50 times its usual volume today and rises 30%.','Be careful of manipulation; check the company’s announcements and whether Bursa has issued a UMA query.'],['A RM0.02 stock trades 50 million shares.','That’s only about RM1 million in value (50 million × 0.02). Big volume doesn’t mean big money.']]},
+ma:{deep:['Common averages: MA5 / MA10 (short term), MA20 / MA50 (medium term), MA100 / MA200 (long term). The number is days on a daily chart.','SMA is a simple average; EMA (exponential) weights recent days more, so it reacts faster.','Price above a long-term average (e.g. MA200) is often read as a long-term uptrend; falling below it as weaker.','Golden cross: a short-term average crossing above a long-term one (e.g. MA50 above MA200), read as turning stronger; a death cross is the opposite. Both lag, usually appearing after a move has already happened.','Averages are often treated as support or resistance: when the price pulls back near one, some people buy there.'],
+ cases:[{t:'Price with MA20 / MA50 (simulated)',x:'Early on the price is below the averages and they point down; in the middle it moves sideways and keeps crossing the averages (lots of false signals); later it rises above both and the MA20 crosses above the MA50 (circled), turning stronger.',l:'Moving averages show direction clearly, but they’re always a step behind.'}],
+ drills:[['Price RM3.20, MA200 RM2.50.','The price is above the long-term average, so the long-term trend is strong; being far above it also means it has risen a lot recently.'],['The MA20 and MA50 crossed 4 times in one month.','That’s typical of a sideways market, when average-based signals aren’t reliable.']]},
+timeframe:{deep:['Common buttons: 1D (today), 5D, 1M, 3M, 6M, YTD (year to date), 1Y, 5Y and Max (since listing).','Chart types: line (joins the closing prices, the simplest), candlestick (shows open, high, low, close) and area (a line chart filled underneath). For long-term trends a line chart is enough.','Candle periods: daily, weekly and monthly. Each weekly candle covers a whole week, filtering out daily noise.','Log scale: the vertical axis is spaced by percentage. For very long charts (say 20 years), a log scale compares early and later gains fairly.','Adjusted prices: dividends, bonus issues and splits make prices jump. Adjusted prices remove these effects, so long-term returns are measured more accurately.'],
+ cases:[{t:'The same stock: 1 month vs 5 years (simulated)',c:{s:['Ah Meng Bakery (year-end price)'],m:['Down 8% this month, up 75% over 5 years']},x:'Look only at the last month and it seems to be falling; stretch it to 5 years and it has been climbing all along.',l:'Use long timeframes for direction and short ones for timing.'}],
+ drills:[['Same stock: the 1Y chart is up 40%, the YTD chart down 5%.','It rose a lot last year and has slipped a little this year. Both are right; they just start at different points.'],['You look at a 20-year line chart of an index and the first 10 years look almost flat.','It may be on a linear scale; switch to a log scale to see the early gains properly.']]},
+orderbook:{deep:['Market depth: usually shows the best 5 or 10 bid and ask prices and how many lots are queued at each.','Limit order: trades only at your price or better, and may not fill; market order: trades immediately at the best available prices, but you may pay more. Beginners mostly use limit orders.','Order status: Queued / Pending, Matched / Filled, Partially filled, Cancelled, Expired.','Settlement: Bursa is T+2 (settled on the second trading day after the trade); US stocks have been T+1 since 2024. Money from a sale only truly arrives after settlement.','Bursa trading hours (Malaysia time): 9:00–12:30 in the morning and 2:30–5:00 in the afternoon. The US regular session is 9:30–16:00 US Eastern time, roughly 9:30 or 10:30 pm to 4:00 or 5:00 am in Malaysia, depending on US daylight saving time.'],
+ cases:[{t:'Ah Meng Bakery’s order book (simulated)',c:{h:['Bid size (lots)','Bid','Ask','Ask size (lots)']},x:'The best bid of 2.09 and best ask of 2.10 are 1 sen apart: that’s the spread. To buy 100 lots, you get only 30 lots at 2.10; the other 70 lots cost 2.11.',l:'When your order is bigger than the first level, your average price ends up higher than the price you saw.'}],
+ drills:[['You place a limit buy at RM2.05; the price is now 2.10.','Your order waits in the queue until someone is willing to sell at 2.05; if it never fills, it may expire after the close.'],['You buy a Bursa stock on Monday. When does it settle?','T+2, which is Wednesday (pushed back if there’s a public holiday).']]},
+tags:{deep:['Up / down symbols: ▲ / + / green = up from the previous close; ▼ / − / red = down; unchanged is often grey.','[S]: on the Securities Commission’s list of Shariah-compliant securities, updated every May and November.','XD (ex-dividend): buy on or after the ex-date and you don’t get this dividend, so the price often drops by roughly the dividend that day. XB / XR mean ex-bonus / ex-rights.','PN17 (Main Market) / GN3 (ACE Market): financially distressed companies that must submit a regularisation plan within a deadline or risk delisting. UMA: Bursa’s query on unusual trading. Suspended: trading halted.','Markets: Main Market, ACE Market (growth companies, higher risk) and LEAP Market (sophisticated investors only). Names ending in -WA, -WB and so on are usually company warrants, not ordinary shares.'],
+ cases:[{t:'Common tags on trading apps',c:{h:['Tag','Meaning','What to do'],r:[['▲ +0.10','Up 10 sen from the previous close','Check the % change and volume too'],['[S]','Shariah-compliant','Useful for investors who need Shariah compliance'],['XD','Ex-dividend','Buying on or after this date won’t get this dividend'],['PN17 / GN3','Financially distressed','Beginners avoid unless you fully understand the plan'],['UMA','Unusual market activity query','Read the company’s reply; don’t chase'],['Suspended','Trading halted','You can’t trade; wait for announcements'],['-WA / -WB','Company warrant','Not an ordinary share; swings more and expires']]},x:'Most tags are warnings, not buy or sell advice. When you see an unfamiliar tag, look it up before you order.',l:'A tag is the app telling you “pay attention”.'}],
+ drills:[['A stock’s ex-date (XD) is 10 December and you buy on 10 December.','You don’t get this dividend; you must buy before the ex-date (9 December or earlier) to get it.'],['You find you bought ABC-WB instead of ABC.','You bought a warrant: it has an exercise price and expiry date, and can expire worthless, so read its terms now.']]},
+
 inflation:{deep:['The inflation rate is how much a “basket of everyday things” rises in price on average. DOSM publishes it monthly as the CPI (consumer price index).','The inflation you feel is often higher than the official figure, because what you buy often (eating out, rent) may rise faster than the average.','Rule of 72: 72 ÷ inflation rate ≈ years until buying power halves. At 3% inflation, RM100 buys half as much in about 24 years.','Fighting inflation: over the long run, stocks, REITs and EPF have generally beaten savings accounts, though they go up and down.'],
  cases:[{t:'How RM100’s buying power shrinks (assuming 3% inflation a year)',c:{x:['Today','5 yrs','10 yrs','20 yrs','30 yrs'],s:['Buying power']},x:'The number doesn’t change, but in 30 years today’s RM100 only buys about RM41 worth of things.',l:'Long-term money can’t sit where interest is below inflation.'},
  {t:'Malaysia’s yearly inflation (CPI, approx.)',c:{s:['Inflation'],src:'DOSM yearly CPI change, approximate; check against official DOSM data'},x:'In 2020, during the pandemic, oil prices crashed and prices actually fell (deflation); after reopening in 2022, inflation rose to about 3.3%. Every year is different, but most years are positive.',l:'When reading the news, compare “inflation” with your deposit rate.'}],
@@ -2277,7 +2402,7 @@ function markActive(){S.days=S.days||{};const d=today();if(!S.days[d]){S.days[d]
 function streak(){const D=S.days||{};let d=today();if(!D[d])d--;let n=0;while(D[d]){n++;d--;}return n;}
 
 // ---------- study plan ----------
-const ORDER_GOAL={basics:['money','base','tools','talk','analyze','safe'],invest:['base','tools','analyze','talk','safe','money'],retire:['money','base','tools','safe','analyze','talk']};
+const ORDER_GOAL={basics:['money','base','tools','talk','chart','analyze','safe'],invest:['base','tools','chart','analyze','talk','safe','money'],retire:['money','base','tools','safe','analyze','talk','chart']};
 function wd(d){return new Date(d*864e5).getUTCDay();}
 function okDay(d,dpw){const w=wd(d);return dpw===7||(dpw===5&&w>=1&&w<=5)||(dpw===3&&(w===1||w===3||w===5));}
 function buildPlan(o){const start=today(),lessons=[].concat(...ORDER_GOAL[o.goal||'basics'].map(b=>C.filter(c=>c[1]===b).map(c=>c[0])));
@@ -2546,7 +2671,7 @@ function updateProgress(){
   if(typeof syncPlan==='function'&&S.plan2){syncPlan();if(!$('#v-today').hidden&&!$('#drawer').classList.contains('on'))renderToday();}
 }
 // ---- localized accessors ----
-const BR_EN={base:['Fundamentals','Why invest? How does money grow?'],tools:['Instruments','Where can money go?'],analyze:['Analysis','How to judge good vs bad, cheap vs dear?'],safe:['Staying safe','How not to lose big or get scammed'],talk:['Market jargon','Understand what people are saying'],money:['Money basics','Get your money in order before investing']};
+const BR_EN={base:['Fundamentals','Why invest? How does money grow?'],tools:['Instruments','Where can money go?'],analyze:['Analysis','How to judge good vs bad, cheap vs dear?'],safe:['Staying safe','How not to lose big or get scammed'],talk:['Market jargon','Understand what people are saying'],money:['Money basics','Get your money in order before investing'],chart:['Reading the market','Understand the charts, numbers and words on trading apps']};
 const brN=b=>isEN()?BR_EN[b][0]:BR[b].name, brW=b=>isEN()?BR_EN[b][1]:BR[b].why;
 function cv(c){const e=isEN()&&C_EN[c[0]];if(!e)return {t:c[3],sub:c[4],one:c[5],pic:c[6],ex:c[7],trap:c[8],q:c[9]};return {t:e[0],sub:c[3],one:e[1],pic:c[6].map((f,i)=>[f[0],e[2][i]||f[1]]),ex:e[3],trap:e[4],q:[e[5][0],e[5][1],c[9][2],e[5][2]]};}
 function locChart(c,o){const n=Object.assign({},c);if(o.x)n.x=o.x;if(o.s&&c.s)n.s=c.s.map((s,i)=>[o.s[i]||s[0],s[1],s[2]]);if(o.m&&c.m)n.m=c.m.map((m,i)=>[m[0],o.m[i]||m[1],m[2]]);if(o.src)n.src=o.src;if(o.h)n.h=o.h;if(o.r)n.r=o.r;return n;}
