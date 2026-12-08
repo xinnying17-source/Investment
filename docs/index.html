@@ -541,6 +541,26 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 body.noscroll{overflow:hidden}
 /* home-screen app on notch / Dynamic Island iPhones: keep full-screen page headers clear of the status bar */
 @media (display-mode: standalone){.avbar{padding-top:max(calc(env(safe-area-inset-top,0px) + 8px),54px)}.drawer{padding-top:max(env(safe-area-inset-top,0px),46px)}}
+/* pictures on text slides */
+.deepcard .dvis{display:flex;align-items:center;justify-content:center;border-radius:16px;background:var(--soft);padding:16px 12px;min-height:110px}
+.dvis.hero span{font-size:72px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.dvis.flow{flex-wrap:wrap;gap:6px 4px}
+.fbox{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--surface);border:2px solid var(--c);border-radius:12px;padding:8px 10px;min-width:64px;max-width:150px}
+.fbox b{font-size:15px;color:var(--ink)}.fbox small{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.farrow{color:var(--c);font-weight:700;font-size:20px}
+.dvis.formula{gap:12px;flex-wrap:wrap}.femo{font-size:40px}.ftext{font-family:var(--display);font-size:22px;color:var(--c);text-align:center;line-height:1.4}
+.dtext{display:flex;gap:12px;align-items:flex-start}.dtext .dnum{flex:none;width:34px;height:34px;font-size:18px;border-radius:11px}
+.dhead{display:block;color:var(--c);font-size:17px;margin-bottom:4px}
+.drillcard.chat{gap:12px}
+.cscene{display:flex;justify-content:center}.cscene span{font-size:64px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.cmsg{display:flex;gap:10px;align-items:flex-end}.cmsg.coach{flex-direction:row-reverse;margin-top:10px}
+.cav{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.cbub{margin:0;padding:12px 14px;border-radius:18px;font-size:16px;line-height:1.7;max-width:85%}
+.cmsg.me .cbub{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.cmsg.coach .cbub{background:var(--soft);border-bottom-right-radius:6px}
+.drill.chatd{border:0;background:transparent}
+.drill.chatd>summary{justify-content:center;border:1.5px dashed var(--c);border-radius:999px;padding:10px 14px;color:var(--c);display:flex}
+.drill.chatd[open]>summary{display:none}
 /* bookmarks & relearn */
 .chip .mk{font-size:12px;margin-left:2px}
 .chip:not(.marked) .mk{display:none}
@@ -1441,6 +1461,22 @@ borrow:{deep:['保证金融资（margin financing）：券商借钱给你买股�
 function fmtV(v,u){const a=Math.abs(v);let s=a>=1e5?(a/1e3).toFixed(0)+'k':a>=1e4?(a/1e3).toFixed(1)+'k':(a%1===0?a.toLocaleString('en-MY'):((a<10&&(u==='RM'||u==='US$'))?a.toFixed(2):a.toFixed(1)));s=(v<0?'-':'')+s;return u==='RM'||u==='US$'?(v<0?'-':'')+u+s.replace('-',''):u==='%'?s+'%':s;}
 function niceTicks(lo,hi,n){const span=hi-lo||1,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw);const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,t=[];for(let v=a;v<=b+st/2;v+=st)t.push(+v.toFixed(6));return t;}
 function legend(s){return s.length>1?'<div class="clegend">'+s.map(x=>'<span><i style="background:'+x[2]+'"></i>'+esc(x[0])+'</span>').join('')+'</div>':'';}
+// ===== Pictures for text-only slides (no per-lesson artwork needed) =====
+const KW_EMO=[[/OPR|利率|利息|interest|rate/i,'🏦'],[/股息|dividend|派息/i,'💰'],[/风险|risk|亏|loss/i,'⚠️'],[/通胀|inflation|涨价/i,'🎈'],[/日期|除权|除息|ex-date|date/i,'📅'],[/税|tax/i,'🧾'],[/费用|收费|fee|charge/i,'🐜'],[/债|bond|sukuk/i,'📜'],[/黄金|gold/i,'🪙'],[/房|property|house|REIT/i,'🏠'],[/保险|takaful|insurance/i,'🛡️'],[/波动|volatil|swing/i,'🌊'],[/K 线|candle|蜡烛/i,'🕯️'],[/成交量|volume/i,'📊'],[/均线|moving average|MA\d/i,'〰️'],[/利润|盈利|profit|earn|EPS/i,'🏭'],[/政府|government|国家银行|Bank Negara|BNM|央行|central bank/i,'🏛️'],[/骗|scam|fraud/i,'🚨'],[/情绪|害怕|恐惧|贪婪|fear|greed|panic/i,'😱'],[/分散|diversif/i,'🧺'],[/现金|cash|存款|deposit/i,'💵'],[/卖出|sell/i,'📤'],[/买入|buy/i,'🛒'],[/时间|年|year|long-term|长期/i,'⏳'],[/比较|compare|vs/i,'⚖️'],[/计划|plan|规则|rule/i,'📝'],[/EPF|退休|retire/i,'🧓'],[/科技|tech|AI/i,'💻'],[/公司|company|企业/i,'🏢'],[/指数|index|KLCI|ETF/i,'📈']];
+function pickEmoji(text,c,k){for(const [re,e] of KW_EMO)if(re.test(text))return e;const pics=(c[6]||[]).map(x=>x[0]);return pics.length?pics[k%pics.length]:(c[2]||'💡');}
+function deepText(d){const m=d.match(/^([^：:。.]{2,24})[：:]\s*(.+)$/s);return m?'<p class="sbody"><b class="dhead">'+esc(m[1])+'</b>'+esc(m[2])+'</p>':'<p class="sbody">'+esc(d)+'</p>';}
+function deepVisual(d,c,k){
+  // 1) steps "A → B → C" become a flow diagram
+  const arrows=(d.match(/→/g)||[]).length;
+  if(arrows>=2){let seg=d;const ci=d.search(/[：:]/);if(ci>=0&&ci<d.indexOf('→'))seg=d.slice(ci+1);seg=seg.split(/[。；;]/)[0];
+    const parts=seg.split('→').map(x=>x.trim()).filter(Boolean).slice(0,6);
+    if(parts.length>=3)return '<div class="dvis flow">'+parts.map((x,i)=>{const m=x.match(/^([^（(]+)[（(]([^）)]*)[）)]?/);const main=(m?m[1]:x).replace(/[，,。.]$/,'').trim(),sub=m?m[2]:'';return (i?'<span class="farrow">→</span>':'')+'<span class="fbox"><b>'+esc(main)+'</b>'+(sub?'<small>'+esc(sub.length>28?sub.slice(0,27)+'…':sub)+'</small>':'')+'</span>';}).join('')+'</div>';}
+  // 2) a formula "X = Y ÷ Z" becomes a big formula card
+  const f=d.match(/([^；;。，,：:]{1,30}?\s*=\s*[^；;。]{1,40}?[÷×÷\/][^；;。]{1,30})/);
+  if(f)return '<div class="dvis formula"><span class="femo">🧮</span><span class="ftext">'+esc(f[1].trim())+'</span></div>';
+  // 3) otherwise a big emoji picked from the keywords
+  return '<div class="dvis hero"><span>'+pickEmoji(d,c,k)+'</span></div>';}
+function sceneEmoji(t,c,j){return '<span>'+pickEmoji(t,c,j+1)+'</span>';}
 function chartSVG(c){
   if(c.k==='table') return '<div class="ctable"><table><thead><tr>'+c.h.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+c.r.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?'':' class="rh"')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   if(c.k==='anatomy') return anatomy();
@@ -2762,9 +2798,9 @@ function openCard(id){
     '<div class="blk"><h4>'+tr('🥐 生活例子','🥐 Everyday example')+'</h4><p class="sbody">'+esc(v.ex)+'</p></div>',
     '<div class="trap blk"><h4>'+tr('⚠️ 新手常踩的坑','⚠️ Common beginner trap')+'</h4><p class="sbody">'+esc(v.trap)+'</p></div>',
     '<div class="quiz"><div class="blk"><h4>'+tr('✏️ 小测验','✏️ Quick quiz')+'</h4></div><p class="q">'+esc(q[0])+'</p><div class="opts">'+q[1].map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><p class="why" id="qWhy" aria-live="polite"></p></div>'];
-  const S2=ex.deep.map((d,k)=>'<div class="deepcard"><span class="dnum">'+(k+1)+'</span><p class="sbody">'+esc(d)+'</p></div>');
+  const S2=ex.deep.map((d,k)=>'<div class="deepcard">'+deepVisual(d,c,k)+'<div class="dtext"><span class="dnum">'+(k+1)+'</span>'+deepText(d)+'</div></div>');
   const S3=ex.cases.map(k=>'<div class="case"><span class="ctag '+k.tag+'">'+TAGN[k.tag]+'</span><h3>'+esc(k.t)+'</h3>'+(k.c?'<div class="cbox">'+chartSVG(k.c)+'</div>'+(k.c.src?'<p class="src">'+tr('资料：','Source: ')+esc(k.c.src)+'</p>':''):'')+'<p>'+esc(k.x)+'</p><p class="lesson">👉 '+esc(k.l)+'</p></div>');
-  const S4=ex.drills.map((d,j)=>'<div class="drillcard"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><p class="sbody">'+esc(d[0])+'</p><details class="drill"><summary><span>'+tr('先想一想，再点开看思路','Think first, then tap to see the reasoning')+'</span></summary><div class="a">'+esc(d[1])+'</div></details></div>');
+  const S4=ex.drills.map((d,j)=>'<div class="drillcard chat"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><div class="cscene">'+sceneEmoji(d[0]+' '+d[1],c,j)+'</div><div class="cmsg me"><span class="cav">🙋</span><p class="cbub">'+esc(d[0])+'</p></div><details class="drill chatd"><summary><span>💭 '+tr('先想一想，再点开看教练怎么说','Think first, then tap to hear the coach')+'</span></summary><div class="cmsg coach"><span class="cav">🧑‍🏫</span><p class="cbub">'+esc(d[1])+'</p></div></details></div>');
   const NEXT={intro:'deep',deep:'cases',cases:'drills',drills:null};
   const deck=(k,arr)=>'<div class="slides" data-s="'+k+'">'+arr.map((h,n)=>'<section class="slide"><div class="sno">'+(n+1)+' / '+arr.length+'</div>'+h+'</section>').join('')+'</div><div class="snav"><button class="btn sprev" aria-label="'+tr('上一张','Previous')+'">←</button><div class="sdots">'+arr.map((_,n)=>'<i'+(n?'':' class="on"')+'></i>').join('')+'</div><button class="btn primary snext"></button></div>';
   const P={intro:deck('intro',S1),deep:deck('deep',S2),cases:deck('cases',S3),drills:deck('drills',S4)};
