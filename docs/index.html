@@ -577,6 +577,15 @@ body.noscroll{overflow:hidden}
 .ncard.read{opacity:.72}.nread{font-size:12px;color:var(--muted);font-weight:600}
 .avsave{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:20px;cursor:pointer}
 .avsave.on{background:var(--b-money-soft);border-color:#E8B640}
+/* card menus for long pages */
+.pgmenu{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}.pgmenu[hidden],.pgback[hidden]{display:none!important}
+.pgcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pgico{font-size:34px;flex:none;width:46px;text-align:center}.pgtx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.pgtx b{font-size:17px}.pgtx small{color:var(--muted);font-size:13px;line-height:1.45}
+.pgst{flex:none;color:var(--muted);font-size:22px}
+.pgback{display:inline-flex;align-items:center;margin:0 0 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;min-height:42px}
+#v-adv .advnav{display:none}
+.week .wh{cursor:pointer}.wprog{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);background:var(--b-tools-soft);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.week.closed .task{display:none}.week.closed{gap:0}.week .wh::after{content:"▾";color:var(--muted);margin-left:8px}.week.closed .wh::after{content:"▸"}
 /* learn units */
 #v-map .map,#v-map .lrows,#v-map .lkey,#v-map #learn>div:first-child,#v-map h3[data-i18n="t14"],#v-map label[for="onlyNew"],#v-map label[for="onlyMarked"]{display:none!important}
 #v-map .learn{display:block;border:0;background:transparent;padding:0;margin:0 0 14px}
@@ -2391,11 +2400,12 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
-function navBack(kind){if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
+function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
+function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);window.scrollTo(0,0);}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
  else if(top.k==='card')closeCard(true);
+ else if(top.k==='pg'){pgSec[top.v]=null;pager(top.v);window.scrollTo(0,0);}
  else if(top.k==='set'){if(prev&&prev.k==='set'){setSec=null;showSet();}else closeSettings(true);}});
 const isStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swipe back (handled through history), so only in the home-screen app
@@ -2519,6 +2529,35 @@ function renderUnitList(b){const el=$('#unitList');if(!el)return;
 function openUnit(b,fromHist){window._curUnit=b;const v=artEl(),st=unitStats(b),pc=st.n?Math.round(st.k/st.n*100):0;
  const html='<div class="unithero b-'+b+'"><span class="uico">'+BR[b].ico+'</span><div><h1>'+esc(brN(b))+'</h1><p class="aven">'+esc(brW(b))+'</p><span class="ubar"><i style="width:'+pc+'%"></i></span><small>'+tr('已懂 ','Understood ')+st.k+' / '+st.n+'</small></div></div><div class="ulist b-'+b+'" id="unitList"></div>';
  artShow(v,{unit:b},fromHist,html,BR[b].ico+' '+esc(brN(b)));renderUnitList(b);}
+// ===== Long pages as a menu of cards: tap a card to see just that part (research, portfolios, advanced)
+const PAGER={research:{icons:['⛅','😱','🔍','🗓️','📝']},portfolio:{icons:['🧺','❓','🩺','🧱','🚦']},adv:{items:'.advmod',head:true}};
+const pgSec={};
+function pager(v){const cfgp=PAGER[v],root=$('#v-'+v);if(!cfgp||!root)return;
+ const all=[...root.querySelectorAll(':scope>.section')],items=cfgp.items?all.filter(x=>x.matches(cfgp.items)):all,head=cfgp.head?all[0]:null;
+ let menu=root.querySelector(':scope>.pgmenu');if(!menu){menu=document.createElement('div');menu.className='pgmenu';(head||all[0]).before(menu);if(head)head.after(menu);}
+ let back=root.querySelector(':scope>.pgback');if(!back){back=document.createElement('button');back.className='pgback';root.prepend(back);back.onclick=()=>navBack('pg');}
+ const done=S.adv||{};
+ menu.innerHTML=items.map((x,i)=>{const h=x.querySelector('h2')||x.querySelector('h3'),t=h?h.textContent.trim():'',m=t.match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u),ico=(cfgp.icons&&cfgp.icons[i])||(m?m[1]:'📄'),title=m?m[2]:t;
+  const lead=x.querySelector('p.lead'),sub=lead?lead.textContent.trim():'',id=(x.id||'').replace('adv-','');
+  return '<button class="pgcard" data-pg="'+i+'"><span class="pgico">'+ico+'</span><span class="pgtx"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub.length>46?sub.slice(0,45)+'…':sub)+'</small>':'')+'</span><span class="pgst">'+(v==='adv'&&done[id]?'✓':'›')+'</span></button>';}).join('');
+ menu.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{pgSec[v]=+b.dataset.pg;navPush({k:'pg',v});pager(v);window.scrollTo(0,0);});
+ const i=pgSec[v];if(i!=null&&!items[i])pgSec[v]=null;const on=pgSec[v]!=null;
+ menu.hidden=on;if(head)head.hidden=on;
+ items.forEach((x,j)=>{x.hidden=!on||j!==pgSec[v];});
+ if(!cfgp.items)all.forEach(x=>{if(!items.includes(x))x.hidden=on;});
+ back.hidden=!on;back.textContent='‹ '+(isEN()?VIEW_L[v][2]:VIEW_L[v][1]);}
+// Open the card (part) of a page that contains a given element, then scroll to it
+function openPart(v,id){const el=document.getElementById(id);if(!el)return;const cfgp=PAGER[v],root=$('#v-'+v);
+ const all=[...root.querySelectorAll(':scope>.section')],items=cfgp&&cfgp.items?all.filter(x=>x.matches(cfgp.items)):all,i=items.findIndex(x=>x.contains(el));
+ if(i>=0&&pgSec[v]!==i){pgSec[v]=i;navPush({k:'pg',v});pager(v);}setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);}
+// Starter list: weeks fold up, showing progress; the first unfinished week stays open
+const weekOpen={};
+function planAccordion(){const W=$('#weeks');if(!W)return;const ws=[...W.querySelectorAll('.week')];let firstOpen=-1;
+ ws.forEach((w,i)=>{const t=w.querySelectorAll('.task'),d=w.querySelectorAll('.task.done').length;if(firstOpen<0&&d<t.length)firstOpen=i;
+  let b=w.querySelector('.wprog');if(!b){b=document.createElement('span');b.className='wprog';w.querySelector('.wh').appendChild(b);w.querySelector('.wh').onclick=()=>{weekOpen[i]=w.classList.contains('closed');w.classList.toggle('closed');};}
+  b.textContent=(d===t.length&&t.length?'✓ ':'')+d+' / '+t.length;});
+ ws.forEach((w,i)=>w.classList.toggle('closed',weekOpen[i]!=null?!weekOpen[i]:i!==firstOpen));
+ if(!W._acc){W._acc=1;W.addEventListener('change',()=>setTimeout(()=>{ws.forEach((w,i)=>{const t=w.querySelectorAll('.task'),d=w.querySelectorAll('.task.done').length;w.querySelector('.wprog').textContent=(d===t.length?'✓ ':'')+d+' / '+t.length;});},0));}}
 // ===== Daily market summary (market_brief, written once a day after the Bursa close)
 function briefOf(r){let o=null;try{o=JSON.parse(isEN()?r.en:r.zh);}catch(e){}return o||{};}
 function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day=eq.'+day).then(rs=>{const r=rs[0];if(!r)return;const b=briefOf(r);
@@ -2671,8 +2710,8 @@ function itemView(it){const T={lesson:()=>{const c=byId[it.ref],v=cv(c);return [
  quiz:()=>['🧭',tr('做「哪种组合适合我」小测','Take the “which portfolio suits me” quiz'),tr('练习 · 约 2 分钟','Practice · about 2 min')],
  adv:()=>{const m=ADV_MODS.find(x=>x[0]===it.ref);return [m[1],L2(m[2]),tr('进阶 · 约 15 分钟','Advanced · about 15 min')];}};return T[it.t]();}
 function goItem(it){if(it.t==='lesson'){const v=S.viewed[it.ref]||{};lastTab=['intro','deep','cases','drills'].find(t=>!v[t])||'intro';openCard(it.ref);}
- else if(it.t==='sim'){location.hash='sim';show('sim');}else if(it.t==='xray'||it.t==='quiz'){location.hash='portfolio';show('portfolio');setTimeout(()=>{const el=document.getElementById(it.t==='xray'?'xray':'pq');if(el)el.scrollIntoView({behavior:'smooth'});},80);}
- else if(it.t==='adv'){location.hash='adv';show('adv');setTimeout(()=>{const el=document.getElementById('adv-'+it.ref);if(el)el.scrollIntoView({behavior:'smooth'});},80);}}
+ else if(it.t==='sim'){location.hash='sim';show('sim');}else if(it.t==='xray'||it.t==='quiz'){location.hash='portfolio';show('portfolio');openPart('portfolio',it.t==='xray'?'xray':'pq');}
+ else if(it.t==='adv'){location.hash='adv';show('adv');openPart('adv','adv-'+it.ref);}}
 function todayItems(){const p=S.plan2;if(!p)return [];const d=today(),pd=S.pdone||{};return p.items.filter(it=>(it.day<=d&&!pd[it.id])||pd[it.id]===d);}
 
 // ---------- nav ----------
@@ -3206,6 +3245,10 @@ function show(v){if(!VIEWS.includes(v))v='today';lastView[secOf(v)]=v;curView=v;
   if(v==='paper') renderPaper();
   if(v==='adv') renderAdv();
   if(v==='portfolio') renderXray();
+  // leaving a page that had a part open: back to its card menu
+  {const t=NAV[NAV.length-1];if(t&&t.k==='pg'&&t.v!==v){NAV.pop();pgSec[t.v]=null;pager(t.v);}}
+  if(PAGER[v]) pager(v);
+  if(v==='plan') planAccordion();
   if(v==='news') renderNews();
   if(v==='today') renderToday();
   if(v==='me') renderMe();}
