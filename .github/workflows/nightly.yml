@@ -38,6 +38,12 @@ jobs:
         env:
           INGEST_KEY: ${{ secrets.INGEST_KEY }}
         run: python3 scripts/news_upload.py --raw
+      - name: Stock prices for stock pages, watchlist and paper trading (free, at most every 3 hours)
+        if: always()
+        continue-on-error: true
+        env:
+          INGEST_KEY: ${{ secrets.INGEST_KEY }}
+        run: python3 scripts/check_stocks.py
       - name: Deep analysis of the day's main events (full article, cited and checked)
         if: always() && steps.upload.outcome == 'success'
         env:

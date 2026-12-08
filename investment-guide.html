@@ -491,6 +491,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 /* news refresh */
 .nhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .nrefresh{flex:none;white-space:nowrap}
+.nbtns{display:flex;gap:6px;flex:none}.nbtns .btn{white-space:nowrap;padding:8px 12px}
 /* deep news */
 .ncard.deep{cursor:pointer;border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 .ndeep{font-size:12px;font-weight:700;color:var(--accent);background:var(--b-tools-soft);border-radius:999px;padding:2px 9px}
@@ -542,6 +543,17 @@ body.noscroll{overflow:hidden}
 .drill.chatd{border:0;background:transparent}
 .drill.chatd>summary{justify-content:center;border:1.5px dashed var(--c);border-radius:999px;padding:10px 14px;color:var(--c);display:flex}
 .drill.chatd[open]>summary{display:none}
+/* stocks */
+.avstk button.stk{align-self:flex-start;cursor:pointer;font:inherit;font-size:13px;color:var(--ink)}
+.stkhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.bigp{font-family:var(--display);font-size:34px;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.down{color:var(--bad)}
+.stkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:6px;font:inherit;color:var(--ink);cursor:pointer}
+.stkrow[hidden]{display:none!important}.sname{display:flex;flex-direction:column;min-width:0}.sname small,.sprice small{font-size:12px;color:var(--muted)}.sprice{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}.sprice small.up{color:var(--good)}.sprice small.down{color:var(--bad)}
+.stkg{font-family:var(--body);font-weight:700;font-size:15px;margin:12px 0 6px}
+.stksearch{width:100%;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.wstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wstrip::-webkit-scrollbar{display:none}
+.wchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer;min-width:110px}
+.wchip b{font-size:13.5px}.wchip span{font-variant-numeric:tabular-nums;font-size:13px}
 /* bookmarks & relearn */
 .chip .mk{font-size:12px;margin-left:2px}
 .chip:not(.marked) .mk{display:none}
@@ -2320,9 +2332,10 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function navBack(kind){if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')openArticle(prev.id,true);else closeArt();}else closeCard();}
+function reopen(e){if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
+function navBack(kind){if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
- if(top.k==='art'){if(prev&&prev.k==='art')openArticle(prev.id,true);else closeArt();}
+ if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
  else if(top.k==='card')closeCard(true);});
 const isStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swipe back (handled through history), so only in the home-screen app
@@ -2335,23 +2348,61 @@ function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swi
  el.addEventListener('touchcancel',()=>{if(x0==null)return;x0=null;el.style.transition='transform .2s ease';el.style.transform='';setTimeout(()=>{el.style.transition='';},210);});}
 const SEFF={up:'🟢',down:'🔴',mixed:'🟠',watch:'🟡'};
 function artText(it,lang){let a=it['article_'+lang]||it.article_zh||it.article_en;try{a=typeof a==='string'?JSON.parse(a):a;}catch(e){a=[];}return Array.isArray(a)?a:[];}
-function openArticle(id,fromHist){let v=$('#artView');if(!v){v=document.createElement('div');v.id='artView';v.className='artview';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');document.body.appendChild(v);edgeSwipe(v,()=>navBack('art'));}
+function artEl(){let v=$('#artView');if(!v){v=document.createElement('div');v.id='artView';v.className='artview';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');document.body.appendChild(v);edgeSwipe(v,()=>navBack('art'));}return v;}
+function artShow(v,entry,fromHist,html,meta){v.innerHTML='<div class="avbar"><button class="avback" id="avBack">← '+tr('返回','Back')+'</button><span class="avmeta">'+meta+'</span></div><div class="avscroll" id="avScroll"><div class="avbody">'+html+'</div></div>';
+ const wasOpen=!v.hidden;v.hidden=false;v.style.transform='';document.body.classList.add('noscroll');$('#avScroll').scrollTop=0;if(!wasOpen||!fromHist)navPush(Object.assign({k:'art'},entry));$('#avBack').onclick=()=>navBack('art');}
+// ===== Stocks: prices (stock_snap, daily closes from Yahoo), stock pages, list and watchlist
+let STK=null,STK_T=0;
+function loadStocks(){if(STK&&Date.now()-STK_T<6e5)return Promise.resolve(STK);return nGet('stock_snap?select=*').then(r=>{STK={};r.forEach(x=>{STK[x.y]=x;});STK_T=Date.now();return STK;});}
+function stkChg(x,n){const v=x&&x.v||[];if(v.length<2)return null;const a=v[Math.max(0,v.length-1-(n||1))],b=v[v.length-1];return a?b/a-1:null;}
+const pctS=c=>c==null?'—':(c>=0?'▲ ':'▼ ')+(Math.abs(c)*100).toFixed(2)+'%';
+const isWatch=y=>!!(S.watch&&S.watch[y]&&S.watch[y].on);
+function toggleWatch(y){S.watch=S.watch||{};S.watch[y]={on:!isWatch(y),t:Date.now()};save();}
+function stkRow(x){const c=stkChg(x,1),last=x.v&&x.v[x.v.length-1];return '<button class="stkrow" data-stk="'+esc(x.y)+'"><span class="sname"><b>'+esc(x.name)+'</b><small>'+esc(x.code)+(isWatch(x.y)?' · ⭐':'')+'</small></span><span class="sprice"><b>'+(last!=null?(+last).toFixed(last<10?3:2):'—')+'</b><small class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</small></span></button>';}
+function bindStk(root){root.querySelectorAll('[data-stk]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();openStock(b.dataset.stk);});}
+function openStock(y,fromHist){const v=artEl();loadStocks().then(all=>{const x=all[y];
+  if(!x){artShow(v,{stock:y},fromHist,'<p class="note">'+tr('这只股票的价格资料还没准备好，稍后再看。','Price data for this stock isn’t ready yet; check back later.')+'</p>','📈');return;}
+  const n=(x.v||[]).length,last=x.v[n-1],c1=stkChg(x,1),cAll=stkChg(x,n-1),w=isWatch(y);
+  const html='<h1>'+esc(x.name)+'</h1><p class="aven">'+esc(x.code)+' · '+esc(x.y)+' · '+esc(x.cur||'')+'</p>'+
+   '<div class="stkhead"><b class="bigp">'+(+last).toFixed(last<10?3:2)+'</b><span class="'+(c1>=0?'up':'down')+'">'+pctS(c1)+' '+tr('（比前一天）','(vs previous day)')+'</span><span class="'+(cAll>=0?'up':'down')+'">'+pctS(cAll)+' '+tr('（'+n+' 个交易日）','('+n+' trading days)')+'</span></div>'+
+   '<button class="btn '+(w?'':'primary')+'" id="stkWatch">'+(w?'⭐ '+tr('已在自选（点一下移除）','In watchlist (tap to remove)'):'☆ '+tr('加入自选','Add to watchlist'))+'</button>'+
+   '<div class="cbox">'+chartSVG({k:'line',x:x.x.map(d=>d.slice(5)),s:[[x.name,x.v,cAll>=0?'var(--good)':'var(--bad)']],u:''})+'</div>'+
+   '<p class="src">'+tr('每日收盘价（Yahoo Finance），每 3 小时更新，不是即时报价。','Daily closing prices (Yahoo Finance), refreshed every 3 hours; not live quotes.')+'</p>'+
+   '<div class="avbox"><h3>📚 '+tr('看不懂这张图？','Not sure how to read this?')+'</h3><div class="seg wrapseg"><button data-lesson="pctchg">📈 '+tr('涨跌与涨幅','Change & % change')+'</button><button data-lesson="timeframe">🗓️ '+tr('时间周期','Timeframes')+'</button><button data-lesson="quote">🧾 '+tr('报价页用词','Quote page terms')+'</button></div></div>'+
+   '<div class="avbox"><h3>📰 '+tr('相关深度分析','Related in-depth news')+'</h3><div id="stkNews"><p class="note">'+tr('载入中…','Loading…')+'</p></div></div>';
+  artShow(v,{stock:y},fromHist,html,'📈 '+tr('股票','Stock'));
+  $('#stkWatch').onclick=()=>{toggleWatch(y);openStock(y,true);if(!$('#v-news').hidden)renderNews();};
+  v.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.lesson);});
+  nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&depth=eq.deep&stocks=cs.'+encodeURIComponent(JSON.stringify([{y}]))+'&order=day.desc&limit=20').then(rs=>{const el=$('#stkNews');if(!el)return;
+   el.innerHTML=rs.length?'<ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a></li>').join('')+'</ol>':'<p class="note">'+tr('过去 180 天还没有提到这只股票的深度分析。','No in-depth news has mentioned this stock in the past 180 days.')+'</p>';
+   el.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});
+ }).catch(e=>{artShow(v,{stock:y},fromHist,'<p class="note">'+tr('暂时连不上资料库：','Can’t reach the database right now: ')+esc(e.message)+'</p>','📈');});}
+function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const xs=Object.values(all);const grp=[['my','🇲🇾 Bursa Malaysia'],['us','🇺🇸 '+tr('美股','US stocks')],['other','🌐 '+tr('其他','Others')]];
+  const mk=x=>/\.KL$/.test(x.y)?'my':(/^[A-Z.\-]+$/.test(x.y)?'us':'other');
+  const wl=xs.filter(x=>isWatch(x.y));
+  const html='<h1>📈 '+tr('股票','Stocks')+'</h1><input class="stksearch" id="stkQ" placeholder="'+tr('搜索名称或代码…','Search name or code…')+'">'+
+   (wl.length?'<h3 class="stkg">⭐ '+tr('我的自选','My watchlist')+'</h3>'+wl.map(stkRow).join(''):'<p class="note">'+tr('点任何一只股票，按「☆ 加入自选」，它就会出现在这里和新闻页上方。','Open any stock and tap “☆ Add to watchlist”; it will then appear here and at the top of the News page.')+'</p>')+
+   grp.map(g=>{const r=xs.filter(x=>mk(x)===g[0]).sort((a,b)=>a.name.localeCompare(b.name));return r.length?'<h3 class="stkg">'+g[1]+'</h3>'+r.map(stkRow).join(''):'';}).join('')+
+   (xs.length?'':'<p class="note">'+tr('股票价格资料还没准备好，下一次自动更新后就会出现。','Stock prices aren’t ready yet; they appear after the next automatic update.')+'</p>')+
+   '<p class="src">'+tr('每日收盘价（Yahoo Finance），每 3 小时更新，不是即时报价。','Daily closing prices (Yahoo Finance), refreshed every 3 hours; not live quotes.')+'</p>';
+  artShow(v,{list:1},fromHist,html,'📈 '+tr('股票列表','Stock list'));bindStk(v);
+  const q=$('#stkQ');q.oninput=()=>{const t=q.value.trim().toLowerCase();v.querySelectorAll('.stkrow').forEach(r=>{r.hidden=!!t&&!r.textContent.toLowerCase().includes(t);});};
+ }).catch(e=>{artShow(v,{list:1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📈');});}
+function openArticle(id,fromHist){const v=artEl();
  const show=it=>{window._nItems[it.id]=it;const lang=isEN()?'en':'zh',L=(f)=>it[f+'_'+lang]||it[f+'_zh']||it[f+'_en']||'';const srcs=it.sources||[];const multi=srcs.length>1;
   const ind=((NEWS_I[it.country]||[]).find(i=>i[0]===it.industry)||['','📰','','']);
   const paras=artText(it,lang).map(p=>'<p>'+p.map(l=>esc(l.t)+(multi&&l.src?'<sup>'+l.src.map(n=>n+1).join(',')+'</sup>':'')).join(isEN()?' ':'')+'</p>').join('');
-  v.innerHTML='<div class="avbar"><button class="avback" id="avBack">← '+tr('返回','Back')+'</button><span class="avmeta">'+ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||'')+'</span></div><div class="avscroll" id="avScroll"><div class="avbody">'+
+  artShow(v,{id:it.id},fromHist,
    '<h1>'+esc(L('title'))+'</h1>'+(isEN()||!it.title_en?'':'<p class="aven">'+esc(it.title_en)+'</p>')+
    (L('summary')?'<p class="avlead">'+esc(L('summary'))+'</p>':'')+
    ((it.points||[]).length?'<div class="avbox"><h3>🔢 '+tr('关键事实与数字','Key facts & numbers')+'</h3><ul>'+it.points.map(p=>'<li>'+esc(isEN()?p.en:p.zh)+'</li>').join('')+'</ul></div>':'')+
    '<div class="avart">'+paras+'</div>'+
    (L('meaning')?'<div class="avbox mean"><h3>💡 '+tr('这代表什么（AI 分析）','What it means (AI analysis)')+'</h3><p>'+esc(L('meaning'))+'</p></div>':'')+
-   ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><b class="stk '+x.effect+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small></b><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'</div>':'')+
+   ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票名称看价格走势和相关新闻。','Tap a stock to see its price trend and related news.')+'</p></div>':'')+
    '<div id="avRel"></div>'+
    '<div class="avbox"><h3>🔗 '+tr('来源','Sources')+'</h3><ol class="avsrc">'+(srcs.length?srcs:[{outlet:it.source,title:it.title_en,url:it.url}]).map(x=>'<li>'+esc(x.outlet||'')+' — <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' ↗</a></li>').join('')+'</ol></div>'+
-   '<p class="note">'+tr('这篇由 AI 读完原文后用中文写成，每一句都标明出处并由程序核对过数字，没有出处的内容已删除。「这代表什么」是 AI 的分析，不是事实，也不是投资建议。','Written by AI after reading the original article(s); every sentence cites its source and numbers were checked by a program; anything without a source was removed. “What it means” is AI analysis, not fact and not investment advice.')+'</p></div></div>';
-  const wasOpen=!v.hidden;v.hidden=false;v.style.transform='';document.body.classList.add('noscroll');$('#avScroll').scrollTop=0;
-  if(!wasOpen||!fromHist)navPush({k:'art',id:it.id});
-  $('#avBack').onclick=()=>navBack('art');
+   '<p class="note">'+tr('这篇由 AI 读完原文后用中文写成，每一句都标明出处并由程序核对过数字，没有出处的内容已删除。「这代表什么」是 AI 的分析，不是事实，也不是投资建议。','Written by AI after reading the original article(s); every sentence cites its source and numbers were checked by a program; anything without a source was removed. “What it means” is AI analysis, not fact and not investment advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''));
+  bindStk(v);
   const rel=(it.related||[]).filter(Boolean);
   if(rel.length)nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&id=in.('+rel.join(',')+')&order=day.desc').then(rs=>{const el=$('#avRel');if(!el||!rs.length)return;
    el.innerHTML='<div class="avbox"><h3>🧵 '+tr('来龙去脉（相关旧闻）','The backstory (related earlier news)')+'</h3><ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a><br><span class="note">'+esc(isEN()?(r.summary_en||''):(r.summary_zh||r.summary_en||''))+'</span></li>').join('')+'</ol></div>';
@@ -2361,13 +2412,16 @@ function openArticle(id,fromHist){let v=$('#artView');if(!v){v=document.createEl
 function renderNews(){const root=$('#newsRoot');if(!root)return;
  const c=window.APP_CONFIG;if(!c||!c.SUPABASE_URL||/YOUR-PROJECT/.test(c.SUPABASE_URL)){root.innerHTML='<div class="panel"><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p>'+tr('财经新闻需要每天连接外部资料，只在 App 版提供。','Financial news needs a daily connection to outside data, so it is only available in the App version.')+'</p><p><a href="https://xinnying17-source.github.io/Investment/#news" target="_blank" rel="noopener">'+tr('打开 App 版的财经新闻 ↗','Open financial news in the App ↗')+'</a></p></div>';return;}
  const inds=NEWS_I[newsC],from=dayStr(new Date(Date.now()-(newsRange==='today'?1:7)*864e5)),wk=dayStr(new Date(Date.now()-7*864e5));
- root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div>'+
+ root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div class="wstrip" id="wStrip"></div>'+
  '<div class="mstrip" id="mstrip"></div>'+
  '<div class="ntabs"><div class="seg" role="group">'+Object.keys(NEWS_C).map(k=>'<button data-nc="'+k+'" aria-pressed="'+(k===newsC)+'">'+NEWS_C[k][0]+' '+(isEN()?NEWS_C[k][2]:NEWS_C[k][1])+'</button>').join('')+'</div><div class="seg" role="group"><button data-nr="today" aria-pressed="'+(newsRange==='today')+'">'+tr('今天','Today')+'</button><button data-nr="week" aria-pressed="'+(newsRange==='week')+'">'+tr('过去 7 天','Past 7 days')+'</button></div></div>'+
- '<div class="nind" id="nInd"><button class="nchip'+(newsI===''?' on':'')+'" data-ni="">'+tr('全部行业','All industries')+'</button>'+inds.map(i=>'<button class="nchip'+(newsI===i[0]?' on':'')+'" data-ni="'+i[0]+'">'+i[1]+' '+(isEN()?i[3]:i[2])+' <span class="n" data-cnt="'+i[0]+'"></span></button>').join('')+'</div>'+
+ '<div class="nind" id="nInd"><button class="nchip'+(newsI===''?' on':'')+'" data-ni="">'+tr('全部行业','All industries')+'</button><button class="nchip'+(newsI==='watch'?' on':'')+'" data-ni="watch">⭐ '+tr('自选股相关','My watchlist')+'</button>'+inds.map(i=>'<button class="nchip'+(newsI===i[0]?' on':'')+'" data-ni="'+i[0]+'">'+i[1]+' '+(isEN()?i[3]:i[2])+' <span class="n" data-cnt="'+i[0]+'"></span></button>').join('')+'</div>'+
  '<div id="nList" class="nlist"><p class="note">'+tr('载入中…','Loading…')+'</p></div><div id="nStory"></div>'+
  '<p class="note">'+tr('中文摘要由 AI 只根据新闻标题（和其他媒体对同一事件的标题）用白话改写，不加入标题以外的细节，再由第二道 AI 和程序逐条核对（包括每个数字）才发布；没通过核对的只显示原标题。完整内容请看原文。新闻只保留 7 天。这里只用于学习，不是投资建议。','Summaries are plain-language rewrites of the headline only (plus other outlets’ headlines on the same story), with no added details. A second AI pass and a program check every line, including every number, before publishing; anything that fails shows the original headline only. Read the original for full details. News is kept for 7 days. For learning only, not investment advice.')+'</p></div>';
  root.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{newsC=b.dataset.nc;newsI='';renderNews();});
+ $('#nStocks').onclick=()=>openStockList();
+ const wl=Object.keys(S.watch||{}).filter(isWatch);
+ if(wl.length)loadStocks().then(all=>{const el=$('#wStrip');if(!el)return;el.innerHTML=wl.map(y=>all[y]).filter(Boolean).map(x=>{const c=stkChg(x,1),l=x.v[x.v.length-1];return '<button class="wchip" data-stk="'+esc(x.y)+'"><b>⭐ '+esc(x.name)+'</b><span>'+(+l).toFixed(l<10?3:2)+' <span class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</span></span></button>';}).join('');bindStk(el);}).catch(()=>{});
  $('#nRefresh').onclick=()=>{const before=window._nTop||'';newsCache={};window._nRefreshFrom=before;renderNews();const b=$('#nRefresh');b.disabled=true;b.textContent='⏳ '+tr('刷新中…','Refreshing…');};
  root.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{newsRange=b.dataset.nr;renderNews();});
  root.querySelectorAll('[data-ni]').forEach(b=>b.onclick=()=>{newsI=b.dataset.ni;renderNews();});
@@ -2379,8 +2433,10 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
   $('#mstrip').innerHTML=mk.map(m=>{const v=m.v||[],ch=v.length>1?v[v.length-1]/v[0]-1:0;return '<div class="mcell"><small>'+(isEN()?m.name_en:m.name_zh)+'</small><b>'+(v.length?(+v[v.length-1]).toLocaleString('en-MY',{maximumFractionDigits:v[v.length-1]<10?4:2}):'—')+'</b>'+spark(v,ch>=0?'var(--good)':'var(--bad)')+'<small style="color:'+(ch>=0?'var(--good)':'var(--bad)')+'">'+pct(ch)+' · '+(v.length)+tr(' 天',' days')+'</small></div>';}).join('');
   const cc={};cnt.forEach(r=>{cc[r.industry]=(cc[r.industry]||0)+1;});root.querySelectorAll('[data-cnt]').forEach(s=>{const n=cc[s.dataset.cnt]||0;s.textContent=n?n:'';});
  }).catch(e=>{$('#nMeta').textContent=tr('暂时连不上新闻资料库：','Can’t reach the news database right now: ')+e.message;});
- nGet('news_items?select=*&country=eq.'+newsC+(newsI?'&industry=eq.'+newsI:'')+'&day=gte.'+from+'&order=published_at.desc&limit=80').then(items=>{
-  const el=$('#nList');if(!items.length){el.innerHTML='<div class="panel"><p>'+(newsRange==='today'?tr('这个范围今天没有重要新闻。','No important news here today.')+' <button class="pill" data-nr2="week">'+tr('看过去 7 天','See the past 7 days')+'</button>':tr('过去 7 天没有这个行业的新闻。','No news for this industry in the past 7 days.'))+'</p></div>';const b=el.querySelector('[data-nr2]');if(b)b.onclick=()=>{newsRange='week';renderNews();};return;}
+ (newsI==='watch'?nGet('news_items?select=*&depth=eq.deep&day=gte.'+dayStr(new Date(Date.now()-7*864e5))+'&order=published_at.desc&limit=200').then(r=>{const w=new Set(Object.keys(S.watch||{}).filter(isWatch));return r.filter(i=>(i.stocks||[]).some(x=>w.has(x.y)));})
+  :nGet('news_items?select=*&country=eq.'+newsC+(newsI?'&industry=eq.'+newsI:'')+'&day=gte.'+from+'&order=published_at.desc&limit=80')).then(items=>{
+  const el=$('#nList');if(!items.length&&newsI==='watch'){el.innerHTML='<div class="panel"><p>'+(Object.keys(S.watch||{}).some(isWatch)?tr('过去 7 天的深度分析里，还没有提到你的自选股。','No in-depth news in the past 7 days mentions your watchlist stocks yet.'):tr('你还没有自选股。按右上角「📈 股票」，打开任何一只股票，按「☆ 加入自选」。','You have no watchlist stocks yet. Tap “📈 Stocks” at the top right, open any stock and tap “☆ Add to watchlist”.'))+'</p></div>';return;}
+  if(!items.length){el.innerHTML='<div class="panel"><p>'+(newsRange==='today'?tr('这个范围今天没有重要新闻。','No important news here today.')+' <button class="pill" data-nr2="week">'+tr('看过去 7 天','See the past 7 days')+'</button>':tr('过去 7 天没有这个行业的新闻。','No news for this industry in the past 7 days.'))+'</p></div>';const b=el.querySelector('[data-nr2]');if(b)b.onclick=()=>{newsRange='week';renderNews();};return;}
   items=items.filter(i=>i.depth!=='dup');window._nItems=window._nItems||{};items.forEach(i=>{window._nItems[i.id]=i;});
   const rank=i=>(i.depth==='deep'?2:0)+(i.summary_zh?1:0);
   items.sort((x,y)=>x.day===y.day?(rank(y)-rank(x)):(x.day<y.day?1:-1));
@@ -2675,7 +2731,7 @@ function mergeRemote(r){if(!r)return;
   if(r.plan2&&(!S.plan2||(r.plan2.created||0)>(S.plan2.created||0))){S.plan2=r.plan2;S.pdone=r.pdone||{};}else if(r.plan2&&S.plan2&&r.plan2.created===S.plan2.created)S.pdone=Object.assign({},r.pdone||{},S.pdone||{});
   if((r.updatedAt||0)>(S.updatedAt||0)&&r.cfg)S.cfg=r.cfg;
   if(r.pqDone)S.pqDone=true;
-  ['marks','relearn'].forEach(k=>{if(!r[k])return;S[k]=S[k]||{};for(const id in r[k]){const a=S[k][id],b=r[k][id];if(!a||(b.t||0)>(a.t||0))S[k][id]=b;}});
+  ['marks','relearn','watch'].forEach(k=>{if(!r[k])return;S[k]=S[k]||{};for(const id in r[k]){const a=S[k][id],b=r[k][id];if(!a||(b.t||0)>(a.t||0))S[k][id]=b;}});
   ['known','plan','adv','road'].forEach(k=>{S[k]=Object.assign({},r[k]||{},S[k]||{});});
   const v=r.viewed||{};for(const id in v){S.viewed[id]=Object.assign({},v[id],S.viewed[id]||{});}
   if((r.updatedAt||0)>(S.updatedAt||0)&&r.notes)S.notes=r.notes;
