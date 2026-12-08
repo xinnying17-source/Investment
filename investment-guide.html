@@ -320,7 +320,7 @@ svg.chart .ctext{fill:var(--bg);font-size:12.5px;font-weight:700}
 #settings{position:fixed;inset:0;left:0;top:0;transform:none;width:auto;max-height:none;border-radius:0;border:0;box-shadow:none;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;z-index:62;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
 @media (min-width:821px){#settings{left:50%;right:auto;width:min(560px,100%);transform:translateX(-50%);box-shadow:var(--shadow)}}
 #settings .sethead{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;border-bottom:1px solid var(--line)}
-@media (display-mode: standalone){#settings .sethead{padding-top:max(calc(env(safe-area-inset-top,0px) + 12px),58px)}}
+
 #settings .sethead h2{display:flex;align-items:center;gap:10px;font-size:22px}
 .setback{border:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;min-height:40px}
 .setmenu{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -373,7 +373,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 
 /* ===== App shell v2 ===== */
 .tabs{display:none}
-.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;min-width:0}
 .brand b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0D7A63,#17302A);display:grid;place-items:center;font-size:18px;flex:none}
@@ -533,7 +533,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .avtl li{margin-bottom:6px}
 body.noscroll{overflow:hidden}
 /* home-screen app on notch / Dynamic Island iPhones: keep full-screen page headers clear of the status bar */
-@media (display-mode: standalone){.avbar{padding-top:max(calc(env(safe-area-inset-top,0px) + 8px),54px)}.drawer{padding-top:max(env(safe-area-inset-top,0px),46px)}}
+
 /* pictures on text slides */
 .deepcard .dvis{display:flex;align-items:center;justify-content:center;border-radius:16px;background:var(--soft);padding:16px 12px;min-height:110px}
 .dvis.hero span{font-size:72px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
