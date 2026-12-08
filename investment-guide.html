@@ -543,6 +543,10 @@ body.noscroll{overflow:hidden}
 .drill.chatd{border:0;background:transparent}
 .drill.chatd>summary{justify-content:center;border:1.5px dashed var(--c);border-radius:999px;padding:10px 14px;color:var(--c);display:flex}
 .drill.chatd[open]>summary{display:none}
+/* daily brief */
+.briefcard{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:0;border-radius:20px;padding:16px 18px;margin-bottom:12px;background:linear-gradient(135deg,var(--b-money-soft),var(--b-tools-soft));box-shadow:var(--shadow)}
+.briefcard .bk{font-size:12.5px;font-weight:700;color:var(--b-money)}.briefcard b{font-size:18px;line-height:1.4}.briefcard .bp{font-size:14px;color:var(--ink);opacity:.85}.briefcard .bm{font-size:13.5px;font-weight:700;color:var(--accent)}
+.bref{font-size:12px;margin-left:2px}
 /* stocks */
 .avstk button.stk{align-self:flex-start;cursor:pointer;font:inherit;font-size:13px;color:var(--ink)}
 .stkhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.bigp{font-family:var(--display);font-size:34px;font-variant-numeric:tabular-nums}
@@ -2332,7 +2336,7 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
+function reopen(e){if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
 function navBack(kind){if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
@@ -2388,6 +2392,17 @@ function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const x
   artShow(v,{list:1},fromHist,html,'📈 '+tr('股票列表','Stock list'));bindStk(v);
   const q=$('#stkQ');q.oninput=()=>{const t=q.value.trim().toLowerCase();v.querySelectorAll('.stkrow').forEach(r=>{r.hidden=!!t&&!r.textContent.toLowerCase().includes(t);});};
  }).catch(e=>{artShow(v,{list:1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📈');});}
+// ===== Daily market summary (market_brief, written once a day after the Bursa close)
+function briefOf(r){let o=null;try{o=JSON.parse(isEN()?r.en:r.zh);}catch(e){}return o||{};}
+function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day=eq.'+day).then(rs=>{const r=rs[0];if(!r)return;const b=briefOf(r);
+  const html='<h1>🌅 '+esc(b.title||'')+'</h1><p class="aven">'+tr('每日市场总结 · ','Daily market summary · ')+esc(r.day)+'</p>'+
+   '<div class="avbox"><h3>📌 '+tr('今天的重点','Today’s key points')+'</h3><ul>'+(b.points||[]).map(p=>'<li>'+esc(p.t)+((p.ids||[]).length?' '+p.ids.map((id,i)=>'<a href="#" class="bref" data-rel="'+esc(id)+'">['+(i+1)+']</a>').join(''):'')+'</li>').join('')+'</ul></div>'+
+   ((b.markets||[]).length?'<div class="avbox"><h3>📊 '+tr('各市场','Markets')+'</h3>'+b.markets.map(m=>'<p><b>'+esc(m.name)+'</b>：'+esc(m.t)+'</p>').join('')+'</div>':'')+
+   (b.trend?'<div class="avbox mean"><h3>🧭 '+tr('趋势与留意（AI 分析）','Trend & what to watch (AI analysis)')+'</h3><p>'+esc(b.trend)+'</p></div>':'')+
+   (b.lesson?'<div class="avbox"><h3>📚 '+tr('今天可以学的','Today’s lesson')+'</h3><p>'+esc(b.lesson)+'</p></div>':'')+
+   '<p class="note">'+tr('由 AI 只根据当天的新闻摘要和收盘价写成，每个数字都由程序核对过来源。趋势是 AI 的分析，不是预测，也不是投资建议。','Written by AI only from the day’s news summaries and closing prices; every number was checked against the input by a program. The trend is AI analysis, not a forecast and not investment advice.')+'</p>';
+  artShow(v,{brief:day},fromHist,html,'🌅 '+tr('每日市场总结','Daily market summary'));
+  v.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});}
 function openArticle(id,fromHist){const v=artEl();
  const show=it=>{window._nItems[it.id]=it;const lang=isEN()?'en':'zh',L=(f)=>it[f+'_'+lang]||it[f+'_zh']||it[f+'_en']||'';const srcs=it.sources||[];const multi=srcs.length>1;
   const ind=((NEWS_I[it.country]||[]).find(i=>i[0]===it.industry)||['','📰','','']);
@@ -2412,7 +2427,7 @@ function openArticle(id,fromHist){const v=artEl();
 function renderNews(){const root=$('#newsRoot');if(!root)return;
  const c=window.APP_CONFIG;if(!c||!c.SUPABASE_URL||/YOUR-PROJECT/.test(c.SUPABASE_URL)){root.innerHTML='<div class="panel"><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p>'+tr('财经新闻需要每天连接外部资料，只在 App 版提供。','Financial news needs a daily connection to outside data, so it is only available in the App version.')+'</p><p><a href="https://xinnying17-source.github.io/Investment/#news" target="_blank" rel="noopener">'+tr('打开 App 版的财经新闻 ↗','Open financial news in the App ↗')+'</a></p></div>';return;}
  const inds=NEWS_I[newsC],from=dayStr(new Date(Date.now()-(newsRange==='today'?1:7)*864e5)),wk=dayStr(new Date(Date.now()-7*864e5));
- root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div class="wstrip" id="wStrip"></div>'+
+ root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div id="nBrief"></div><div class="wstrip" id="wStrip"></div>'+
  '<div class="mstrip" id="mstrip"></div>'+
  '<div class="ntabs"><div class="seg" role="group">'+Object.keys(NEWS_C).map(k=>'<button data-nc="'+k+'" aria-pressed="'+(k===newsC)+'">'+NEWS_C[k][0]+' '+(isEN()?NEWS_C[k][2]:NEWS_C[k][1])+'</button>').join('')+'</div><div class="seg" role="group"><button data-nr="today" aria-pressed="'+(newsRange==='today')+'">'+tr('今天','Today')+'</button><button data-nr="week" aria-pressed="'+(newsRange==='week')+'">'+tr('过去 7 天','Past 7 days')+'</button></div></div>'+
  '<div class="nind" id="nInd"><button class="nchip'+(newsI===''?' on':'')+'" data-ni="">'+tr('全部行业','All industries')+'</button><button class="nchip'+(newsI==='watch'?' on':'')+'" data-ni="watch">⭐ '+tr('自选股相关','My watchlist')+'</button>'+inds.map(i=>'<button class="nchip'+(newsI===i[0]?' on':'')+'" data-ni="'+i[0]+'">'+i[1]+' '+(isEN()?i[3]:i[2])+' <span class="n" data-cnt="'+i[0]+'"></span></button>').join('')+'</div>'+
@@ -2420,6 +2435,9 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
  '<p class="note">'+tr('中文摘要由 AI 只根据新闻标题（和其他媒体对同一事件的标题）用白话改写，不加入标题以外的细节，再由第二道 AI 和程序逐条核对（包括每个数字）才发布；没通过核对的只显示原标题。完整内容请看原文。新闻只保留 7 天。这里只用于学习，不是投资建议。','Summaries are plain-language rewrites of the headline only (plus other outlets’ headlines on the same story), with no added details. A second AI pass and a program check every line, including every number, before publishing; anything that fails shows the original headline only. Read the original for full details. News is kept for 7 days. For learning only, not investment advice.')+'</p></div>';
  root.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{newsC=b.dataset.nc;newsI='';renderNews();});
  $('#nStocks').onclick=()=>openStockList();
+ nGet('market_brief?select=*&order=day.desc&limit=1').then(rs=>{const r=rs[0],el=$('#nBrief');if(!r||!el)return;const b=briefOf(r);if(!b.title)return;
+  el.innerHTML='<button class="briefcard" id="briefBtn"><span class="bk">🌅 '+tr('每日市场总结','Daily market summary')+' · '+esc(r.day.slice(5))+'</span><b>'+esc(b.title)+'</b>'+(b.points||[]).slice(0,2).map(p=>'<span class="bp">• '+esc(p.t)+'</span>').join('')+'<span class="bm">'+tr('看完整总结与趋势 →','Read the full summary & trend →')+'</span></button>';
+  $('#briefBtn').onclick=()=>openBrief(r.day);}).catch(()=>{});
  const wl=Object.keys(S.watch||{}).filter(isWatch);
  if(wl.length)loadStocks().then(all=>{const el=$('#wStrip');if(!el)return;el.innerHTML=wl.map(y=>all[y]).filter(Boolean).map(x=>{const c=stkChg(x,1),l=x.v[x.v.length-1];return '<button class="wchip" data-stk="'+esc(x.y)+'"><b>⭐ '+esc(x.name)+'</b><span>'+(+l).toFixed(l<10?3:2)+' <span class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</span></span></button>';}).join('');bindStk(el);}).catch(()=>{});
  $('#nRefresh').onclick=()=>{const before=window._nTop||'';newsCache={};window._nRefreshFrom=before;renderNews();const b=$('#nRefresh');b.disabled=true;b.textContent='⏳ '+tr('刷新中…','Refreshing…');};

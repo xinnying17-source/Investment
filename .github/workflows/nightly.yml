@@ -44,6 +44,15 @@ jobs:
         env:
           INGEST_KEY: ${{ secrets.INGEST_KEY }}
         run: python3 scripts/check_stocks.py
+      - name: Daily market summary (once a day after 6 pm Malaysia time, numbers checked)
+        if: always() && steps.upload.outcome == 'success'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_DAILY_LIMIT: ${{ vars.GEMINI_DAILY_LIMIT }}
+          INGEST_KEY: ${{ secrets.INGEST_KEY }}
+        run: python3 scripts/news_brief.py
       - name: Deep analysis of the day's main events (full article, cited and checked)
         if: always() && steps.upload.outcome == 'success'
         env:
