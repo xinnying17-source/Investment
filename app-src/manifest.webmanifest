@@ -1,6 +1,6 @@
 {
-  "name": "投资白话地图",
-  "short_name": "投资地图",
+  "name": "小树理财 Sapling",
+  "short_name": "小树理财",
   "description": "投资新手的白话学习 App：概念地图、真实案例图表、组合类型、5 年投资模拟器。",
   "start_url": "./",
   "scope": "./",

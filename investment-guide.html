@@ -1,4 +1,4 @@
-<title>投资白话地图</title>
+<title>小树理财</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&family=Nunito:wght@400;600;700&family=Fredoka:wght@500;600&display=swap">
@@ -365,7 +365,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;min-width:0}
 .brand b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;font-size:18px;flex:none}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0D7A63,#17302A);display:grid;place-items:center;font-size:18px;flex:none}
 .abtns{display:flex;align-items:center;gap:8px}
 .abtns .iconbtn{margin:0;width:40px;height:40px;border-radius:999px;background:var(--surface);font-size:18px}
 .chip{font-size:13px;font-weight:700;background:var(--b-money-soft);color:var(--ink);border-radius:999px;padding:6px 11px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -671,7 +671,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 
 <div class="wrap">
 <header class="appbar">
-<div class="brand"><span class="logo">🌱</span><b data-i18n="t1">投资白话地图</b></div>
+<div class="brand"><span class="logo">🌱</span><b data-i18n="t1">小树理财</b></div>
 <div class="abtns"><span class="chip" id="streakChip">🔥 0</span><button class="iconbtn" id="musicBtn" aria-label="音乐">🎵</button><button class="iconbtn gear" id="gearBtn" aria-label="设置">⚙️</button></div>
 </header>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
@@ -1549,7 +1549,7 @@ function candles(){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return
   return o+'</svg>';}
 
 const I18N_EN={
-t1:'Plain-Talk Investing Map',
+t1:'Sapling',
 t2:'Tap a bubble to learn one idea: start with plain words and the bakery example, then real market charts, then practice. 10–15 minutes at a time is enough.',
 t3:'Understood',t4:'Saving progress…',
 t5:'① Concept map',t6:'② Flashcards',t7:'③ Analyse & research',t8:'④ Compounding',t9:'⑤ 4-week start',t10:'⑥ Portfolio types',t11:'⑦ Simulator',t12:'⑧ Advanced',
@@ -2679,7 +2679,7 @@ document.addEventListener('visibilitychange',()=>{if(!Music.ctx)return;if(docume
 // ---------- reminders: calendar + push ----------
 function icsText(){const c=cfg(),p=S.plan2,[hh,mm]=(c.remind.time||'12:00').split(':'),d=new Date(),pad=n=>String(n).padStart(2,'0');
  const ds=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),days=p&&p.dpw===5?';BYDAY=MO,TU,WE,TH,FR':p&&p.dpw===3?';BYDAY=MO,WE,FR':'',url='https://xinnying17-source.github.io/Investment/#today';
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plain-Talk Investing Map//EN','BEGIN:VEVENT','UID:ig-daily-'+ds+'@investing-map','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ds+'T'+pad(hh)+pad(mm)+'00','DURATION:PT15M','RRULE:FREQ='+(days?'WEEKLY':'DAILY')+days,'SUMMARY:'+tr('📚 投资学习打卡','📚 Investing study check-in'),'DESCRIPTION:'+tr('打开今日学习清单：','Open today’s checklist: ')+url,'URL:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+tr('该学习了！','Time to study!'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');}
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sapling investing app//EN','BEGIN:VEVENT','UID:ig-daily-'+ds+'@investing-map','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ds+'T'+pad(hh)+pad(mm)+'00','DURATION:PT15M','RRULE:FREQ='+(days?'WEEKLY':'DAILY')+days,'SUMMARY:'+tr('📚 投资学习打卡','📚 Investing study check-in'),'DESCRIPTION:'+tr('打开今日学习清单：','Open today’s checklist: ')+url,'URL:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+tr('该学习了！','Time to study!'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');}
 async function addToCalendar(msgEl){const txt=icsText(),name='investing-study-reminder.ics';
  try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:new Blob([txt],{type:'text/calendar'})});msgEl.textContent=tr('已下载，打开文件加入日历。','Downloaded; open the file to add it to your calendar.');return;}}}catch(e){}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msgEl.textContent=tr('已下载提醒文件，打开它就会加入手机日历。','Reminder file downloaded; open it to add it to your calendar.');}catch(e){msgEl.textContent=tr('这里无法下载，请到 App 版设置。','Download isn’t available here; use the App version.');}}
@@ -3058,7 +3058,7 @@ function renderWeeks(){const W=isEN()?WEEKS_EN:WEEKS;$('#weeks').innerHTML=W.map
 
 // language + settings
 const ZH={},ZHP={};
-function applyLang(){const en=isEN();document.documentElement.lang=en?'en':'zh-CN';document.title=en?'Plain-Talk Investing Map':'投资白话地图';
+function applyLang(){const en=isEN();document.documentElement.lang=en?'en':'zh-CN';document.title=en?'Sapling':'小树理财';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(!(k in ZH))ZH[k]=el.innerHTML;el.innerHTML=en&&I18N_EN[k]!=null?I18N_EN[k]:ZH[k];});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;if(!(k in ZHP))ZHP[k]=el.placeholder;el.placeholder=en&&I18N_EN[k+'@ph']!=null?I18N_EN[k+'@ph']:ZHP[k];});
  try{localStorage.setItem('ig-lang',LANG);}catch(e){}
