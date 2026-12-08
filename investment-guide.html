@@ -317,6 +317,17 @@ svg.chart .ctext{fill:var(--bg);font-size:12.5px;font-weight:700}
 .iconbtn.gear{margin:0;width:44px;height:44px;border-radius:999px;font-size:20px;background:var(--surface)}
 .modal{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));max-height:calc(100% - 48px);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}
 #setBody{display:flex;flex-direction:column;gap:16px}
+#settings{position:fixed;inset:0;left:0;top:0;transform:none;width:auto;max-height:none;border-radius:0;border:0;box-shadow:none;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;z-index:62;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:821px){#settings{left:50%;right:auto;width:min(560px,100%);transform:translateX(-50%);box-shadow:var(--shadow)}}
+#settings .sethead{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;border-bottom:1px solid var(--line)}
+@media (display-mode: standalone){#settings .sethead{padding-top:max(calc(env(safe-area-inset-top,0px) + 12px),58px)}}
+#settings .sethead h2{display:flex;align-items:center;gap:10px;font-size:22px}
+.setback{border:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;min-height:40px}
+.setmenu{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.setmenu[hidden]{display:none!important}
+.setmenu button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;min-height:54px}
+.setmenu button:last-child{border-bottom:0}.setmenu .chev{color:var(--muted);font-size:22px;font-weight:400}
+#setBody section h3{display:none}#setBody section{border-top:0!important;padding-top:4px!important}
 #setBody section{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding-top:14px}
 .sethead{display:flex;align-items:center;justify-content:space-between}
 .sethead .iconbtn{margin:0}
@@ -547,6 +558,32 @@ body.noscroll{overflow:hidden}
 .ncard.read{opacity:.72}.nread{font-size:12px;color:var(--muted);font-weight:600}
 .avsave{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:20px;cursor:pointer}
 .avsave.on{background:var(--b-money-soft);border-color:#E8B640}
+/* card menus for long pages */
+.pgmenu{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}.pgmenu[hidden],.pgback[hidden]{display:none!important}
+.pgcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pgico{font-size:34px;flex:none;width:46px;text-align:center}.pgtx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.pgtx b{font-size:17px}.pgtx small{color:var(--muted);font-size:13px;line-height:1.45}
+.pgst{flex:none;color:var(--muted);font-size:22px}
+.pgback{display:inline-flex;align-items:center;margin:0 0 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;min-height:42px}
+#v-adv .advnav{display:none}
+.week .wh{cursor:pointer}.wprog{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);background:var(--b-tools-soft);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.week.closed .task{display:none}.week.closed{gap:0}.week .wh::after{content:"▾";color:var(--muted);margin-left:8px}.week.closed .wh::after{content:"▸"}
+/* learn units */
+#v-map .map,#v-map .lrows,#v-map .lkey,#v-map #learn>div:first-child,#v-map h3[data-i18n="t14"],#v-map label[for="onlyNew"],#v-map label[for="onlyMarked"]{display:none!important}
+#v-map .learn{display:block;border:0;background:transparent;padding:0;margin:0 0 14px}
+#v-map .lnext{flex-direction:row;flex-wrap:wrap}#v-map .lnext .btn{flex:1 1 200px}
+.uhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 12px}.uhead span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media (min-width:821px){.ugrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.unit{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface);border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px;min-width:0}
+.unit .uico{font-size:34px;line-height:1.1}.unit b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--c)}.unit small{color:var(--muted);font-size:12.5px;line-height:1.35;min-height:2.7em}
+.ubar{display:block;width:100%;height:7px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px}.ubar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:99px}
+.umeta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.unithero{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:20px;padding:16px}.unithero .uico{font-size:48px}.unithero h1{color:var(--c)}.unithero>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.unithero small{color:var(--muted)}
+.ulist{display:flex;flex-direction:column;gap:8px}
+.lrow2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lrow2 .lnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--c);display:grid;place-items:center;font-size:13px;font-weight:700}
+.lrow2 .lem{font-size:26px;flex:none}.lrow2 .ltx{display:flex;flex-direction:column;min-width:0;flex:1}.lrow2 .ltx b{font-size:16px}.lrow2 .ltx small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow2 .lst{flex:none;font-weight:700;color:var(--c);font-size:18px;width:20px;text-align:center}.lrow2.done{background:var(--soft)}.lrow2.done .lnum{background:var(--c);color:var(--surface)}
 /* daily brief */
 .briefcard{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:0;border-radius:20px;padding:16px 18px;margin-bottom:12px;background:linear-gradient(135deg,var(--b-money-soft),var(--b-tools-soft));box-shadow:var(--shadow)}
 .briefcard .bk{font-size:12.5px;font-weight:700;color:var(--b-money)}.briefcard b{font-size:18px;line-height:1.4}.briefcard .bp{font-size:14px;color:var(--ink);opacity:.85}.briefcard .bm{font-size:13.5px;font-weight:700;color:var(--accent)}
@@ -689,6 +726,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div></section>
 <!-- MAP -->
 <section class="view" hidden="" id="v-map">
+<div class="units" id="units"></div>
 <div class="hint"><span class="big">🥐</span><p data-i18n="t13">每课 4 部分：入门 · 深入 · 案例 · 练习。例子都用虚构的「阿明面包店」。</p></div>
 <div class="learn" id="learn">
 <div><h3 data-i18n="t14">我的学习进度</h3><div class="lrows" id="lrows"></div>
@@ -2343,11 +2381,13 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
-function navBack(kind){if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
+function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
+function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);window.scrollTo(0,0);}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
- else if(top.k==='card')closeCard(true);});
+ else if(top.k==='card')closeCard(true);
+ else if(top.k==='pg'){pgSec[top.v]=null;pager(top.v);window.scrollTo(0,0);}
+ else if(top.k==='set'){if(prev&&prev.k==='set'){setSec=null;showSet();}else closeSettings(true);}});
 const isStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swipe back (handled through history), so only in the home-screen app
  let x0=null,y0=0,dx=0,t0=0,horiz=null;
@@ -2456,6 +2496,49 @@ function renderPaper(){const root=$('#paperRoot');if(!root)return;
    P.cash+=v-f;p.q-=q;if(p.q<=0)delete P.pos[y];P.log.push({d:dayStr(new Date()),y,name:x.name,side:'S',q,px,fee:f});P.t=Date.now();save();renderPaper();});
   $('#ppReset').onclick=()=>{if(!confirm(tr('确定要清空持股和记录，回到 RM10,000 吗？','Clear holdings and history and go back to RM10,000?')))return;S.paper=null;save();renderPaper();};
  }).catch(e=>{root.innerHTML='<p class="note">'+tr('暂时连不上股价资料：','Can’t reach the price data right now: ')+esc(e.message)+'</p>';});}
+// ===== Learn: unit cards -> lesson list (replaces the concept map view)
+function unitStats(b){const cs=inBranch(b),k=cs.filter(c=>S.known[c[0]]).length,p=cs.filter(c=>!S.known[c[0]]&&stateOf(c[0])!=='unseen').length,m=cs.filter(c=>isMarked(c[0])).length;return {n:cs.length,k,p,m};}
+function renderUnits(){const el=$('#units');if(!el)return;const tot=C.length,kn=C.filter(c=>S.known[c[0]]).length;
+ el.innerHTML='<div class="uhead"><h2>📚 '+tr('课程','Lessons')+'</h2><span>'+tr('已懂 ','Understood ')+kn+' / '+tot+'</span></div><div class="ugrid">'+ORDER.map(b=>{const st=unitStats(b),pc=st.n?Math.round(st.k/st.n*100):0;
+  return '<button class="unit b-'+b+'" data-unit="'+b+'"><span class="uico">'+BR[b].ico+'</span><b>'+esc(brN(b))+'</b><small>'+esc(brW(b))+'</small><span class="ubar"><i style="width:'+pc+'%"></i></span><span class="umeta">'+st.k+' / '+st.n+(st.p?' · ◐ '+st.p:'')+(st.m?' · ⭐ '+st.m:'')+'</span></button>';}).join('')+'</div>';
+ el.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openUnit(b.dataset.unit));
+ if(window._curUnit&&$('#unitList')&&!$('#artView').hidden)renderUnitList(window._curUnit);}
+function renderUnitList(b){const el=$('#unitList');if(!el)return;
+ el.innerHTML=inBranch(b).map((c,i)=>{const st=S.known[c[0]]?'done':stateOf(c[0])==='unseen'?'new':'part';const v=cv(c);
+  return '<button class="lrow2 '+st+'" data-open="'+c[0]+'"><span class="lnum">'+(i+1)+'</span><span class="lem">'+c[2]+'</span><span class="ltx"><b>'+esc(v.t)+(isMarked(c[0])?' ⭐':'')+'</b><small>'+esc(v.one)+'</small></span><span class="lst">'+(st==='done'?'✓':st==='part'?'◐':'')+'</span></button>';}).join('');
+ el.querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{const v=S.viewed[x.dataset.open]||{};lastTab=['intro','deep','cases','drills'].find(t=>!v[t])||'intro';openCard(x.dataset.open);});}
+function openUnit(b,fromHist){window._curUnit=b;const v=artEl(),st=unitStats(b),pc=st.n?Math.round(st.k/st.n*100):0;
+ const html='<div class="unithero b-'+b+'"><span class="uico">'+BR[b].ico+'</span><div><h1>'+esc(brN(b))+'</h1><p class="aven">'+esc(brW(b))+'</p><span class="ubar"><i style="width:'+pc+'%"></i></span><small>'+tr('已懂 ','Understood ')+st.k+' / '+st.n+'</small></div></div><div class="ulist b-'+b+'" id="unitList"></div>';
+ artShow(v,{unit:b},fromHist,html,BR[b].ico+' '+esc(brN(b)));renderUnitList(b);}
+// ===== Long pages as a menu of cards: tap a card to see just that part (research, portfolios, advanced)
+const PAGER={research:{icons:['⛅','😱','🔍','🗓️','📝']},portfolio:{icons:['🧺','❓','🩺','🧱','🚦']},adv:{items:'.advmod',head:true}};
+const pgSec={};
+function pager(v){const cfgp=PAGER[v],root=$('#v-'+v);if(!cfgp||!root)return;
+ const all=[...root.querySelectorAll(':scope>.section')],items=cfgp.items?all.filter(x=>x.matches(cfgp.items)):all,head=cfgp.head?all[0]:null;
+ let menu=root.querySelector(':scope>.pgmenu');if(!menu){menu=document.createElement('div');menu.className='pgmenu';(head||all[0]).before(menu);if(head)head.after(menu);}
+ let back=root.querySelector(':scope>.pgback');if(!back){back=document.createElement('button');back.className='pgback';root.prepend(back);back.onclick=()=>navBack('pg');}
+ const done=S.adv||{};
+ menu.innerHTML=items.map((x,i)=>{const h=x.querySelector('h2')||x.querySelector('h3'),t=h?h.textContent.trim():'',m=t.match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u),ico=(cfgp.icons&&cfgp.icons[i])||(m?m[1]:'📄'),title=m?m[2]:t;
+  const lead=x.querySelector('p.lead'),sub=lead?lead.textContent.trim():'',id=(x.id||'').replace('adv-','');
+  return '<button class="pgcard" data-pg="'+i+'"><span class="pgico">'+ico+'</span><span class="pgtx"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub.length>46?sub.slice(0,45)+'…':sub)+'</small>':'')+'</span><span class="pgst">'+(v==='adv'&&done[id]?'✓':'›')+'</span></button>';}).join('');
+ menu.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{pgSec[v]=+b.dataset.pg;navPush({k:'pg',v});pager(v);window.scrollTo(0,0);});
+ const i=pgSec[v];if(i!=null&&!items[i])pgSec[v]=null;const on=pgSec[v]!=null;
+ menu.hidden=on;if(head)head.hidden=on;
+ items.forEach((x,j)=>{x.hidden=!on||j!==pgSec[v];});
+ if(!cfgp.items)all.forEach(x=>{if(!items.includes(x))x.hidden=on;});
+ back.hidden=!on;back.textContent='‹ '+(isEN()?VIEW_L[v][2]:VIEW_L[v][1]);}
+// Open the card (part) of a page that contains a given element, then scroll to it
+function openPart(v,id){const el=document.getElementById(id);if(!el)return;const cfgp=PAGER[v],root=$('#v-'+v);
+ const all=[...root.querySelectorAll(':scope>.section')],items=cfgp&&cfgp.items?all.filter(x=>x.matches(cfgp.items)):all,i=items.findIndex(x=>x.contains(el));
+ if(i>=0&&pgSec[v]!==i){pgSec[v]=i;navPush({k:'pg',v});pager(v);}setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);}
+// Starter list: weeks fold up, showing progress; the first unfinished week stays open
+const weekOpen={};
+function planAccordion(){const W=$('#weeks');if(!W)return;const ws=[...W.querySelectorAll('.week')];let firstOpen=-1;
+ ws.forEach((w,i)=>{const t=w.querySelectorAll('.task'),d=w.querySelectorAll('.task.done').length;if(firstOpen<0&&d<t.length)firstOpen=i;
+  let b=w.querySelector('.wprog');if(!b){b=document.createElement('span');b.className='wprog';w.querySelector('.wh').appendChild(b);w.querySelector('.wh').onclick=()=>{weekOpen[i]=w.classList.contains('closed');w.classList.toggle('closed');};}
+  b.textContent=(d===t.length&&t.length?'✓ ':'')+d+' / '+t.length;});
+ ws.forEach((w,i)=>w.classList.toggle('closed',weekOpen[i]!=null?!weekOpen[i]:i!==firstOpen));
+ if(!W._acc){W._acc=1;W.addEventListener('change',()=>setTimeout(()=>{ws.forEach((w,i)=>{const t=w.querySelectorAll('.task'),d=w.querySelectorAll('.task.done').length;w.querySelector('.wprog').textContent=(d===t.length?'✓ ':'')+d+' / '+t.length;});},0));}}
 // ===== Daily market summary (market_brief, written once a day after the Bursa close)
 function briefOf(r){let o=null;try{o=JSON.parse(isEN()?r.en:r.zh);}catch(e){}return o||{};}
 function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day=eq.'+day).then(rs=>{const r=rs[0];if(!r)return;const b=briefOf(r);
@@ -2608,14 +2691,14 @@ function itemView(it){const T={lesson:()=>{const c=byId[it.ref],v=cv(c);return [
  quiz:()=>['🧭',tr('做「哪种组合适合我」小测','Take the “which portfolio suits me” quiz'),tr('练习 · 约 2 分钟','Practice · about 2 min')],
  adv:()=>{const m=ADV_MODS.find(x=>x[0]===it.ref);return [m[1],L2(m[2]),tr('进阶 · 约 15 分钟','Advanced · about 15 min')];}};return T[it.t]();}
 function goItem(it){if(it.t==='lesson'){const v=S.viewed[it.ref]||{};lastTab=['intro','deep','cases','drills'].find(t=>!v[t])||'intro';openCard(it.ref);}
- else if(it.t==='sim'){location.hash='sim';show('sim');}else if(it.t==='xray'||it.t==='quiz'){location.hash='portfolio';show('portfolio');setTimeout(()=>{const el=document.getElementById(it.t==='xray'?'xray':'pq');if(el)el.scrollIntoView({behavior:'smooth'});},80);}
- else if(it.t==='adv'){location.hash='adv';show('adv');setTimeout(()=>{const el=document.getElementById('adv-'+it.ref);if(el)el.scrollIntoView({behavior:'smooth'});},80);}}
+ else if(it.t==='sim'){location.hash='sim';show('sim');}else if(it.t==='xray'||it.t==='quiz'){location.hash='portfolio';show('portfolio');openPart('portfolio',it.t==='xray'?'xray':'pq');}
+ else if(it.t==='adv'){location.hash='adv';show('adv');openPart('adv','adv-'+it.ref);}}
 function todayItems(){const p=S.plan2;if(!p)return [];const d=today(),pd=S.pdone||{};return p.items.filter(it=>(it.day<=d&&!pd[it.id])||pd[it.id]===d);}
 
 // ---------- nav ----------
 const SECT={today:['today'],learn:['map','cards','research','adv'],practice:['sim','paper','portfolio','calc'],news:['news'],me:['me','plan']};
 const SECT_L={today:['🏠','今天','Today'],learn:['📚','学习','Learn'],practice:['🎮','练习','Practice'],news:['📰','新闻','News'],me:['👤','我的','Me']};
-const VIEW_L={map:['🗺️','概念地图','Concept map'],cards:['🃏','闪卡','Flashcards'],research:['🔍','分析调查','Research'],adv:['🎓','进阶','Advanced'],sim:['🎮','模拟投资','Simulator'],paper:['💹','真实价格练习','Paper trading'],portfolio:['🧺','组合与体检','Portfolios'],calc:['🧮','复利计算','Compounding'],me:['📊','我的进度','My progress'],plan:['🌱','起步清单','Starter list']};
+const VIEW_L={map:['📚','课程','Lessons'],cards:['🃏','闪卡','Flashcards'],research:['🔍','分析调查','Research'],adv:['🎓','进阶','Advanced'],sim:['🎮','模拟投资','Simulator'],paper:['💹','真实价格练习','Paper trading'],portfolio:['🧺','组合与体检','Portfolios'],calc:['🧮','复利计算','Compounding'],me:['📊','我的进度','My progress'],plan:['🌱','起步清单','Starter list']};
 const secOf=v=>Object.keys(SECT).find(k=>SECT[k].includes(v))||'today';
 let lastView={},curView='today';
 function renderNav(v){const sec=secOf(v),bn=$('#bnav'),sn=$('#subnav');if(!bn)return;
@@ -2645,7 +2728,7 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;syncPlan();const p
   if(!rows.length)rows.push('<li class="cempty">'+tr('今天没有新任务。可以复习闪卡、看看新闻，或提前学下一课。','No new tasks today. Review flashcards, read the news, or get ahead on the next lesson.')+'</li>');
   h+=rows.join('')+'</ul></div>';}
  h+='<div class="qcard" id="qcard"><div class="qq">“'+esc(L2(q))+'”</div><div class="qa">— '+(isEN()?q[3]:q[2])+'</div><button class="pill" id="qnext">'+tr('换一句','Another quote')+'</button></div>';
- h+='<div class="tgrid"><button class="tile" data-go="map"><span>🗺️</span><b>'+tr('概念地图','Concept map')+'</b><small>'+tr('自由挑课题','Pick any topic')+'</small></button><button class="tile" data-go="cards"><span>🃏</span><b>'+tr('闪卡','Flashcards')+'</b><small>'+tr('3 分钟复习','3-minute review')+'</small></button><button class="tile" data-go="sim"><span>🎮</span><b>'+tr('模拟投资','Simulator')+'</b><small>'+tr('边玩边练','Learn by playing')+'</small></button><button class="tile" data-go="news"><span>📰</span><b>'+tr('财经新闻','News')+'</b><small id="newsTease">'+tr('今天发生什么','What happened today')+'</small></button></div>';
+ h+='<div class="tgrid"><button class="tile" data-go="map"><span>📚</span><b>'+tr('课程','Lessons')+'</b><small>'+tr('按单元学习','Learn by unit')+'</small></button><button class="tile" data-go="cards"><span>🃏</span><b>'+tr('闪卡','Flashcards')+'</b><small>'+tr('3 分钟复习','3-minute review')+'</small></button><button class="tile" data-go="sim"><span>🎮</span><b>'+tr('模拟投资','Simulator')+'</b><small>'+tr('边玩边练','Learn by playing')+'</small></button><button class="tile" data-go="news"><span>📰</span><b>'+tr('财经新闻','News')+'</b><small id="newsTease">'+tr('今天发生什么','What happened today')+'</small></button></div>';
  el.innerHTML=h;
  const sp=$('#startPlan');if(sp)sp.onclick=()=>openOnb();
  el.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const it=S.plan2.items.find(x=>x.id===b.dataset.it);if(it)goItem(it);});
@@ -2662,7 +2745,7 @@ function renderMe(){if(!$('#meStats'))return;const D=S.days||{},d=today(),p=S.pl
  $('#meStats').innerHTML='<div class="kpis">'+kpi(tr('连续学习','Streak'),streak()+tr(' 天',' days'))+kpi(tr('学习天数','Days learned'),Object.keys(D).length)+kpi(tr('已懂课题','Topics understood'),C.filter(c=>S.known[c[0]]).length+' / '+C.length)+kpi(tr('模拟游戏','Games played'),(S.simHist||[]).length)+'</div><h3 style="margin-top:12px">'+tr('最近 5 周','Last 5 weeks')+'</h3><div class="heat">'+cal+'</div><h3 style="margin-top:12px">'+tr('各部分进度','Progress by section')+'</h3><div class="lrows">'+(($('#lrows')||{}).innerHTML||'')+'</div>';
  $('#mePlan').innerHTML=p?'<p>'+tr('目标：','Goal: ')+L2({basics:['学会投资基础','Learn the basics'],invest:['开始自己投资','Start investing myself'],retire:['规划退休与财务自由','Plan retirement & FI']}[p.goal]||['',''])+' · '+(p.months?tr(p.months+' 个月',p.months+' months'):tr('自己的节奏','My own pace'))+' · '+tr('每周 '+p.dpw+' 天',p.dpw+' days a week')+'</p><p>'+tr('已完成 ','Done ')+p.items.filter(i=>(S.pdone||{})[i.id]).length+' / '+p.items.length+'</p><button class="btn" id="rePlan">'+tr('重新制定计划','Re-plan')+'</button>':'<button class="btn primary" id="rePlan">'+tr('制定学习计划','Create a study plan')+'</button>';
  $('#rePlan').onclick=()=>openOnb();
- const mk=markedIds();$('#meMarks').innerHTML='<h3>'+tr('⭐ 我的重点单元','⭐ My bookmarked topics')+'</h3>'+(mk.length?'<div class="chips">'+mk.map(id=>{const c=byId[id];return '<button class="chip b-'+c[1]+' marked" data-id="'+id+'" data-mk="'+id+'"><span class="e">'+c[2]+'</span>'+esc(cv(c).t)+(S.known[id]?' ✓':'')+'</button>';}).join('')+'</div><div class="seg wrapseg" style="margin-top:10px"><button id="mkCards">🃏 '+tr('用闪卡复习重点','Review bookmarks as flashcards')+'</button><button id="mkMap">🗺️ '+tr('在地图上查看','Show on the map')+'</button></div>':'<p class="note">'+tr('在课程右上角按 ☆ 加入重点。','Tap ☆ in any lesson to star it.')+'</p>');
+ const mk=markedIds();$('#meMarks').innerHTML='<h3>'+tr('⭐ 我的重点单元','⭐ My bookmarked topics')+'</h3>'+(mk.length?'<div class="chips">'+mk.map(id=>{const c=byId[id];return '<button class="chip b-'+c[1]+' marked" data-id="'+id+'" data-mk="'+id+'"><span class="e">'+c[2]+'</span>'+esc(cv(c).t)+(S.known[id]?' ✓':'')+'</button>';}).join('')+'</div><div class="seg wrapseg" style="margin-top:10px"><button id="mkCards">🃏 '+tr('用闪卡复习重点','Review bookmarks as flashcards')+'</button></div>':'<p class="note">'+tr('在课程右上角按 ☆ 加入重点。','Tap ☆ in any lesson to star it.')+'</p>');
  $('#meMarks').querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.mk);});
  const mc=$('#mkCards');if(mc)mc.onclick=()=>{location.hash='cards';show('cards');todoMode='marked';buildDeck(false);};
  const mm=$('#mkMap');if(mm)mm.onclick=()=>{location.hash='map';show('map');const cb=$('#onlyMarked');cb.checked=true;cb.onchange({target:cb});};}
@@ -2743,7 +2826,7 @@ function exportData(msgEl){const txt=JSON.stringify(S);const ok=()=>{msgEl.textC
 function importData(msgEl){try{const o=JSON.parse($('#bkText').value);if(!o||typeof o!=='object'||!o.known)throw new Error('format');const keep=S.lang;S=Object.assign({known:{},viewed:{},plan:{},notes:{}},o);S.lang=S.lang||keep;S.resetAt=Date.now();save();renderAllState();msgEl.textContent=tr('已导入。','Imported.');}catch(e){msgEl.textContent=tr('格式不对，请贴上之前导出的完整文字。','That doesn’t look right; paste the full exported text.');}}
 
 // ---------- settings ----------
-function renderSettings(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.filter(c=>stateOf(c[0])!=='unseen').length,c=cfg(),seg=(name,opts,val)=>'<div class="seg wrapseg" role="group">'+opts.map(o=>'<button data-'+name+'="'+o[0]+'" aria-pressed="'+(val===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
+function renderSettingsBody(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.filter(c=>stateOf(c[0])!=='unseen').length,c=cfg(),seg=(name,opts,val)=>'<div class="seg wrapseg" role="group">'+opts.map(o=>'<button data-'+name+'="'+o[0]+'" aria-pressed="'+(val===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
  $('#setBody').innerHTML='<div class="sethead"><h2>'+tr('设置','Settings')+'</h2><button class="iconbtn" id="setClose" aria-label="'+tr('关闭','Close')+'">✕</button></div>'+
  '<section><h3>'+tr('👤 你的称呼','👤 Your name')+'</h3><label class="obrow" for="stName"><span>'+tr('问候时的称呼','Name for greetings')+'</span><input type="text" id="stName" maxlength="20" value="'+esc(myName())+'" placeholder="'+tr('例如：小莹','e.g. Ying')+'"></label></section>'+'<section><h3>'+tr('🌐 语言','🌐 Language')+'</h3>'+seg('lang',[['zh','中文'],['en','English']],LANG)+'</section>'+
  '<section><h3>'+tr('🎨 外观','🎨 Appearance')+'</h3><small class="note">'+tr('主题','Theme')+'</small>'+seg('theme',[['system',tr('跟随系统','System')],['light',tr('浅色','Light')],['dark',tr('深色','Dark')]],c.theme)+'<small class="note">'+tr('字体大小','Text size')+'</small>'+seg('fs',[['s',tr('小','Small')],['m',tr('中','Medium')],['l',tr('大','Large')]],c.fs)+'</section>'+
@@ -2755,7 +2838,7 @@ function renderSettings(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.filter(
  '<section><h3>'+tr('📈 学习进度','📈 Learning progress')+'</h3><p>'+tr('已看 '+sn+' / '+C.length+' 个课题，已懂 '+k+' 个。','Opened '+sn+' / '+C.length+' topics, understood '+k+'.')+'</p><button class="btn danger" id="rstLearn">'+tr('重置学习进度','Reset learning progress')+'</button><p class="note">'+tr('清除课程进度、复习和学习计划。','Clears lesson progress, reviews and the study plan.')+'</p></section>'+
  '<section><h3>'+tr('🎮 模拟器','🎮 Simulator')+'</h3><p>'+(S.sim?tr('进行中：第 '+S.sim.m+' / '+(S.sim.n||60)+' 个月。','In progress: month '+S.sim.m+' / '+(S.sim.n||60)+'.'):tr('没有进行中的游戏。','No game in progress.'))+' '+tr('历史成绩 ','Past games: ')+((S.simHist||[]).length)+'</p><button class="btn danger" id="rstSim">'+tr('重置模拟器和历史成绩','Reset simulator and past games')+'</button></section>'+
  '<p class="note">'+tr('无法恢复，云端进度也会一起清除。','Can’t be undone; cloud progress is cleared too.')+'</p><p class="note" id="setMsg" aria-live="polite"></p>';
- const B=$('#setBody');$('#setClose').onclick=closeSettings;
+ const B=$('#setBody');$('#setClose').onclick=()=>closeSettings();
  $('#stName').onchange=e=>{setMyName(e.target.value);if(!$('#v-today').hidden)renderToday();$('#setMsg').textContent=tr('已更新称呼。','Name updated.');};
  B.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);renderSettings();});
  B.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{c.theme=b.dataset.theme;save();applyLook();renderSettings();});
@@ -2777,8 +2860,28 @@ function renderSettings(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.filter(
  const arm=(id,fn)=>{let a=false;$('#'+id).onclick=e=>{if(!a){a=true;e.target.textContent=tr('再点一次确认（无法恢复）','Tap again to confirm (can’t be undone)');setTimeout(()=>{a=false;if(e.target.isConnected)renderSettings();},4000);return;}fn();}};
  arm('rstLearn',()=>{S.resetAt=Date.now();S.srs={};S.relearn={};S.known={};S.viewed={};S.plan={};S.notes={};S.adv={};S.road={};S.plan2=null;S.pdone={};S.days={};save();NF.forEach(f=>$('#n-'+f).value='');renderAllState();buildDeck(false);renderSettings();$('#setMsg').textContent=tr('学习进度已清零。','Learning progress reset.');});
  arm('rstSim',()=>{S.sim=null;S.simHist=[];S.simResetAt=Date.now();save();if(!$('#v-sim').hidden)renderSim();renderSettings();$('#setMsg').textContent=tr('模拟器已重置。','Simulator reset.');});}
-function openSettings(){$('#settings').hidden=false;$('#setScrim').classList.add('on');renderSettings();$('#setClose').focus();}
-function closeSettings(){$('#settings').hidden=true;$('#setScrim').classList.remove('on');const g=$('#gearBtn');if(g)g.focus();}
+// Settings: a full-screen page. First a list of sections; tapping one shows just that section.
+let setSec=null;
+function renderSettings(){renderSettingsBody();const B=$('#setBody');
+ // loose notes after a section belong to it
+ let last=null;[...B.children].forEach(x=>{if(x.tagName==='SECTION')last=x;else if(last&&!x.classList.contains('sethead'))last.appendChild(x);});
+ const secs=[...B.querySelectorAll(':scope>section')];
+ const titles=secs.map(x=>{const h=x.querySelector('h3');return h?h.textContent.trim():'';});
+ const menu=document.createElement('div');menu.className='setmenu';
+ menu.innerHTML=titles.map((t,i)=>'<button data-sec="'+i+'"><span>'+esc(t)+'</span><span class="chev">›</span></button>').join('');
+ B.querySelector('.sethead').after(menu);
+ menu.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{setSec=+b.dataset.sec;navPush({k:'set',sub:setSec});showSet();});
+ showSet();}
+function showSet(){const B=$('#setBody');if(!B)return;const secs=[...B.querySelectorAll(':scope>section')],menu=B.querySelector('.setmenu'),h=B.querySelector('.sethead h2');
+ if(setSec!=null&&!secs[setSec])setSec=null;
+ secs.forEach((x,i)=>{x.hidden=i!==setSec;});if(menu)menu.hidden=setSec!=null;
+ const t=setSec!=null?secs[setSec].querySelector('h3').textContent.trim():tr('设置','Settings');
+ h.innerHTML=setSec!=null?'<button class="setback" id="setBack">‹ '+tr('设置','Settings')+'</button><span>'+esc(t)+'</span>':esc(t);
+ const bk=$('#setBack');if(bk)bk.onclick=()=>navBack('set');$('#settings').scrollTop=0;}
+function openSettings(){setSec=null;$('#settings').hidden=false;$('#setScrim').classList.add('on');document.body.classList.add('noscroll');navPush({k:'set'});renderSettings();
+ const el=$('#settings');if(!el._swipe){el._swipe=1;edgeSwipe(el,()=>navBack('set'));}}
+function closeSettings(fromHist){if(!fromHist){let n=0;while(NAV.length&&NAV[NAV.length-1].k==='set'){NAV.pop();n++;}if(n){skipPop++;try{history.go(-n);}catch(e){skipPop--;}}}
+ setSec=null;const el=$('#settings');el.hidden=true;el.style.transform='';$('#setScrim').classList.remove('on');if($('#artView')?$('#artView').hidden:true)document.body.classList.remove('noscroll');const g=$('#gearBtn');if(g)g.focus();}
 
 // ===================== Bookmarks & re-learning =====================
 const isMarked=id=>!!(S.marks&&S.marks[id]&&S.marks[id].on);
@@ -2847,7 +2950,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 
 // progress
-function updateProgress(){
+function updateProgress(){if(typeof renderUnits==='function')setTimeout(renderUnits,0);
   const k=C.filter(c=>S.known[c[0]]).length;
   $('#knownN').textContent=k; $('#totalN').textContent=C.length;
   $('#ringFg').setAttribute('stroke-dasharray',(k/C.length*100)+' 100');
@@ -3110,7 +3213,7 @@ function applyLang(){const en=isEN();document.documentElement.lang=en?'en':'zh-C
  if(!$('#settings').hidden)renderSettings();
  requestAnimationFrame(drawLinks);}
 function setLang(l){if(l===LANG)return;LANG=l;S.lang=l;save();applyLang();}
-$('#gearBtn').onclick=openSettings;$('#setScrim').onclick=closeSettings;
+$('#gearBtn').onclick=openSettings;$('#setScrim').onclick=()=>closeSettings();
 $('#musicBtn').onclick=()=>{const c=cfg();c.music.on=!c.music.on;save();c.music.on?Music.play(c.music.track):Music.stop();renderNav(curView);};
 $('#meSettings').onclick=openSettings;
 
@@ -3123,6 +3226,10 @@ function show(v){if(!VIEWS.includes(v))v='today';lastView[secOf(v)]=v;curView=v;
   if(v==='paper') renderPaper();
   if(v==='adv') renderAdv();
   if(v==='portfolio') renderXray();
+  // leaving a page that had a part open: back to its card menu
+  {const t=NAV[NAV.length-1];if(t&&t.k==='pg'&&t.v!==v){NAV.pop();pgSec[t.v]=null;pager(t.v);}}
+  if(PAGER[v]) pager(v);
+  if(v==='plan') planAccordion();
   if(v==='news') renderNews();
   if(v==='today') renderToday();
   if(v==='me') renderMe();}
