@@ -415,7 +415,11 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
  .bnav .bi{font-size:21px}
  .bnav button[aria-current="page"]{background:var(--b-tools-soft);color:var(--accent)}
  .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+ .wrap{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:0}
+ .appbar{top:0}
 }
+.appbar{margin-bottom:16px}
 /* Today */
 .hero{display:flex;gap:16px;align-items:center;justify-content:space-between;border-radius:24px;padding:20px;background:linear-gradient(135deg,var(--b-tools-soft),var(--b-base-soft));border:1px solid var(--line);margin-bottom:18px}
 .hero .hl{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -614,7 +618,15 @@ body.noscroll{overflow:hidden}
 .up{color:var(--good)}.down{color:var(--bad)}
 .stkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:6px;font:inherit;color:var(--ink);cursor:pointer}
 .stkrow[hidden]{display:none!important}.sname{display:flex;flex-direction:column;min-width:0}.sname small,.sprice small{font-size:12px;color:var(--muted)}.sprice{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}.sprice small.up{color:var(--good)}.sprice small.down{color:var(--bad)}
-.stkg{font-family:var(--body);font-weight:700;font-size:15px;margin:12px 0 6px}
+.stkg{font-family:var(--body);font-weight:700;font-size:15px;margin:16px 0 8px}.stkg small{font-weight:500;color:var(--muted);font-size:12.5px}
+.stkfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:0 max(16px,env(safe-area-inset-left,0px)) 2px}.stkfil::-webkit-scrollbar{display:none}
+.stkbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 4px}.stkbar select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.stkrow .sflag{font-size:20px;flex:none}.stkrow .sname{flex:1}.stkrow .sname b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.stkrow .sspark{flex:none;width:64px}.stkrow .sspark .spark{width:64px;height:22px;display:block}
+.etfb{font-style:normal;font-size:10.5px;font-weight:700;color:var(--b-base);background:var(--b-base-soft);border-radius:6px;padding:0 5px;margin-left:2px}
+.sprice .scur{font-size:10.5px;color:var(--muted);font-weight:500;margin-left:3px}
+.sprice .pill{font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px;margin-top:2px;min-width:58px;text-align:center}.sprice .pill.up{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}.sprice .pill.down{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+@media (max-width:380px){.stkrow .sspark{display:none}}
 .stksearch{width:100%;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 .wstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wstrip::-webkit-scrollbar{display:none}
 .wchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer;min-width:110px}
@@ -1956,7 +1968,8 @@ function renderPortfolioTypes(){
   '<dl><dt>'+tr('适合谁','Who it suits')+'</dt><dd>'+tp(k,'who')+'</dd><dt>'+tr('优点','Pros')+'</dt><dd>'+tp(k,'pro')+'</dd><dt>'+tr('缺点','Cons')+'</dt><dd>'+tp(k,'con')+'</dd><dt>'+tr('现实中','In real life')+'</dt><dd>'+tp(k,'real')+'</dd></dl><button class="btn" data-try="'+k+'">'+tr('用这个组合去模拟 →','Try it in the simulator →')+'</button></div>';}).join('');
   $('#tplGrid').querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>goSim(b.dataset.try));
 }
-function goSim(k){simPick=k;location.hash='sim';show('sim');window.scrollTo({top:0});renderSim();}
+function toTop(){window.scrollTo(0,0);const w=document.querySelector('.wrap');if(w)w.scrollTop=0;}
+function goSim(k){simPick=k;location.hash='sim';show('sim');toTop();renderSim();}
 const PQ=[[['这笔钱多久后会用到？','When will you need this money?'],[[['3 年内','Within 3 years'],0],[['3–10 年','3–10 years'],1],[['10 年以上','10+ years'],2]]],[['如果投资一年内跌了 30%，你会？','If your investments fell 30% in a year, you would…'],[[['受不了，全部卖掉','Can’t stand it, sell everything'],0],[['很难受，但会忍住','Hate it, but hold on'],1],[['觉得是加码机会','See it as a chance to add'],2]]],[['你想花多少时间研究？','How much time do you want to spend researching?'],[[['几乎不想花','Almost none'],0],[['每月一两小时','An hour or two a month'],1],[['愿意每周研究','Happy to research weekly'],2]]]];
 let pqA={};const L2=a=>a[isEN()?1:0];
 function renderPQ(){ $('#pq').innerHTML=PQ.map((q,i)=>'<div class="pqq"><b>'+(i+1)+'. '+L2(q[0])+'</b><div class="pqo">'+q[1].map(o=>'<button class="opt'+(pqA[i]===o[1]?' right':'')+'" data-q="'+i+'" data-v="'+o[1]+'">'+L2(o[0])+'</button>').join('')+'</div></div>').join('')+'<div id="pqR"></div>';
@@ -2402,11 +2415,11 @@ let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
 function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
-function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);window.scrollTo(0,0);}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
+function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);toTop();}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
  else if(top.k==='card')closeCard(true);
- else if(top.k==='pg'){pgSec[top.v]=null;pager(top.v);window.scrollTo(0,0);}
+ else if(top.k==='pg'){pgSec[top.v]=null;pager(top.v);toTop();}
  else if(top.k==='set'){if(prev&&prev.k==='set'){setSec=null;showSet();}else closeSettings(true);}});
 const isStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swipe back (handled through history), so only in the home-screen app
@@ -2424,22 +2437,35 @@ function artShow(v,entry,fromHist,html,meta,right){v.innerHTML='<div class="avba
  const wasOpen=!v.hidden;v.hidden=false;v.style.transform='';document.body.classList.add('noscroll');$('#avScroll').scrollTop=0;if(!wasOpen||!fromHist)navPush(Object.assign({k:'art'},entry));$('#avBack').onclick=()=>navBack('art');}
 // ===== Stocks: prices (stock_snap, daily closes from Yahoo), stock pages, list and watchlist
 let STK=null,STK_T=0;
-function loadStocks(){if(STK&&Date.now()-STK_T<6e5)return Promise.resolve(STK);return nGet('stock_snap?select=*').then(r=>{STK={};r.forEach(x=>{STK[x.y]=x;});STK_T=Date.now();return STK;});}
+let STKI={info:{},fx:{}};
+function loadStocks(){if(STK&&Date.now()-STK_T<6e5)return Promise.resolve(STK);
+ return Promise.all([nGet('stock_snap?select=*'),nGet('news_meta?k=eq.stk_info&select=v').catch(()=>[])]).then(([r,m])=>{STK={};r.forEach(x=>{STK[x.y]=x;});if(m&&m[0]&&m[0].v)STKI=m[0].v;STK_T=Date.now();return STK;});}
+// market / type / sector of a symbol (from the price job; falls back to the symbol itself)
+const STK_MK={my:['🇲🇾','马来西亚','Malaysia'],us:['🇺🇸','美国','US'],sg:['🇸🇬','新加坡','Singapore'],hk:['🇭🇰','香港','Hong Kong'],uk:['🇬🇧','伦敦','London'],crypto:['🪙','加密货币','Crypto']};
+const STK_SEC={banking:['🏦','银行金融','Banks & finance'],utilities:['💡','公用事业','Utilities'],energy:['🛢️','能源','Energy'],bigtech:['💻','科技巨头','Big tech'],tech:['💻','科技','Tech'],telco:['📶','电讯','Telecoms'],consumer:['🛒','消费','Consumer'],health:['🏥','医疗','Healthcare'],property:['🏠','房地产','Property'],plantation:['🌴','种植','Plantation'],industrial:['🏭','工业','Industrial'],crypto:['🪙','加密货币','Crypto'],index:['📊','指数','Index'],commodities:['🥇','商品','Commodities'],bonds:['📜','债券','Bonds'],dividend:['💰','股息','Dividend'],insurance:['🛡️','保险','Insurance']};
+function stkMk(x){const i=STKI.info&&STKI.info[x.y];if(i&&i[0])return i[0];const y=x.y;return /\.KL$/.test(y)?'my':/\.SI$/.test(y)?'sg':/\.HK$/.test(y)?'hk':/\.L$/.test(y)?'uk':/-USD$/.test(y)?'crypto':'us';}
+function stkEtf(x){const i=STKI.info&&STKI.info[x.y];return i?i[2]==='etf':/\bETF\b/.test(x.name||'');}
+function stkSec(x){const i=STKI.info&&STKI.info[x.y];return i&&i[1]||'';}
+const secLbl=k=>{const z=STK_SEC[k];return z?z[0]+' '+(isEN()?z[2]:z[1]):'';};
+const mkLbl=k=>{const z=STK_MK[k];return z?z[0]+' '+(isEN()?z[2]:z[1]):k;};
 function stkChg(x,n){const v=x&&x.v||[];if(v.length<2)return null;const a=v[Math.max(0,v.length-1-(n||1))],b=v[v.length-1];return a?b/a-1:null;}
 const pctS=c=>c==null?'—':(c>=0?'▲ ':'▼ ')+(Math.abs(c)*100).toFixed(2)+'%';
 const isWatch=y=>!!(S.watch&&S.watch[y]&&S.watch[y].on);
 function toggleWatch(y){S.watch=S.watch||{};S.watch[y]={on:!isWatch(y),t:Date.now()};save();}
-function stkRow(x){const c=stkChg(x,1),last=x.v&&x.v[x.v.length-1];return '<button class="stkrow" data-stk="'+esc(x.y)+'"><span class="sname"><b>'+esc(x.name)+'</b><small>'+esc(x.code)+(isWatch(x.y)?' · ⭐':'')+'</small></span><span class="sprice"><b>'+(last!=null?(+last).toFixed(last<10?3:2):'—')+'</b><small class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</small></span></button>';}
+function stkRow(x){const c=stkChg(x,1),last=x.v&&x.v[x.v.length-1],m=STK_MK[stkMk(x)],v=(x.v||[]).slice(-20);
+ return '<button class="stkrow" data-stk="'+esc(x.y)+'"><span class="sflag">'+(m?m[0]:'')+'</span><span class="sname"><b>'+esc(x.name)+'</b><small>'+esc(x.code)+(stkEtf(x)?' <i class="etfb">ETF</i>':'')+(isWatch(x.y)?' ⭐':'')+'</small></span>'+
+  '<span class="sspark">'+spark(v,(v.length>1&&v[v.length-1]>=v[0])?'var(--good)':'var(--bad)')+'</span>'+
+  '<span class="sprice"><b>'+(last!=null?(+last).toFixed(last<10?3:2):'—')+'<small class="scur">'+esc(x.cur||'')+'</small></b><span class="pill '+(c>=0?'up':'down')+'">'+pctS(c)+'</span></span></button>';}
 function bindStk(root){root.querySelectorAll('[data-stk]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();openStock(b.dataset.stk);});}
 function openStock(y,fromHist){const v=artEl();loadStocks().then(all=>{const x=all[y];
   if(!x){artShow(v,{stock:y},fromHist,'<p class="note">'+tr('股价资料准备中。','Prices are on their way.')+'</p>','📈');return;}
   const n=(x.v||[]).length,last=x.v[n-1],c1=stkChg(x,1),cAll=stkChg(x,n-1),w=isWatch(y);
-  const html='<h1>'+esc(x.name)+'</h1><p class="aven">'+esc(x.code)+' · '+esc(x.y)+' · '+esc(x.cur||'')+'</p>'+
+  const html='<h1>'+esc(x.name)+'</h1><p class="aven">'+esc(x.code)+' · '+mkLbl(stkMk(x))+' · '+(stkEtf(x)?'ETF':tr('个股','Stock'))+(stkSec(x)?' · '+secLbl(stkSec(x)):'')+' · '+esc(x.cur||'')+'</p>'+
    '<div class="stkhead"><b class="bigp">'+(+last).toFixed(last<10?3:2)+'</b><span class="'+(c1>=0?'up':'down')+'">'+pctS(c1)+' '+tr('（比前一天）','(vs previous day)')+'</span><span class="'+(cAll>=0?'up':'down')+'">'+pctS(cAll)+' '+tr('（'+n+' 个交易日）','('+n+' trading days)')+'</span></div>'+
    '<button class="btn '+(w?'':'primary')+'" id="stkWatch">'+(w?'⭐ '+tr('已在自选（点一下移除）','In watchlist (tap to remove)'):'☆ '+tr('加入自选','Add to watchlist'))+'</button>'+
    '<div class="cbox">'+chartSVG({k:'line',x:x.x.map(d=>d.slice(5)),s:[[x.name,x.v,cAll>=0?'var(--good)':'var(--bad)']],u:''})+'</div>'+
    '<p class="src">'+tr('每日收盘价 · 非即时报价','Daily closes · not live')+'</p>'+
-   '<div class="avbox"><h3>📚 '+tr('看不懂这张图？','Not sure how to read this?')+'</h3><div class="seg wrapseg"><button data-lesson="pctchg">📈 '+tr('涨跌与涨幅','Change & % change')+'</button><button data-lesson="timeframe">🗓️ '+tr('时间周期','Timeframes')+'</button><button data-lesson="quote">🧾 '+tr('报价页用词','Quote page terms')+'</button></div></div>'+
+   '<div class="avbox"><h3>📚 '+tr('看不懂这张图？','Not sure how to read this?')+'</h3><div class="seg wrapseg"><button data-lesson="pctchg">📈 '+tr('涨跌与涨幅','Change & % change')+'</button><button data-lesson="timeframe">🗓️ '+tr('时间周期','Timeframes')+'</button><button data-lesson="quote">🧾 '+tr('报价页用词','Quote page terms')+'</button>'+(stkEtf(x)?'<button data-lesson="etf">🧺 '+tr('什么是 ETF','What is an ETF')+'</button>':'')+'</div></div>'+
    '<div class="avbox"><h3>📰 '+tr('相关深度分析','Related in-depth news')+'</h3><div id="stkNews"><p class="note">'+tr('载入中…','Loading…')+'</p></div></div>';
   artShow(v,{stock:y},fromHist,html,'📈 '+tr('股票','Stock'));
   $('#stkWatch').onclick=()=>{toggleWatch(y);openStock(y,true);if(!$('#v-news').hidden)renderNews();};
@@ -2448,16 +2474,31 @@ function openStock(y,fromHist){const v=artEl();loadStocks().then(all=>{const x=a
    el.innerHTML=rs.length?'<ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a></li>').join('')+'</ol>':'<p class="note">'+tr('暂时没有相关新闻。','No related news yet.')+'</p>';
    el.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});
  }).catch(e=>{artShow(v,{stock:y},fromHist,'<p class="note">'+tr('暂时连不上资料库：','Can’t reach the database right now: ')+esc(e.message)+'</p>','📈');});}
-function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const xs=Object.values(all);const grp=[['my','🇲🇾 Bursa Malaysia'],['us','🇺🇸 '+tr('美股','US stocks')],['other','🌐 '+tr('其他','Others')]];
-  const mk=x=>/\.KL$/.test(x.y)?'my':(/^[A-Z.\-]+$/.test(x.y)?'us':'other');
-  const wl=xs.filter(x=>isWatch(x.y));
-  const html='<h1>📈 '+tr('股票','Stocks')+'</h1><input class="stksearch" id="stkQ" placeholder="'+tr('搜索名称或代码…','Search name or code…')+'">'+
-   (wl.length?'<h3 class="stkg">⭐ '+tr('我的自选','My watchlist')+'</h3>'+wl.map(stkRow).join(''):'<p class="note">'+tr('打开股票，按「☆ 加入自选」。','Open a stock and tap “☆ Add to watchlist”.')+'</p>')+
-   grp.map(g=>{const r=xs.filter(x=>mk(x)===g[0]).sort((a,b)=>a.name.localeCompare(b.name));return r.length?'<h3 class="stkg">'+g[1]+'</h3>'+r.map(stkRow).join(''):'';}).join('')+
-   (xs.length?'':'<p class="note">'+tr('股价资料准备中。','Prices are on their way.')+'</p>')+
-   '<p class="src">'+tr('每日收盘价 · 非即时报价','Daily closes · not live')+'</p>';
-  artShow(v,{list:1},fromHist,html,'📈 '+tr('股票列表','Stock list'));bindStk(v);
-  const q=$('#stkQ');q.oninput=()=>{const t=q.value.trim().toLowerCase();v.querySelectorAll('.stkrow').forEach(r=>{r.hidden=!!t&&!r.textContent.toLowerCase().includes(t);});};
+let stkF={m:'all',k:'all',o:'name'};
+function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const xs=Object.values(all);
+  const mks=Object.keys(STK_MK).filter(k=>xs.some(x=>stkMk(x)===k)),wl=xs.filter(x=>isWatch(x.y));
+  const chip=(attr,val,cur,lbl,n)=>'<button class="nchip'+(cur===val?' on':'')+'" data-'+attr+'="'+val+'">'+lbl+(n!=null?' <span class="n">'+n+'</span>':'')+'</button>';
+  const html='<h1>📈 '+tr('股票与 ETF','Stocks & ETFs')+'</h1><input class="stksearch" id="stkQ" type="search" placeholder="'+tr('搜索名称或代码…','Search name or code…')+'">'+
+   '<div class="stkfil">'+chip('sm','all',stkF.m,tr('全部','All'),xs.length)+mks.map(k=>chip('sm',k,stkF.m,mkLbl(k),xs.filter(x=>stkMk(x)===k).length)).join('')+'</div>'+
+   '<div class="stkbar"><div class="seg" role="group">'+[['all',tr('全部','All')],['stock',tr('个股','Stocks')],['etf','ETF']].map(k=>'<button data-sk="'+k[0]+'" aria-pressed="'+(stkF.k===k[0])+'">'+k[1]+'</button>').join('')+'</div>'+
+   '<select id="stkO" aria-label="'+tr('排序','Sort')+'">'+[['name',tr('按名称','By name')],['up',tr('涨幅最多','Top gainers')],['down',tr('跌幅最多','Top losers')]].map(o=>'<option value="'+o[0]+'"'+(stkF.o===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
+   '<div id="stkBody"></div><p class="src">'+tr('每日收盘价 · 非即时报价 · 涨跌比前一交易日','Daily closes · not live · change vs previous day')+'</p>';
+  artShow(v,{list:1},fromHist,html,'📈 '+tr('股票列表','Stock list'));
+  const body=$('#stkBody'),q=$('#stkQ');
+  const draw=()=>{const t=q.value.trim().toLowerCase();
+   let r=xs.filter(x=>(stkF.m==='all'||stkMk(x)===stkF.m)&&(stkF.k==='all'||(stkF.k==='etf')===stkEtf(x))&&(!t||(x.name+' '+x.code+' '+x.y).toLowerCase().includes(t)));
+   const cmp=stkF.o==='name'?(a,b)=>a.name.localeCompare(b.name):stkF.o==='up'?(a,b)=>(stkChg(b,1)??-9)-(stkChg(a,1)??-9):(a,b)=>(stkChg(a,1)??9)-(stkChg(b,1)??9);
+   r.sort(cmp);let out='';
+   if(!t&&stkF.m==='all'&&stkF.k==='all'&&stkF.o==='name')out+=wl.length?'<h3 class="stkg">⭐ '+tr('我的自选','My watchlist')+'</h3>'+wl.sort(cmp).map(stkRow).join(''):'<p class="note">'+tr('打开股票，按「☆ 加入自选」。','Open a stock and tap “☆ Add to watchlist”.')+'</p>';
+   if(stkF.o!=='name'||t)out+=r.map(stkRow).join('');
+   else{const key=stkF.m==='all'?stkMk:(x=>stkEtf(x)?'~etf':stkSec(x)||'~'),lbl=k=>stkF.m==='all'?mkLbl(k):k==='~etf'?'🧺 ETF':k==='~'?tr('其他','Others'):secLbl(k)||k;
+    const g={};r.forEach(x=>{(g[key(x)]=g[key(x)]||[]).push(x);});
+    const order=stkF.m==='all'?mks:Object.keys(g).sort((a,b)=>(a==='~etf')-(b==='~etf')||g[b].length-g[a].length);
+    out+=order.filter(k=>g[k]).map(k=>'<h3 class="stkg">'+lbl(k)+' <small>'+g[k].length+'</small></h3>'+g[k].map(stkRow).join('')).join('');}
+   body.innerHTML=out||(xs.length?'<p class="note">'+tr('没有符合的结果。','Nothing matches.')+'</p>':'<p class="note">'+tr('股价资料准备中。','Prices are on their way.')+'</p>');bindStk(body);};
+  v.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{stkF.m=b.dataset.sm;v.querySelectorAll('[data-sm]').forEach(c=>c.classList.toggle('on',c===b));draw();});
+  v.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{stkF.k=b.dataset.sk;v.querySelectorAll('[data-sk]').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();});
+  $('#stkO').onchange=e=>{stkF.o=e.target.value;draw();};q.oninput=draw;draw();
  }).catch(e=>{artShow(v,{list:1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📈');});}
 // ===== Words in news that link to lessons (no AI): first mention of each term in an article becomes tappable
 const TERMS=[['inflation',['通货膨胀','通胀','CPI','inflation']],['macro',['OPR','隔夜政策利率','GDP','国内生产总值','汇率','令吉','ringgit','interest rate','central bank','央行']],['dividend',['股息率','股息','dividend']],
@@ -2481,14 +2522,14 @@ function toggleSave(id){S.nsave=S.nsave||{};S.nsave[id]={on:!isSaved(id),t:Date.
 const PAPER_START=10000,FEE_RATE=0.002,FEE_MIN=8;
 const feeOf=v=>Math.max(FEE_MIN,v*FEE_RATE);
 const rm2=v=>'RM'+(+v).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
-function paperFx(){return nGet('market_snap?select=sym,v').then(r=>{const u=r.find(x=>x.sym==='usdmyr');return u&&u.v&&u.v.length?+u.v[u.v.length-1]:null;}).catch(()=>null);}
-function pxRM(x,fx){const l=x&&x.v&&x.v[x.v.length-1];if(l==null)return null;return /\.KL$/.test(x.y)?l:(x.cur==='USD'&&fx?l*fx:null);}
+function paperFx(){const f=Object.assign({},STKI.fx||{});if(f.USD)return Promise.resolve(f);return nGet('market_snap?select=sym,v').then(r=>{const u=r.find(x=>x.sym==='usdmyr');if(u&&u.v&&u.v.length)f.USD=+u.v[u.v.length-1];return f;}).catch(()=>f);}
+function pxRM(x,fx){const l=x&&x.v&&x.v[x.v.length-1];if(l==null)return null;if(x.cur==='MYR'||/\.KL$/.test(x.y))return l;const r=fx&&fx[x.cur];return r?l*r:null;}
 const lotOf=y=>/\.KL$/.test(y)?100:1;
 function paperValue(P,all,fx){let v=P.cash;for(const y in P.pos){const px=pxRM(all[y],fx);if(px!=null)v+=px*P.pos[y].q;else v+=P.pos[y].cost*P.pos[y].q;}return v;}
 function renderPaper(){const root=$('#paperRoot');if(!root)return;
  if(!isApp()){root.innerHTML='<div class="panel"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p>'+tr('只在 App 版提供。','Available in the App version.')+'</p></div>';return;}
  root.innerHTML='<p class="note">'+tr('载入股价中…','Loading prices…')+'</p>';
- Promise.all([loadStocks(),paperFx()]).then(([all,fx])=>{
+ loadStocks().then(all=>Promise.all([all,paperFx()])).then(([all,fx])=>{
   const P=S.paper=S.paper||{cash:PAPER_START,pos:{},log:[],hist:[],t:Date.now(),created:Date.now()};
   const today=dayStr(new Date()),val=paperValue(P,all,fx);
   const h=P.hist[P.hist.length-1];if(!h||h.d!==today){P.hist.push({d:today,v:+val.toFixed(2)});P.hist=P.hist.slice(-120);P.t=Date.now();save();}else if(Math.abs(h.v-val)>0.005){h.v=+val.toFixed(2);save();}
@@ -2541,7 +2582,7 @@ function pager(v){const cfgp=PAGER[v],root=$('#v-'+v);if(!cfgp||!root)return;
  menu.innerHTML=items.map((x,i)=>{const h=x.querySelector('h2')||x.querySelector('h3'),t=h?h.textContent.trim():'',m=t.match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u),ico=(cfgp.icons&&cfgp.icons[i])||(m?m[1]:'📄'),title=m?m[2]:t;
   const lead=x.querySelector('p.lead'),sub=lead?lead.textContent.trim():'',id=(x.id||'').replace('adv-','');
   return '<button class="pgcard" data-pg="'+i+'"><span class="pgico">'+ico+'</span><span class="pgtx"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub.length>46?sub.slice(0,45)+'…':sub)+'</small>':'')+'</span><span class="pgst">'+(v==='adv'&&done[id]?'✓':'›')+'</span></button>';}).join('');
- menu.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{pgSec[v]=+b.dataset.pg;navPush({k:'pg',v});pager(v);window.scrollTo(0,0);});
+ menu.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{pgSec[v]=+b.dataset.pg;navPush({k:'pg',v});pager(v);toTop();});
  const i=pgSec[v];if(i!=null&&!items[i])pgSec[v]=null;const on=pgSec[v]!=null;
  menu.hidden=on;if(head)head.hidden=on;
  items.forEach((x,j)=>{x.hidden=!on||j!==pgSec[v];});
@@ -2724,8 +2765,8 @@ let lastView={},curView='today';
 function renderNav(v){const sec=secOf(v),bn=$('#bnav'),sn=$('#subnav');if(!bn)return;
  bn.innerHTML=Object.keys(SECT).map(k=>'<button data-sec="'+k+'"'+(k===sec?' aria-current="page"':'')+'><span class="bi">'+SECT_L[k][0]+'</span><span class="bl">'+(isEN()?SECT_L[k][2]:SECT_L[k][1])+'</span></button>').join('');
  const sub=SECT[sec];sn.hidden=sub.length<2;sn.innerHTML=sub.length<2?'':sub.map(x=>'<button data-v="'+x+'" aria-selected="'+(x===v)+'">'+VIEW_L[x][0]+' '+(isEN()?VIEW_L[x][2]:VIEW_L[x][1])+'</button>').join('');
- bn.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{const t=lastView[b.dataset.sec]||SECT[b.dataset.sec][0];location.hash=t;show(t);window.scrollTo({top:0});});
- sn.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;show(b.dataset.v);window.scrollTo({top:0});});
+ bn.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{const t=lastView[b.dataset.sec]||SECT[b.dataset.sec][0];location.hash=t;show(t);toTop();});
+ sn.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;show(b.dataset.v);toTop();});
  const sc=$('#streakChip');if(sc){const n=streak();sc.textContent='🔥 '+n;sc.title=tr('连续学习 '+n+' 天','Learning streak: '+n+' days');}
  const mb=$('#musicBtn');if(mb){const on=cfg().music.on;mb.textContent=on?'🎵':'🔇';mb.setAttribute('aria-label',on?tr('关掉音乐','Turn music off'):tr('打开音乐','Turn music on'));}}
 
@@ -2755,7 +2796,7 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;syncPlan();const p
  el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.pdone[b.dataset.mk]=today();markActive();save();celebrate();renderToday();renderNav(curView);});
  el.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.rl);});
  el.querySelectorAll('[data-due]').forEach(b=>b.onclick=()=>{location.hash='cards';show('cards');todoMode='due';buildDeck(false);});
- el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;show(b.dataset.go);window.scrollTo({top:0});});
+ el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;show(b.dataset.go);toTop();});
  $('#qnext').onclick=()=>{S.qoff=(S.qoff||0)+1;renderToday();};
  if(isApp()){const dd=dayStr(new Date(Date.now()-864e5));nGet('news_items?select=title_zh,title_en&country=eq.my&day=gte.'+dd+'&order=published_at.desc&limit=1').then(r=>{const t=$('#newsTease');if(t&&r[0])t.textContent=(isEN()?r[0].title_en:r[0].title_zh)||t.textContent;}).catch(()=>{});}}
 
