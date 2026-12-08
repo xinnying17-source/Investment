@@ -52,5 +52,23 @@ Deno.serve(async (req) => {
       if (code === 404 || code === 410) { await sb.from("push_subs").delete().eq("endpoint", s.endpoint); removed++; }
     }
   }
-  return json({ sent, removed });
+  // Daily market summary: once it exists for today (Malaysia date), notify subscribers who asked for it, once a day
+  let briefSent = 0;
+  const myt = localParts("Asia/Kuala_Lumpur").date;
+  const { data: br } = await sb.from("market_brief").select("day,zh,en").eq("day", myt).maybeSingle();
+  if (br) {
+    for (const s of subs ?? []) {
+      if (!s.brief || s.last_brief === myt) continue;
+      let title = ""; try { title = JSON.parse(s.lang === "en" ? br.en : br.zh).title || ""; } catch { /* keep empty */ }
+      try {
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+          JSON.stringify({ title: s.lang === "en" ? "🌅 Today’s market summary" : "🌅 今日市场总结", body: title || (s.lang === "en" ? "Tap to read today’s summary." : "点开看今天的市场重点。"), url: "./#news" }));
+        await sb.from("push_subs").update({ last_brief: myt }).eq("endpoint", s.endpoint); briefSent++;
+      } catch (e) {
+        const code = (e as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410) { await sb.from("push_subs").delete().eq("endpoint", s.endpoint); removed++; }
+      }
+    }
+  }
+  return json({ sent, removed, briefSent });
 });
