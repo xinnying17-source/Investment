@@ -704,17 +704,17 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <div class="panel" id="meStats"></div>
 <div class="panel" id="meMarks"></div>
 <div class="panel"><h3 data-i18n="t192">🗓️ 我的学习计划</h3><div id="mePlan"></div></div>
-<button class="btn" id="meSettings" data-i18n="t194">⚙️ 打开设置（语言、音乐、提醒、备份）</button>
+<button class="btn" id="meSettings" data-i18n="t194">⚙️ 设置</button>
 </div></section>
 <!-- MAP -->
 <section class="view" hidden="" id="v-map">
-<div class="hint"><span class="big">🥐</span><p data-i18n="t13">每个泡泡里有 4 个分页：<b>入门</b>（白话 + 图）、<b>深入</b>（细节）、<b>案例与图表</b>（真实市场数据、计算和模拟图）、<b>实战练习</b>（情境题）。入门部分用同一个虚构例子：<b>阿明面包店 Bhd</b>。它有 100 万股，股价 RM2，一年净赚 RM20 万，每股发 RM0.10 股息。记住这家店，大部分概念都会变得很具体。</p></div>
+<div class="hint"><span class="big">🥐</span><p data-i18n="t13">每课 4 部分：入门 · 深入 · 案例 · 练习。例子都用虚构的「阿明面包店」。</p></div>
 <div class="learn" id="learn">
 <div><h3 data-i18n="t14">我的学习进度</h3><div class="lrows" id="lrows"></div>
-<div class="lkey" data-i18n="t15" style="margin-top:8px"><span>┄ 虚线 = 还没看</span><span>◐ = 看过入门，还有分页没看</span><span>✓ = 已懂</span></div></div>
+<div class="lkey" data-i18n="t15" style="margin-top:8px"><span>┄ 未看</span><span>◐ 看了一部分</span><span>✓ 已懂</span></div></div>
 <div class="lnext"><button class="btn primary" data-i18n="t16" id="contBtn">继续学习</button><button class="btn due" id="dueBtn" hidden></button>
-<label class="task" for="onlyNew" style="background:transparent;padding:0"><input id="onlyNew" type="checkbox"/><span data-i18n="t17">地图上只显示还没看完的</span></label>
-<label class="task" for="onlyMarked" style="background:transparent;padding:0"><input id="onlyMarked" type="checkbox"/><span data-i18n="t195">只显示我标记的重点 ⭐</span></label></div>
+<label class="task" for="onlyNew" style="background:transparent;padding:0"><input id="onlyNew" type="checkbox"/><span data-i18n="t17">只看未完成</span></label>
+<label class="task" for="onlyMarked" style="background:transparent;padding:0"><input id="onlyMarked" type="checkbox"/><span data-i18n="t195">只看 ⭐ 重点</span></label></div>
 </div>
 <div class="map" id="map">
 <svg aria-hidden="true" class="links" id="links"></svg>
@@ -746,14 +746,14 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <button class="btn grow" id="fcAgain">还不熟，等下再看</button>
 <button class="btn primary grow" id="fcKnow">我懂了</button>
 </div>
-<p class="note" data-i18n="t26">先看正面，自己用一句话说出意思，再翻面对答案。能自己说出来，才算真的懂。</p>
+<p class="note" data-i18n="t26">说得出来，才算真的懂。</p>
 </div>
 </section>
 <!-- RESEARCH -->
 <section class="view" hidden="" id="v-research">
 <div class="section">
 <h2 data-i18n="t27">分析市场：天气 → 街道 → 店铺</h2>
-<p class="lead" data-i18n="t28">看市场就像决定要不要在某条街开店。先看天气（整体经济），再看这条街旺不旺（行业），最后才看这间店本身（公司）。新手的时间，七成花在「店铺」就够了。</p>
+<p class="lead" data-i18n="t28">先看天气（经济），再看街道（行业），最后看店铺（公司）。新手七成时间花在店铺就够。</p>
 <div class="layers">
 <div class="layer b-base"><div class="pic">⛅</div><div class="lv" data-i18n="t29">第 1 层 · 宏观</div><h3 data-i18n="t30" style="color:var(--c)">天气：经济好不好？</h3>
 <ul><li data-i18n="t31"><b>利率 OPR</b>：国家银行调高 → 借钱变贵，股市常受压，定存利息变高</li><li data-i18n="t32"><b>通胀</b>：物价涨太快，公司成本上升</li><li data-i18n="t33"><b>令吉汇率</b>：影响进口成本和出口公司收入</li><li data-i18n="t34"><b>美国利率、全球经济</b>：外资会跟着流进流出</li></ul>
@@ -768,7 +768,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 <div class="section">
 <h3 data-i18n="t50">市场情绪温度计</h3>
-<p class="lead" data-i18n="t51">除了数字，也要感觉一下「大家现在是什么心情」。最好的买点常出现在大家害怕的时候，最危险的买点常出现在大家狂欢的时候。</p>
+<p class="lead" data-i18n="t51">最好的买点常在大家害怕时，最危险的在大家狂欢时。</p>
 <div class="temp">
 <div data-i18n="t52"><span class="e">😱</span>极度恐惧<br/><small>新闻全是坏消息</small></div>
 <div data-i18n="t53"><span class="e">😟</span>担心</div>
@@ -779,7 +779,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 <div class="section">
 <h2 data-i18n="t57">调查一家公司 7 步</h2>
-<p class="lead" data-i18n="t58">点开每一步。每步都有：做什么、去哪里找、阿明面包店示范、红旗警告。第一次做大约 1–2 小时，熟练后 30 分钟。</p>
+<p class="lead" data-i18n="t58">点开每一步：做什么、去哪找、示范和红旗。</p>
 <div class="steps" id="steps"></div>
 </div>
 <div class="section">
@@ -792,7 +792,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 <div class="section">
 <h2 data-i18n="t66">我的调查笔记</h2>
-<p class="lead" data-i18n="t67">每研究一家公司就填一次。内容会和你的学习进度一起保存，也可以一键复制到你自己的笔记 App。</p>
+<p class="lead" data-i18n="t67">每研究一家公司填一次，会随进度保存。</p>
 <form class="notes" id="notes">
 <label><span data-i18n="t68">公司名称</span><input data-i18n-ph="t69" id="n-name" placeholder="例：阿明面包店 Bhd"/></label>
 <label><span data-i18n="t70">它怎么赚钱（一句话）</span><input data-i18n-ph="t71" id="n-biz" placeholder="例：卖面包给住宅区和咖啡店"/></label>
@@ -812,7 +812,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <section class="view" hidden="" id="v-calc">
 <div class="section">
 <h2 data-i18n="t89">复利：看钱怎么滚雪球</h2>
-<p class="lead" data-i18n="t90">蓝色是你自己放进去的钱，绿色是「钱生的钱」。拉长年份，看绿色怎么越变越大。</p>
+<p class="lead" data-i18n="t90">蓝色是本金，绿色是钱生的钱。</p>
 <div class="calc">
 <div class="panel">
 <label for="c-month"><span data-i18n="t91">每月投入（RM）</span><input id="c-month" min="0" step="50" type="number" value="300"/></label>
@@ -829,7 +829,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <div class="panel">
 <div class="legend" data-i18n="t99"><span><i style="background:var(--b-base)"></i>你放进去的本金</span><span><i style="background:var(--accent)"></i>钱生的钱</span></div>
 <div class="bars" id="c-bars"></div>
-<p class="note" data-i18n="t100">这是简化示例：假设每年回报固定、每月复利。真实投资每年会上下波动，回报不保证，也没有扣除费用和通胀。</p>
+<p class="note" data-i18n="t100">简化示例：假设回报固定，未扣费用和通胀。</p>
 </div>
 </div>
 </div>
@@ -838,14 +838,14 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <section class="view" hidden="" id="v-plan">
 <div class="section">
 <h2 data-i18n="t101">4 周起步计划</h2>
-<p class="lead" data-i18n="t102">每天 10–15 分钟，适合下班后做。打勾会记在你的浏览器里。目标不是一个月内变专家，而是养成「先懂再投」的习惯。</p>
+<p class="lead" data-i18n="t102">每天 10–15 分钟，养成「先懂再投」的习惯。</p>
 <div class="weeks" id="weeks"></div>
 </div>
 </section>
 <section class="view" hidden="" id="v-portfolio">
 <div class="section">
 <h2 data-i18n="t103">投资组合有哪些类型？</h2>
-<p class="lead" data-i18n="t104">组合就是你的「便当分格」。没有最好的组合，只有最适合你的期限、承受力和时间的组合。下面 7 种是最常见的，颜色代表放在哪种资产里（用模拟器里的资产举例）。</p>
+<p class="lead" data-i18n="t104">组合就是你的「便当分格」：没有最好的，只有最适合你的。</p>
 <div class="tplgrid" id="tplGrid"></div>
 </div>
 <div class="section">
@@ -854,7 +854,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 <div class="section">
 <h3 data-i18n="t189">🩺 我的真实组合体检</h3>
-<p class="lead" data-i18n="t190">把你目前的钱大概放在哪里填进去（包括 EPF），看看和你的目标组合差多少、应急金够不够。</p>
+<p class="lead" data-i18n="t190">填入你的钱放在哪里（含 EPF），看看和目标差多少。</p>
 <div id="xray"></div>
 </div>
 <div class="section">
@@ -879,12 +879,12 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <section class="view" hidden="" id="v-adv">
 <div class="section">
 <h2 data-i18n="t130">进阶：看懂全世界，学会用钱生钱</h2>
-<p class="lead" data-i18n="t131">学完基础课和模拟器之后再来这里。4 个模块，每个看完按「我看完这个模块了」，进度会保存。</p>
+<p class="lead" data-i18n="t131">学完基础课后再来。看完一个模块就按「看完了」。</p>
 <div class="advnav" id="advNav"></div>
 </div>
 <div class="section advmod" id="adv-countries">
 <h2 data-i18n="t132">🌏 各国股市有什么不同</h2>
-<p class="lead" data-i18n="t133">不同国家的股市，交易规则、行业组成、税和汇率都不一样。投资海外不是「更高级」，而是多了分散的机会，也多了要懂的东西。</p>
+<p class="lead" data-i18n="t133">各国股市的规则、税和汇率不同。投资海外多了分散，也多了要懂的事。</p>
 <div id="advCountries"></div>
 <div class="twocol">
 <div class="case"><span class="ctag R" data-i18n="t134">真实数据（约数）</span><h3 data-i18n="t135">日本的教训：日经 225 等了 34 年</h3><div class="cbox" id="chNikkei"></div><p class="src" data-i18n="t136">资料：年底收盘约数</p><p data-i18n="t137">1989 年日本股市泡沫，日经指数接近 39,000 点。泡沫破裂后跌了将近八成，直到 2024 年才回到高点。即使是发达国家，单押一个市场也可能等很久。</p><p class="lesson" data-i18n="t138">👉 分散到不同国家，降低「押错一个国家」的风险。</p></div>
@@ -911,7 +911,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 <div class="section advmod" id="adv-passive">
 <h2 data-i18n="t159">🌱 被动收入：从 0 到 100</h2>
-<p class="lead" data-i18n="t160">真正的被动收入 = 你的资产在帮你赚钱（股息、利息、租金分派），而不是你在赚钱。先要有本金，本金来自储蓄率和时间。下面 11 个阶段，勾选你已经做到的。</p>
+<p class="lead" data-i18n="t160">被动收入 = 资产帮你赚钱，本金来自储蓄和时间。勾选你已做到的阶段。</p>
 <p><b id="roadLvl"></b></p>
 <div class="roadbar"><i id="roadFill"></i></div>
 <div class="road" id="advRoad"></div>
@@ -936,7 +936,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <section class="view" hidden="" id="v-sim">
 <div id="simRoot"></div>
 </section>
-<p class="foot" data-i18n="t179">本页只用于学习，不构成投资建议。阿明面包店是虚构例子；所有数字都是为了说明概念的示例，不是预测。执照、保障额和费用等以 SC、BNM、PIDM、EPF 等官方最新公告为准。</p>
+<p class="foot" data-i18n="t179">仅供学习，不是投资建议。阿明面包店是虚构例子。</p>
 </div>
 <div class="scrim" id="scrim"></div>
 <div class="scrim" id="setScrim"></div>
@@ -1573,15 +1573,15 @@ t1:'Sapling',
 t2:'Tap a bubble to learn one idea: start with plain words and the bakery example, then real market charts, then practice. 10–15 minutes at a time is enough.',
 t3:'Understood',t4:'Saving progress…',
 t5:'① Concept map',t6:'② Flashcards',t7:'③ Analyse & research',t8:'④ Compounding',t9:'⑤ 4-week start',t10:'⑥ Portfolio types',t11:'⑦ Simulator',t12:'⑧ Advanced',
-t13:'Each bubble has 4 tabs: <b>Basics</b> (plain words + pictures), <b>Deeper</b> (details), <b>Cases & charts</b> (real market data, calculations and simulations), <b>Practice</b> (scenario questions). The basics use one made-up example: <b>Ah Meng Bakery Bhd</b>. It has 1 million shares, trades at RM2, earns RM200,000 a year and pays RM0.10 dividend per share. Remember this shop and most ideas become concrete.',
+t13:'Each lesson has 4 parts: Basics · Deeper · Cases · Practice. Examples use the fictional Ah Meng Bakery.',
 t14:'My learning progress',
-t15:'<span>┄ dashed = not opened</span><span>◐ = basics seen, some tabs left</span><span>✓ = understood</span>',
-t16:'Continue learning',t17:'Only show topics I have not finished',
+t15:'<span>┄ Not opened</span><span>◐ Partly seen</span><span>✓ Understood</span>',
+t16:'Continue learning',t17:'Unfinished only',
 t18:'Investing',t19:'Make money work for you,<br/>while managing risk',
 t20:'All',t21:'Not yet learned',t22:'Shuffle',t23:'Previous',t24:'Not sure yet, show again later',t25:'Got it',
-t26:'Look at the front, explain it in one sentence, then flip to check. If you can say it yourself, you really understand it.',
+t26:'If you can say it, you understand it.',
 t27:'Analysing the market: weather → street → shop',
-t28:'Reading the market is like deciding whether to open a shop on a street. First check the weather (the economy), then whether the street is busy (the industry), and only then the shop itself (the company). Beginners can spend 70% of their time on the shop.',
+t28:'Check the weather (economy), then the street (industry), then the shop (company). Beginners can spend most of their time on the shop.',
 t29:'Layer 1 · Macro',t30:'Weather: is the economy doing well?',
 t31:'<b>Interest rate (OPR)</b>: Bank Negara raises it → borrowing costs more, stocks often feel pressure, fixed deposits pay more',
 t32:'<b>Inflation</b>: prices rise too fast, company costs go up',
@@ -1595,27 +1595,27 @@ t43:'Layer 3 · Company',t44:'Shop: is this shop worth buying?',
 t45:'How does it make money? Can I say it in one sentence?',t46:'Are profits steady? Does it owe a lot?',t47:'Does cash actually come in?',t48:'Is the price expensive right now?',
 t49:'Use the “7 steps to research a company” below',
 t50:'Market mood thermometer',
-t51:'Besides numbers, sense how people feel. The best buying chances often come when people are scared; the most dangerous ones when everyone is celebrating.',
+t51:'The best buys often come when people are scared; the riskiest when they’re euphoric.',
 t52:'<span class="e">😱</span>Extreme fear<br/><small>All the news is bad</small>',t53:'<span class="e">😟</span>Worried',t54:'<span class="e">😐</span>Normal',t55:'<span class="e">😄</span>Optimistic',t56:'<span class="e">🤑</span>Extreme greed<br/><small>Relatives who never invest are asking</small>',
 t57:'7 steps to research a company',
-t58:'Open each step. Each has: what to do, where to find it, the bakery example and red flags. The first time takes about 1–2 hours; with practice, 30 minutes.',
+t58:'Open each step: what to do, where to look, an example and red flags.',
 t59:'A 30-minute weekly market habit',t60:'10 min: check the weather',t61:'Any big news on OPR, inflation or the ringgit this week? Write one line: “Is this good or bad for the companies I follow?”',t62:'10 min: check your watchlist',t63:'Any new announcements from your 3–5 companies (quarterly results, dividends, major shareholders buying or selling)?',t64:'10 min: write notes',t65:'Update the research notes below. Writing it down stops emotions from steering you.',
-t66:'My research notes',t67:'Fill this in for each company you study. It is saved with your progress, and you can copy it to your own notes app.',
+t66:'My research notes',t67:'Fill one in for each company you research; it’s saved with your progress.',
 t68:'Company name','t69@ph':'e.g. Ah Meng Bakery Bhd',t70:'How it makes money (one sentence)','t71@ph':'e.g. sells bread to housing estates and coffee shops',t72:'5-year revenue / profit trend','t73@ph':'e.g. revenue rising steadily, profit dipped one year',t74:'Debt','t75@ph':'e.g. more cash than borrowings',t76:'Cash flow','t77@ph':'e.g. positive operating cash flow for 5 years',t78:'Moat','t79@ph':'e.g. long-term supply contracts with 40 coffee shops',t80:'P/E and dividend yield','t81@ph':'e.g. P/E 10 (peers about 15), yield 5%',t82:'Biggest risk','t83@ph':'e.g. flour prices jump',t84:'Why I want to buy',t85:'When I would sell (write the exit first)','t183@ph':'e.g. two losing quarters in a row, or the owner starts selling lots of shares',
 t86:'Copy notes',t87:'Clear',t88:'Saving automatically',
-t89:'Compounding: watch the snowball grow',t90:'Blue is the money you put in; green is “money made by money”. Stretch the years and watch the green grow.',
+t89:'Compounding: watch the snowball grow',t90:'Blue is what you put in; green is what your money earned.',
 t91:'Monthly investment (RM)',t92:'Years invested:',t93:'yrs',t94:'Assumed yearly return',t95:'2.5% · close to fixed deposit',t96:'4% · conservative',t97:'6% · mixed',t98:'8% · mostly stocks (bumpy)',
 t99:'<span><i style="background:var(--b-base)"></i>Money you put in</span><span><i style="background:var(--accent)"></i>Money made by money</span>',
-t100:'Simplified example: fixed yearly return, compounded monthly. Real investments go up and down each year, returns are not guaranteed, and fees and inflation are not included.',
-t101:'4-week starter plan',t102:'10–15 minutes a day, easy after work. Ticks are saved. The goal is not to become an expert in a month but to build the habit of “understand first, then invest”.',
-t103:'What kinds of portfolios are there?',t104:'A portfolio is your “lunchbox compartments”. There is no best portfolio, only the one that fits your timeline, risk tolerance and time. These 7 are the most common; colours show which assets they hold (using the simulator’s assets as examples).',
+t100:'Simplified: fixed returns, before fees and inflation.',
+t101:'4-week starter plan',t102:'10–15 minutes a day to build the habit of learning before investing.',
+t103:'What kinds of portfolios are there?',t104:'A portfolio is your lunchbox split: there’s no best one, only the one that fits you.',
 t105:'Which suits me? A 3-question quiz',t106:'5 steps to build your own portfolio',
 t107:'<b>1. Goal and timeline</b>What is this money for? When will you need it?',t108:'<b>2. Emergency fund first</b>3–6 months of expenses, kept outside the portfolio',t109:'<b>3. Pick a portfolio type</b>Use the quiz as a starting point and write the split down',t110:'<b>4. Choose the tools</b>ETFs/funds as the core, a few stocks as satellites',t111:'<b>5. Invest monthly + rebalance yearly</b>If a share drifts more than 5%, bring it back',
 t112:'When to buy? When to sell? (decision checklist)',t113:'Consider buying',t114:'The price is below your estimate of fair value (keep a safety margin)',t115:'Profits are stable or growing, and you can say why',t116:'After buying, no single stock is more than 10% of your total',t117:'You are using spare money you will not need for years',t118:'Monthly investing: no judgement needed, just buy on schedule',
 t119:'Do nothing for now',t120:'Only the price moved; the company itself has not changed',t121:'The news is loud but unrelated to the company’s profits',t122:'You cannot give a reason to buy or sell',t123:'You are feeling scared or excited',
 t124:'Consider selling',t125:'Your original reason no longer holds (profits keep getting worse)',t126:'The price is far above value (e.g. more than 50% higher)',t127:'The position has grown too big and needs rebalancing',t128:'You found a better opportunity, or you need the money',t129:'Red flags such as fraud or audit concerns',
-t130:'Advanced: understand the world, learn to make money work',t131:'Come here after the basics and the simulator. 4 modules; after each, tap “I finished this module” and your progress is saved.',
-t132:'🌏 How stock markets differ by country',t133:'Each country’s market has different trading rules, industries, taxes and currency. Investing abroad is not “more advanced”; it adds diversification and more things to understand.',
+t130:'Advanced: understand the world, learn to make money work',t131:'Come here after the basics. Tap “done” after each module.',
+t132:'🌏 How stock markets differ by country',t133:'Markets differ in rules, tax and currency. Investing abroad adds diversification, and more to learn.',
 t134:'Real data (approx.)',t135:'Japan’s lesson: the Nikkei 225 took 34 years',t136:'Source: approximate year-end closes',
 t137:'Japan’s 1989 bubble took the Nikkei close to 39,000. After it burst, the index fell almost 80% and only returned to the peak in 2024. Even in a developed country, betting on one market can mean a very long wait.',
 t138:'👉 Spread across countries to reduce the risk of “betting on the wrong country”.',
@@ -1632,12 +1632,12 @@ t155:'👉 The stock–bond seesaw usually works, but breaks down when inflation
 t156:'🔄 What to do in each phase',
 t157:'The economy roughly cycles through 4 phases (similar to the “Investment Clock” Merrill Lynch described in 2004). Real life does not label the phases for you, so for most people <b>the best action is to keep your allocation and rebalance regularly</b>, making only small adjustments at the edges.',
 t158:'When these things happen, act in this order',
-t159:'🌱 Passive income: from 0 to 100',t160:'Real passive income = your assets earning for you (dividends, interest, rental distributions), not you working. First you need capital, and capital comes from your savings rate and time. Tick the 11 stages you have already reached.',
+t159:'🌱 Passive income: from 0 to 100',t160:'Passive income = your assets earning for you; the capital comes from saving and time. Tick the stages you’ve reached.',
 t161:'Financial independence calculator',t162:'Monthly living expenses (RM)',t163:'Investments you already have (RM, may include EPF)',t164:'Monthly investment (RM)',t165:'Assumed yearly return',t166:'4% (conservative)',t167:'6% (balanced)',t168:'8% (mostly stocks)',t169:'Yearly withdrawal rate',t170:'4% (the classic “4% rule”)',t171:'3.5% (more conservative)',t172:'3% (very conservative)',
 t173:'The “4% rule” comes from 1990s US research: withdrawing 4% of a portfolio each year lasted 30 years in most historical periods. For Malaysia and longer retirements, 3–3.5% is safer. The calculation removes the inflation you choose: all amounts are in today’s ringgit, assuming your monthly investment rises with inflation. Tax is not included.',
 t174:'Watch out for “fake passive income”',t175:'🚩 “Investment plans” that guarantee high monthly returns: real passive income never guarantees fixed high returns',t176:'🚩 Direct-selling or recruitment schemes: that is work, and many are scams',t177:'🚩 “Just take this course and earn while you sleep”: the person earning most is usually the one selling the course',t178:'✅ The real path: high savings rate + diversified long-term investing + reinvested dividends + time',
-t179:'For learning only, not investment advice. Ah Meng Bakery is made up; all numbers illustrate ideas and are not forecasts. Check licences, protection limits and fees against the latest official notices from SC, BNM, PIDM and EPF.',
-t180:'← Previous',t181:'Got it',t182:'Next →',t191:'⑨ Financial news',t195:'Only show my bookmarked topics ⭐',t192:'🗓️ My study plan',t194:'⚙️ Open settings (language, music, reminders, backup)',t189:'🩺 My real portfolio check-up',t190:'Enter roughly where your money is today (including EPF) to see how far you are from your target portfolio and whether your emergency fund is enough.',t184:'Adjust for 3% inflation (show in today’s buying power)',t185:'Yearly inflation',t186:'0% (ignore)',t187:'2%',t188:'3% (suggested)'
+t179:'For learning only, not investment advice. Ah Meng Bakery is fictional.',
+t180:'← Previous',t181:'Got it',t182:'Next →',t191:'⑨ Financial news',t195:'⭐ Starred only',t192:'🗓️ My study plan',t194:'⚙️ Settings',t189:'🩺 My real portfolio check-up',t190:'Enter where your money is (including EPF) to see the gap to your target.',t184:'Adjust for 3% inflation (show in today’s buying power)',t185:'Yearly inflation',t186:'0% (ignore)',t187:'2%',t188:'3% (suggested)'
 };
 
 // English for the 45 concepts: [title, one-liner, picture labels, example, trap, [quiz q, options, why]]
@@ -2091,8 +2091,8 @@ function kpi(k,v){return '<div class="kpi"><small>'+k+'</small><b>'+v+'</b></div
 function fmtQ(a,q){return a.kind==='gold'?q.toFixed(1)+tr(' 克',' g'):a.kind==='fund'?Math.round(q).toLocaleString('en-MY')+tr(' 单位',' units'):Math.round(q).toLocaleString('en-MY')+tr(' 股（',' shares (')+Math.round(q/100)+tr(' 手）',' lots)');}
 const evT=e=>isEN()?[e[4],e[5]]:[e[2],e[3]];
 function startScreen(root){const pick=simPick||'balanced',sel=(id,opts)=>'<select id="'+id+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
- root.innerHTML='<div class="simstart"><div class="ss-l"><h2>'+tr('投资模拟器','Investing simulator')+'</h2><p class="lead">'+tr('在一个虚构的马来西亚市场里练习投资。每个月看新闻、看估值，决定买卖。教练会对每个决定给出反馈。','Practise investing in a made-up Malaysian market. Each month, read the news, check valuations and decide what to buy or sell. A coach gives feedback on every decision.')+'</p>'+
- '<ul class="rules"><li>'+tr('🎬 <b>经典剧本</b>：5 年，按真实历史设计（加息、炒作股、疫情崩盘、题材股起落、牛市狂热）','🎬 <b>Classic story</b>: 5 years modelled on real history (rate hikes, a pump-and-dump, a pandemic crash, a theme-stock boom and bust, bull-market fever)')+'</li><li>'+tr('🎲 <b>随机市场</b>：3、5 或 10 年，每局走势和事件都不同，可以一直重玩','🎲 <b>Random market</b>: 3, 5 or 10 years; different moves and events every game, endlessly replayable')+'</li><li>'+tr('🧰 工具：定投计划、止损/止盈单、自动年度再平衡、撤销本月交易','🧰 Tools: monthly investing plans, stop-loss/take-profit orders, yearly auto-rebalancing, undo this month’s trades')+'</li><li>'+tr('🏆 可以选一个挑战目标，结束时看看有没有达成','🏆 Pick a challenge and see if you hit it at the end')+'</li><li>'+tr('⚠️ 公司、价格和事件都是虚构的，用来练习，不是预测','⚠️ Companies, prices and events are made up for practice, not forecasts')+'</li></ul>'+histHTML()+'</div>'+
+ root.innerHTML='<div class="simstart"><div class="ss-l"><h2>'+tr('投资模拟器','Investing simulator')+'</h2><p class="lead">'+tr('在虚构的马股市场练习：每月看新闻、做决定，教练即时点评。','Practise in a made-up Malaysian market: read the news monthly, decide, and get coaching.')+'</p>'+
+ '<ul class="rules"><li>'+tr('🎬 <b>经典剧本</b>：5 年真实历史改编','🎬 <b>Classic story</b>: 5 years based on real history')+'</li><li>'+tr('🎲 <b>随机市场</b>：每局都不同','🎲 <b>Random market</b>: different every game')+'</li><li>'+tr('🧰 定投、止损止盈、自动再平衡','🧰 Auto-invest, stop-loss/take-profit, rebalancing')+'</li><li>'+tr('🏆 可选挑战目标','🏆 Optional challenge')+'</li><li>'+tr('⚠️ 公司、价格和事件都是虚构的，用来练习，不是预测','⚠️ Companies, prices and events are made up for practice, not forecasts')+'</li></ul>'+histHTML()+'</div>'+
  '<form class="panel ss-r" id="simForm">'+
  '<label for="sf-scen">'+tr('模式','Mode')+sel('sf-scen',[['classic',tr('经典剧本（5 年）','Classic story (5 years)'),1],['random3',tr('随机市场 · 3 年','Random market · 3 years')],['random5',tr('随机市场 · 5 年','Random market · 5 years')],['random10',tr('随机市场 · 10 年','Random market · 10 years')]])+'</label>'+
  '<label for="sf-start">'+tr('起始资金','Starting money')+sel('sf-start',[['10000','RM10,000'],['20000','RM20,000',1],['50000','RM50,000'],['100000','RM100,000']])+'</label>'+
@@ -2165,7 +2165,7 @@ function reportHTML(){const s=S.sim,M=s.m,me=s.hn[M],fd=s.hf[M],et=s.he[M],inv=s
  const badges=[];if(s.st.bad===0)badges.push(['🧘',tr('冷静投资者','Calm investor'),tr('整局没有坏习惯','No bad habits all game')]);if(s.notes.some(n=>n.type==='good'&&/恐慌|panic/i.test(n.z||'')))badges.push(['🦁',tr('逆向勇者','Contrarian'),tr('在恐慌时买入好资产','Bought good assets in a panic')]);if(s.st.trades<=Math.max(25,M/2))badges.push(['🐢',tr('少动多赚','Patient'),tr('交易次数少，费用低','Few trades, low fees')]);if(me>et)badges.push(['🏆',tr('跑赢大市','Beat the market'),tr('打败了「全买 ETF + 定投」','Beat “all-in ETF + monthly”')]);if(dd>-0.2)badges.push(['🛡️',tr('稳健','Steady'),tr('最大回撤小于 20%','Max drawdown under 20%')]);if((s.orders||[]).length||s.log.some(l=>l.tag==='stop'||l.tag==='take'))badges.push(['🚪',tr('先写出口','Exit planner'),tr('用过止损或止盈单','Used stop-loss or take-profit orders')]);if(s.log.some(l=>l.id==='PUMPCO'&&l.side==='buy'))badges.push(['🎈',tr('交过学费','Paid tuition'),tr('买过炒作股','Bought a hype stock')]);
  return '<div class="panel report" id="report"><h2>'+tr('🏁 成绩单','🏁 Report card')+'</h2>'+(g.ok!==null?'<p class="lesson">'+(g.ok?'✅ ':'❌ ')+tr('挑战「','Challenge “')+L2(GOALS[s.goal])+tr('」：','”: ')+g.txt+'</p>':'')+'<div class="kpis">'+kpi(tr('你投入的本金','You put in'),rm0(inv))+kpi(tr('你的最终资产','Your final value'),rm0(me))+kpi(tr('全部放定存','All in fixed deposit'),rm0(fd))+kpi(tr('全买大市 ETF + 定投','All-in ETF + monthly'),rm0(et))+kpi(tr('你的最大回撤','Your max drawdown'),pct(dd))+kpi(tr('ETF 的最大回撤','ETF max drawdown'),pct(dde))+kpi(tr('收到股息','Dividends received'),rm0(s.st.div))+kpi(tr('现金利息','Cash interest'),rm0(s.st.int))+kpi(tr('付出的费用','Fees paid'),rm0(s.st.fees))+kpi(tr('交易次数','Trades'),s.st.trades)+'</div>'+
  '<div class="badges">'+badges.map(b=>'<div class="badge"><span>'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>').join('')+'</div>'+
- '<h3>'+tr('怎么解读','How to read it')+'</h3><ul class="rules"><li>'+tr('<b>和「全买大市 ETF + 定投」比</b>：跑输它，说明选股和择时没有帮你加分。对大部分人来说，这也是最现实的基准。','<b>Versus “all-in market ETF + monthly”</b>: if you lagged it, your stock-picking and timing didn’t add value. For most people this is the most realistic benchmark.')+'</li><li>'+tr('<b>最大回撤</b>：你的组合从最高点跌下来的最大幅度。回撤越小，越容易坚持下去。','<b>Max drawdown</b>: the biggest fall from a peak. The smaller it is, the easier it is to stick with the plan.')+'</li><li>'+tr('<b>坏习惯次数</b>：追高、恐慌卖出、买炒作股。真实市场里，这些比选错股票更伤。','<b>Bad habits</b>: chasing, panic selling, buying hype stocks. In real markets these hurt more than picking the wrong stock.')+'</li><li>'+tr('想再练一次？按「重新开始」，试试随机市场或不同组合。成绩会记在「我的历史成绩」。','Want another go? Press “Restart” and try a random market or a different mix. Results are saved under “My past games”.')+'</li></ul></div>';}
+ '<h3>'+tr('怎么解读','How to read it')+'</h3><ul class="rules"><li>'+tr('<b>和「全买大市 ETF + 定投」比</b>：跑输它，说明选股和择时没有帮你加分。对大部分人来说，这也是最现实的基准。','<b>Versus “all-in market ETF + monthly”</b>: if you lagged it, your stock-picking and timing didn’t add value. For most people this is the most realistic benchmark.')+'</li><li>'+tr('<b>最大回撤</b>：你的组合从最高点跌下来的最大幅度。回撤越小，越容易坚持下去。','<b>Max drawdown</b>: the biggest fall from a peak. The smaller it is, the easier it is to stick with the plan.')+'</li><li>'+tr('<b>坏习惯次数</b>：追高、恐慌卖出、买炒作股。真实市场里，这些比选错股票更伤。','<b>Bad habits</b>: chasing, panic selling, buying hype stocks. In real markets these hurt more than picking the wrong stock.')+'</li><li>'+tr('想再练？按「重新开始」试试随机市场。','Again? Tap “Start over” and try a random market.')+'</li></ul></div>';}
 
 // ===================== Advanced (bilingual) =====================
 const ADV_MODS=[['countries','🌏',['各国股市有什么不同','How markets differ by country']],['assets','🔗',['股票、债券、黄金、现金的关系','Stocks, bonds, gold and cash']],['cycle','🔄',['什么时期该做什么','What to do in each phase']],['passive','🌱',['被动收入：从 0 到 100','Passive income: 0 to 100']]];
@@ -2391,30 +2391,30 @@ function toggleWatch(y){S.watch=S.watch||{};S.watch[y]={on:!isWatch(y),t:Date.no
 function stkRow(x){const c=stkChg(x,1),last=x.v&&x.v[x.v.length-1];return '<button class="stkrow" data-stk="'+esc(x.y)+'"><span class="sname"><b>'+esc(x.name)+'</b><small>'+esc(x.code)+(isWatch(x.y)?' · ⭐':'')+'</small></span><span class="sprice"><b>'+(last!=null?(+last).toFixed(last<10?3:2):'—')+'</b><small class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</small></span></button>';}
 function bindStk(root){root.querySelectorAll('[data-stk]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();openStock(b.dataset.stk);});}
 function openStock(y,fromHist){const v=artEl();loadStocks().then(all=>{const x=all[y];
-  if(!x){artShow(v,{stock:y},fromHist,'<p class="note">'+tr('这只股票的价格资料还没准备好，稍后再看。','Price data for this stock isn’t ready yet; check back later.')+'</p>','📈');return;}
+  if(!x){artShow(v,{stock:y},fromHist,'<p class="note">'+tr('股价资料准备中。','Prices are on their way.')+'</p>','📈');return;}
   const n=(x.v||[]).length,last=x.v[n-1],c1=stkChg(x,1),cAll=stkChg(x,n-1),w=isWatch(y);
   const html='<h1>'+esc(x.name)+'</h1><p class="aven">'+esc(x.code)+' · '+esc(x.y)+' · '+esc(x.cur||'')+'</p>'+
    '<div class="stkhead"><b class="bigp">'+(+last).toFixed(last<10?3:2)+'</b><span class="'+(c1>=0?'up':'down')+'">'+pctS(c1)+' '+tr('（比前一天）','(vs previous day)')+'</span><span class="'+(cAll>=0?'up':'down')+'">'+pctS(cAll)+' '+tr('（'+n+' 个交易日）','('+n+' trading days)')+'</span></div>'+
    '<button class="btn '+(w?'':'primary')+'" id="stkWatch">'+(w?'⭐ '+tr('已在自选（点一下移除）','In watchlist (tap to remove)'):'☆ '+tr('加入自选','Add to watchlist'))+'</button>'+
    '<div class="cbox">'+chartSVG({k:'line',x:x.x.map(d=>d.slice(5)),s:[[x.name,x.v,cAll>=0?'var(--good)':'var(--bad)']],u:''})+'</div>'+
-   '<p class="src">'+tr('每日收盘价（Yahoo Finance），每 3 小时更新，不是即时报价。','Daily closing prices (Yahoo Finance), refreshed every 3 hours; not live quotes.')+'</p>'+
+   '<p class="src">'+tr('每日收盘价 · 非即时报价','Daily closes · not live')+'</p>'+
    '<div class="avbox"><h3>📚 '+tr('看不懂这张图？','Not sure how to read this?')+'</h3><div class="seg wrapseg"><button data-lesson="pctchg">📈 '+tr('涨跌与涨幅','Change & % change')+'</button><button data-lesson="timeframe">🗓️ '+tr('时间周期','Timeframes')+'</button><button data-lesson="quote">🧾 '+tr('报价页用词','Quote page terms')+'</button></div></div>'+
    '<div class="avbox"><h3>📰 '+tr('相关深度分析','Related in-depth news')+'</h3><div id="stkNews"><p class="note">'+tr('载入中…','Loading…')+'</p></div></div>';
   artShow(v,{stock:y},fromHist,html,'📈 '+tr('股票','Stock'));
   $('#stkWatch').onclick=()=>{toggleWatch(y);openStock(y,true);if(!$('#v-news').hidden)renderNews();};
   v.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.lesson);});
   nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&depth=eq.deep&stocks=cs.'+encodeURIComponent(JSON.stringify([{y}]))+'&order=day.desc&limit=20').then(rs=>{const el=$('#stkNews');if(!el)return;
-   el.innerHTML=rs.length?'<ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a></li>').join('')+'</ol>':'<p class="note">'+tr('过去 180 天还没有提到这只股票的深度分析。','No in-depth news has mentioned this stock in the past 180 days.')+'</p>';
+   el.innerHTML=rs.length?'<ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a></li>').join('')+'</ol>':'<p class="note">'+tr('暂时没有相关新闻。','No related news yet.')+'</p>';
    el.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});
  }).catch(e=>{artShow(v,{stock:y},fromHist,'<p class="note">'+tr('暂时连不上资料库：','Can’t reach the database right now: ')+esc(e.message)+'</p>','📈');});}
 function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const xs=Object.values(all);const grp=[['my','🇲🇾 Bursa Malaysia'],['us','🇺🇸 '+tr('美股','US stocks')],['other','🌐 '+tr('其他','Others')]];
   const mk=x=>/\.KL$/.test(x.y)?'my':(/^[A-Z.\-]+$/.test(x.y)?'us':'other');
   const wl=xs.filter(x=>isWatch(x.y));
   const html='<h1>📈 '+tr('股票','Stocks')+'</h1><input class="stksearch" id="stkQ" placeholder="'+tr('搜索名称或代码…','Search name or code…')+'">'+
-   (wl.length?'<h3 class="stkg">⭐ '+tr('我的自选','My watchlist')+'</h3>'+wl.map(stkRow).join(''):'<p class="note">'+tr('点任何一只股票，按「☆ 加入自选」，它就会出现在这里和新闻页上方。','Open any stock and tap “☆ Add to watchlist”; it will then appear here and at the top of the News page.')+'</p>')+
+   (wl.length?'<h3 class="stkg">⭐ '+tr('我的自选','My watchlist')+'</h3>'+wl.map(stkRow).join(''):'<p class="note">'+tr('打开股票，按「☆ 加入自选」。','Open a stock and tap “☆ Add to watchlist”.')+'</p>')+
    grp.map(g=>{const r=xs.filter(x=>mk(x)===g[0]).sort((a,b)=>a.name.localeCompare(b.name));return r.length?'<h3 class="stkg">'+g[1]+'</h3>'+r.map(stkRow).join(''):'';}).join('')+
-   (xs.length?'':'<p class="note">'+tr('股票价格资料还没准备好，下一次自动更新后就会出现。','Stock prices aren’t ready yet; they appear after the next automatic update.')+'</p>')+
-   '<p class="src">'+tr('每日收盘价（Yahoo Finance），每 3 小时更新，不是即时报价。','Daily closing prices (Yahoo Finance), refreshed every 3 hours; not live quotes.')+'</p>';
+   (xs.length?'':'<p class="note">'+tr('股价资料准备中。','Prices are on their way.')+'</p>')+
+   '<p class="src">'+tr('每日收盘价 · 非即时报价','Daily closes · not live')+'</p>';
   artShow(v,{list:1},fromHist,html,'📈 '+tr('股票列表','Stock list'));bindStk(v);
   const q=$('#stkQ');q.oninput=()=>{const t=q.value.trim().toLowerCase();v.querySelectorAll('.stkrow').forEach(r=>{r.hidden=!!t&&!r.textContent.toLowerCase().includes(t);});};
  }).catch(e=>{artShow(v,{list:1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📈');});}
@@ -2445,7 +2445,7 @@ function pxRM(x,fx){const l=x&&x.v&&x.v[x.v.length-1];if(l==null)return null;ret
 const lotOf=y=>/\.KL$/.test(y)?100:1;
 function paperValue(P,all,fx){let v=P.cash;for(const y in P.pos){const px=pxRM(all[y],fx);if(px!=null)v+=px*P.pos[y].q;else v+=P.pos[y].cost*P.pos[y].q;}return v;}
 function renderPaper(){const root=$('#paperRoot');if(!root)return;
- if(!isApp()){root.innerHTML='<div class="panel"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p>'+tr('这个练习要用每天更新的真实股价，只在 App 版提供。','This uses real, daily-updated stock prices, so it’s only in the App version.')+'</p></div>';return;}
+ if(!isApp()){root.innerHTML='<div class="panel"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p>'+tr('只在 App 版提供。','Available in the App version.')+'</p></div>';return;}
  root.innerHTML='<p class="note">'+tr('载入股价中…','Loading prices…')+'</p>';
  Promise.all([loadStocks(),paperFx()]).then(([all,fx])=>{
   const P=S.paper=S.paper||{cash:PAPER_START,pos:{},log:[],hist:[],t:Date.now(),created:Date.now()};
@@ -2453,14 +2453,14 @@ function renderPaper(){const root=$('#paperRoot');if(!root)return;
   const h=P.hist[P.hist.length-1];if(!h||h.d!==today){P.hist.push({d:today,v:+val.toFixed(2)});P.hist=P.hist.slice(-120);P.t=Date.now();save();}else if(Math.abs(h.v-val)>0.005){h.v=+val.toFixed(2);save();}
   const ret=val/PAPER_START-1,stocks=Object.values(all).filter(x=>pxRM(x,fx)!=null).sort((a,b)=>a.name.localeCompare(b.name));
   const rows=Object.keys(P.pos).map(y=>{const p=P.pos[y],x=all[y],px=pxRM(x,fx),pl=px!=null?(px/p.cost-1):null;return '<tr><td><a href="#" data-stk="'+esc(y)+'">'+esc(x?x.name:y)+'</a></td><td>'+p.q+'</td><td>'+rm2(p.cost)+'</td><td>'+(px!=null?rm2(px):'—')+'</td><td class="'+(pl>=0?'up':'down')+'">'+(pl!=null?pctS(pl):'—')+'</td><td><button class="pill" data-sell="'+esc(y)+'">'+tr('卖','Sell')+'</button></td></tr>';}).join('');
-  root.innerHTML='<div class="section"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p class="lead">'+tr('用 RM10,000 虚拟本金，按真实的每日收盘价买卖。不会动到真钱，用来练习下单、看盈亏和控制情绪。','Trade with RM10,000 of virtual money at real daily closing prices. No real money involved: practise placing orders, reading profit and loss, and keeping your cool.')+'</p>'+
+  root.innerHTML='<div class="section"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p class="lead">'+tr('用 RM10,000 虚拟本金，按真实收盘价练习买卖。','Practise with RM10,000 of virtual money at real closing prices.')+'</p>'+
    '<div class="kpis"><div class="kpi"><small>'+tr('总值','Total value')+'</small><b>'+rm2(val)+'</b></div><div class="kpi"><small>'+tr('总回报','Total return')+'</small><b class="'+(ret>=0?'up':'down')+'">'+pctS(ret)+'</b></div><div class="kpi"><small>'+tr('现金','Cash')+'</small><b>'+rm2(P.cash)+'</b></div><div class="kpi"><small>'+tr('交易次数','Trades')+'</small><b>'+P.log.length+'</b></div></div>'+
-   (P.hist.length>1?'<div class="cbox">'+chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:[[tr('组合总值','Portfolio value'),P.hist.map(h=>h.v),ret>=0?'var(--good)':'var(--bad)']],u:'RM'})+'</div>':'<p class="note">'+tr('每天打开这页，会记下当天的总值，慢慢画成走势图。','Open this page each day and it records your total value, building up a chart over time.')+'</p>')+
+   (P.hist.length>1?'<div class="cbox">'+chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:[[tr('组合总值','Portfolio value'),P.hist.map(h=>h.v),ret>=0?'var(--good)':'var(--bad)']],u:'RM'})+'</div>':'<p class="note">'+tr('每天打开会记下总值，画成走势图。','Open daily to build your value chart.')+'</p>')+
    '<div class="panel"><h3>🛒 '+tr('买入','Buy')+'</h3><label>'+tr('股票','Stock')+'<select id="ppStk">'+stocks.map(x=>'<option value="'+esc(x.y)+'">'+esc(x.name)+' ('+esc(x.code)+') · '+rm2(pxRM(x,fx))+'</option>').join('')+'</select></label>'+
    '<label><span id="ppUnitL"></span><input type="number" id="ppQty" min="1" step="1" value="1"></label><p class="note" id="ppCost"></p><button class="btn primary" id="ppBuy">'+tr('买入','Buy')+'</button><p class="note" id="ppMsg" aria-live="polite"></p></div>'+
-   '<div class="panel"><h3>📦 '+tr('我的持股','My holdings')+'</h3>'+(rows?'<div class="ctable"><table><thead><tr><th>'+tr('股票','Stock')+'</th><th>'+tr('股数','Shares')+'</th><th>'+tr('平均成本','Avg cost')+'</th><th>'+tr('现价','Price')+'</th><th>'+tr('盈亏','P/L')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="note">'+tr('还没有持股。先从你看得懂的公司开始，也可以先读「📋 买卖盘与下单」那一课。','No holdings yet. Start with a company you understand, or read the “📋 Order book & orders” lesson first.')+'</p>')+'</div>'+
+   '<div class="panel"><h3>📦 '+tr('我的持股','My holdings')+'</h3>'+(rows?'<div class="ctable"><table><thead><tr><th>'+tr('股票','Stock')+'</th><th>'+tr('股数','Shares')+'</th><th>'+tr('平均成本','Avg cost')+'</th><th>'+tr('现价','Price')+'</th><th>'+tr('盈亏','P/L')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="note">'+tr('还没有持股。','No holdings yet.')+'</p>')+'</div>'+
    (P.log.length?'<details class="panel"><summary><b>🧾 '+tr('交易记录','Trade log')+'</b></summary><ul class="notes-l">'+P.log.slice().reverse().slice(0,40).map(l=>'<li class="'+(l.side==='B'?'good':'warn')+'"><small>'+esc(l.d)+'</small> '+(l.side==='B'?tr('买入 ','Bought '):tr('卖出 ','Sold '))+esc(l.name)+' × '+l.q+' @ '+rm2(l.px)+' · '+tr('费用 ','fee ')+rm2(l.fee)+'</li>').join('')+'</ul></details>':'')+
-   '<p class="note">'+tr('价格是每日收盘价（Yahoo Finance，每 3 小时更新），不是即时报价；美股按当天美元兑令吉汇率换算。模拟费用：交易额的 0.2%，最低 RM8（真实费用依券商而定）。','Prices are daily closes (Yahoo Finance, refreshed every 3 hours), not live quotes; US stocks are converted at the latest USD/MYR rate. Simulated fee: 0.2% of the trade value, minimum RM8 (real fees depend on your broker).')+'</p>'+
+   '<p class="note">'+tr('每日收盘价；美股按当天汇率换算。模拟费用 0.2%（最低 RM8）。','Daily closes; US stocks at the latest exchange rate. Simulated fee 0.2% (min RM8).')+'</p>'+
    '<button class="btn danger" id="ppReset">'+tr('重新开始（回到 RM10,000）','Start over (back to RM10,000)')+'</button></div>';
   bindStk(root);
   const sel=$('#ppStk'),qty=$('#ppQty'),cost=$('#ppCost'),msg=$('#ppMsg');
@@ -2483,7 +2483,7 @@ function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day
    ((b.markets||[]).length?'<div class="avbox"><h3>📊 '+tr('各市场','Markets')+'</h3>'+b.markets.map(m=>'<p><b>'+esc(m.name)+'</b>：'+esc(m.t)+'</p>').join('')+'</div>':'')+
    (b.trend?'<div class="avbox mean"><h3>🧭 '+tr('趋势与留意（AI 分析）','Trend & what to watch (AI analysis)')+'</h3><p>'+esc(b.trend)+'</p></div>':'')+
    (b.lesson?'<div class="avbox"><h3>📚 '+tr('今天可以学的','Today’s lesson')+'</h3><p>'+esc(b.lesson)+'</p></div>':'')+
-   '<p class="note">'+tr('由 AI 只根据当天的新闻摘要和收盘价写成，每个数字都由程序核对过来源。趋势是 AI 的分析，不是预测，也不是投资建议。','Written by AI only from the day’s news summaries and closing prices; every number was checked against the input by a program. The trend is AI analysis, not a forecast and not investment advice.')+'</p>';
+   '<p class="note">'+tr('AI 根据当天新闻和收盘价撰写，数字经核对。趋势是 AI 分析，不是预测或建议。','Written by AI from the day’s news and closes; numbers checked. The trend is AI analysis, not a forecast or advice.')+'</p>';
   artShow(v,{brief:day},fromHist,html,'🌅 '+tr('每日市场总结','Daily market summary'));
   v.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});}
 function openArticle(id,fromHist){const v=artEl();
@@ -2498,11 +2498,11 @@ function openArticle(id,fromHist){const v=artEl();
    ((it.points||[]).length?'<div class="avbox"><h3>🔢 '+tr('关键事实与数字','Key facts & numbers')+'</h3><ul>'+it.points.map(p=>'<li>'+esc(isEN()?p.en:p.zh)+'</li>').join('')+'</ul></div>':'')+
    '<div class="avart">'+paras+'</div>'+
    (meaning?'<div class="avbox mean"><h3>💡 '+tr('这代表什么（AI 分析）','What it means (AI analysis)')+'</h3><p>'+meaning+'</p></div>':'')+
-   (used.size?'<p class="note">📚 '+tr('文中有虚线底的词，点一下就能打开相关课程。','Tap a word with a dotted underline to open the related lesson.')+'</p>':'')+
-   ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票名称看价格走势和相关新闻。','Tap a stock to see its price trend and related news.')+'</p></div>':'')+
+   (used.size?'<p class="note">📚 '+tr('点虚线词看相关课程。','Tap dotted words to open the lesson.')+'</p>':'')+
+   ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票看走势与新闻。','Tap a stock for its chart and news.')+'</p></div>':'')+
    '<div id="avRel"></div>'+
    '<div class="avbox"><h3>🔗 '+tr('来源','Sources')+'</h3><ol class="avsrc">'+(srcs.length?srcs:[{outlet:it.source,title:it.title_en,url:it.url}]).map(x=>'<li>'+esc(x.outlet||'')+' — <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' ↗</a></li>').join('')+'</ol></div>'+
-   '<p class="note">'+tr('这篇由 AI 读完原文后用中文写成，每一句都标明出处并由程序核对过数字，没有出处的内容已删除。「这代表什么」是 AI 的分析，不是事实，也不是投资建议。','Written by AI after reading the original article(s); every sentence cites its source and numbers were checked by a program; anything without a source was removed. “What it means” is AI analysis, not fact and not investment advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''),'<button class="avsave'+(isSaved(it.id)?' on':'')+'" id="avSave" aria-label="'+tr('收藏','Save')+'">'+(isSaved(it.id)?'⭐':'☆')+'</button>');
+   '<p class="note">'+tr('AI 读原文后撰写，每句有出处，数字经程序核对。「这代表什么」是 AI 分析，非投资建议。','Written by AI from the original; every sentence is sourced and numbers are checked. “What it means” is AI analysis, not advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''),'<button class="avsave'+(isSaved(it.id)?' on':'')+'" id="avSave" aria-label="'+tr('收藏','Save')+'">'+(isSaved(it.id)?'⭐':'☆')+'</button>');
   markRead(it.id);const sv=$('#avSave');sv.onclick=()=>{toggleSave(it.id);const on=isSaved(it.id);sv.textContent=on?'⭐':'☆';sv.classList.toggle('on',on);const t=$('#toast');if(t){t.textContent=on?tr('已收藏 ⭐ 在新闻页「🔖 收藏」可以找到','Saved ⭐ Find it under “🔖 Saved” on the News page'):tr('已取消收藏','Removed from saved');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}};
   bindStk(v);v.querySelectorAll('a.term').forEach(a=>a.onclick=e=>{e.preventDefault();lastTab='intro';openCard(a.dataset.lesson);});
   const rel=(it.related||[]).filter(Boolean);
@@ -2519,7 +2519,7 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
  '<div class="ntabs"><div class="seg" role="group">'+Object.keys(NEWS_C).map(k=>'<button data-nc="'+k+'" aria-pressed="'+(k===newsC)+'">'+NEWS_C[k][0]+' '+(isEN()?NEWS_C[k][2]:NEWS_C[k][1])+'</button>').join('')+'</div><div class="seg" role="group"><button data-nr="today" aria-pressed="'+(newsRange==='today')+'">'+tr('今天','Today')+'</button><button data-nr="week" aria-pressed="'+(newsRange==='week')+'">'+tr('过去 7 天','Past 7 days')+'</button></div></div>'+
  '<div class="nind" id="nInd"><button class="nchip'+(newsI===''?' on':'')+'" data-ni="">'+tr('全部行业','All industries')+'</button><button class="nchip'+(newsI==='watch'?' on':'')+'" data-ni="watch">⭐ '+tr('自选股相关','My watchlist')+'</button><button class="nchip'+(newsI==='saved'?' on':'')+'" data-ni="saved">🔖 '+tr('收藏','Saved')+'</button>'+inds.map(i=>'<button class="nchip'+(newsI===i[0]?' on':'')+'" data-ni="'+i[0]+'">'+i[1]+' '+(isEN()?i[3]:i[2])+' <span class="n" data-cnt="'+i[0]+'"></span></button>').join('')+'</div>'+
  '<div id="nList" class="nlist"><p class="note">'+tr('载入中…','Loading…')+'</p></div><div id="nStory"></div>'+
- '<p class="note">'+tr('中文摘要由 AI 只根据新闻标题（和其他媒体对同一事件的标题）用白话改写，不加入标题以外的细节，再由第二道 AI 和程序逐条核对（包括每个数字）才发布；没通过核对的只显示原标题。完整内容请看原文。新闻只保留 7 天。这里只用于学习，不是投资建议。','Summaries are plain-language rewrites of the headline only (plus other outlets’ headlines on the same story), with no added details. A second AI pass and a program check every line, including every number, before publishing; anything that fails shows the original headline only. Read the original for full details. News is kept for 7 days. For learning only, not investment advice.')+'</p></div>';
+ '<p class="note">'+tr('AI 摘要只改写标题内容并经核对，详情请看原文。仅供学习，非投资建议。','AI summaries only rephrase the headline and are checked; read the original for details. For learning only.')+'</p></div>';
  root.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{newsC=b.dataset.nc;newsI='';renderNews();});
  $('#nStocks').onclick=()=>openStockList();
  nGet('market_brief?select=*&order=day.desc&limit=1').then(rs=>{const r=rs[0],el=$('#nBrief');if(!r||!el)return;const b=briefOf(r);if(!b.title)return;
@@ -2533,15 +2533,15 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
  const L=(o,f)=>o[f+'_'+(isEN()?'en':'zh')]||o[f+'_zh']||o[f+'_en']||'';
  Promise.all([nGet('news_meta?k=eq.last_run&select=v'),nGet('market_snap?select=*'),nGet('news_items?select=industry,day&country=eq.'+newsC+'&day=gte.'+wk)]).then(([meta,mk,cnt])=>{
   const lr=meta[0]&&meta[0].v;const age=lr?(Date.now()-new Date(lr.at))/36e5:999;
-  $('#nMeta').innerHTML=lr?tr('最后更新：','Last updated: ')+new Date(lr.at).toLocaleString(isEN()?'en-MY':'zh-CN',{dateStyle:'medium',timeStyle:'short'})+tr(' · 早上 7 点到午夜每小时自动更新',' · updates every hour, 7 am to midnight')+(age>36?' · <b style="color:var(--bad)">'+tr('超过一天没有更新，可能暂时出了问题','Not updated for over a day; something may be wrong')+'</b>':''):tr('还没有新闻。早上 7 点到午夜每小时自动更新。','No news yet. It updates every hour from 7 am to midnight.');
+  $('#nMeta').innerHTML=lr?tr('更新于 ','Updated ')+new Date(lr.at).toLocaleString(isEN()?'en-MY':'zh-CN',{dateStyle:'medium',timeStyle:'short'})+tr(' · 每小时更新',' · hourly')+(age>36?' · <b style="color:var(--bad)">'+tr('超过一天没有更新，可能暂时出了问题','Not updated for over a day; something may be wrong')+'</b>':''):tr('还没有新闻。早上 7 点到午夜每小时自动更新。','No news yet. It updates every hour from 7 am to midnight.');
   window._mk=Object.fromEntries(mk.map(m=>[m.sym,m]));
   $('#mstrip').innerHTML=mk.map(m=>{const v=m.v||[],ch=v.length>1?v[v.length-1]/v[0]-1:0;return '<div class="mcell"><small>'+(isEN()?m.name_en:m.name_zh)+'</small><b>'+(v.length?(+v[v.length-1]).toLocaleString('en-MY',{maximumFractionDigits:v[v.length-1]<10?4:2}):'—')+'</b>'+spark(v,ch>=0?'var(--good)':'var(--bad)')+'<small style="color:'+(ch>=0?'var(--good)':'var(--bad)')+'">'+pct(ch)+' · '+(v.length)+tr(' 天',' days')+'</small></div>';}).join('');
   const cc={};cnt.forEach(r=>{cc[r.industry]=(cc[r.industry]||0)+1;});root.querySelectorAll('[data-cnt]').forEach(s=>{const n=cc[s.dataset.cnt]||0;s.textContent=n?n:'';});
  }).catch(e=>{$('#nMeta').textContent=tr('暂时连不上新闻资料库：','Can’t reach the news database right now: ')+e.message;});
  (newsI==='saved'?(()=>{const ids=Object.keys(S.nsave||{}).filter(isSaved);return ids.length?nGet('news_items?select=*&id=in.('+ids.join(',')+')&order=day.desc'):Promise.resolve([]);})():newsI==='watch'?nGet('news_items?select=*&depth=eq.deep&day=gte.'+dayStr(new Date(Date.now()-7*864e5))+'&order=published_at.desc&limit=200').then(r=>{const w=new Set(Object.keys(S.watch||{}).filter(isWatch));return r.filter(i=>(i.stocks||[]).some(x=>w.has(x.y)));})
   :nGet('news_items?select=*&country=eq.'+newsC+(newsI?'&industry=eq.'+newsI:'')+'&day=gte.'+from+'&order=published_at.desc&limit=80')).then(items=>{
-  const el=$('#nList');if(!items.length&&newsI==='watch'){el.innerHTML='<div class="panel"><p>'+(Object.keys(S.watch||{}).some(isWatch)?tr('过去 7 天的深度分析里，还没有提到你的自选股。','No in-depth news in the past 7 days mentions your watchlist stocks yet.'):tr('你还没有自选股。按右上角「📈 股票」，打开任何一只股票，按「☆ 加入自选」。','You have no watchlist stocks yet. Tap “📈 Stocks” at the top right, open any stock and tap “☆ Add to watchlist”.'))+'</p></div>';return;}
-  if(!items.length&&newsI==='saved'){el.innerHTML='<div class="panel"><p>'+tr('还没有收藏的文章。打开深度分析，按右上角的 ☆ 就能收藏。','No saved articles yet. Open an in-depth article and tap ☆ at the top right.')+'</p></div>';return;}
+  const el=$('#nList');if(!items.length&&newsI==='watch'){el.innerHTML='<div class="panel"><p>'+(Object.keys(S.watch||{}).some(isWatch)?tr('最近 7 天没有自选股的新闻。','No watchlist news in the past 7 days.'):tr('还没有自选股。按「📈 股票」挑选。','No watchlist yet. Tap “📈 Stocks” to add some.'))+'</p></div>';return;}
+  if(!items.length&&newsI==='saved'){el.innerHTML='<div class="panel"><p>'+tr('还没有收藏。在文章右上角按 ☆。','Nothing saved yet. Tap ☆ on an article.')+'</p></div>';return;}
   if(!items.length){el.innerHTML='<div class="panel"><p>'+(newsRange==='today'?tr('这个范围今天没有重要新闻。','No important news here today.')+' <button class="pill" data-nr2="week">'+tr('看过去 7 天','See the past 7 days')+'</button>':tr('过去 7 天没有这个行业的新闻。','No news for this industry in the past 7 days.'))+'</p></div>';const b=el.querySelector('[data-nr2]');if(b)b.onclick=()=>{newsRange='week';renderNews();};return;}
   items=items.filter(i=>i.depth!=='dup');window._nItems=window._nItems||{};items.forEach(i=>{window._nItems[i.id]=i;});
   const rank=i=>(i.depth==='deep'?2:0)+(i.summary_zh?1:0);
@@ -2555,7 +2555,7 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
    if(deep)return dh+'<article class="ncard deep'+(rd[it.id]?' read':'')+'" data-art="'+it.id+'" tabindex="0" role="button"><div class="ntop"><span class="ndeep">📖 '+tr('深度分析','In depth')+'</span>'+(rd[it.id]?'<span class="nread">✓ '+tr('已读','Read')+'</span>':'')+(isSaved(it.id)?'<span class="nread">⭐</span>':'')+'<span class="nind1">'+ind[1]+' '+(isEN()?ind[3]:ind[2])+'</span></div><h3>'+esc(L(it,'title'))+'</h3>'+(L(it,'summary')?'<p>'+esc(L(it,'summary'))+'</p>':'')+
     ((it.stocks||[]).length?'<div class="nstk">'+it.stocks.map(x=>'<span class="stk '+x.effect+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small></span>').join('')+'</div>':'')+
     '<p class="nsrc">'+esc((it.sources||[]).map(x=>x.outlet).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')||it.source||'')+' · <b class="nmore">'+tr('阅读全文分析 →','Read the full analysis →')+'</b></p></article>';
-   return dh+'<article class="ncard"><div class="ntop"><span class="nind1">'+ind[1]+' '+(isEN()?ind[3]:ind[2])+'</span>'+(it.tags||[]).map(t=>'<span class="ntag '+t.k+'">'+(NTAG[t.k]||['•','',''])[0]+' '+esc(isEN()?(t.en||t.zh):(t.zh||t.en))+'</span>').join('')+'</div><h3>'+esc(L(it,'title'))+'</h3>'+(!isEN()&&!it.title_zh?'<p class="note">'+tr('英文原标题 · 中文摘要准备中（每小时更新）；若标题资料太少无法核实，就只保留原标题','Original headline')+'</p>':'')+(L(it,'summary')?'<p>'+esc(L(it,'summary'))+'</p>':'')+(L(it,'impact')?'<p class="nimp">📌 <b>'+tr('这对你意味着什么：','What it means for you: ')+'</b>'+esc(L(it,'impact'))+'</p>':'')+
+   return dh+'<article class="ncard"><div class="ntop"><span class="nind1">'+ind[1]+' '+(isEN()?ind[3]:ind[2])+'</span>'+(it.tags||[]).map(t=>'<span class="ntag '+t.k+'">'+(NTAG[t.k]||['•','',''])[0]+' '+esc(isEN()?(t.en||t.zh):(t.zh||t.en))+'</span>').join('')+'</div><h3>'+esc(L(it,'title'))+'</h3>'+(!isEN()&&!it.title_zh?'<p class="note">'+tr('英文原标题','Original headline')+'</p>':'')+(L(it,'summary')?'<p>'+esc(L(it,'summary'))+'</p>':'')+(L(it,'impact')?'<p class="nimp">📌 <b>'+tr('这对你意味着什么：','What it means for you: ')+'</b>'+esc(L(it,'impact'))+'</p>':'')+
    (m&&m.v&&m.v.length>1?'<div class="cbox">'+chartSVG({k:'line',x:m.x.map(d=>d.slice(5)),s:[[isEN()?m.name_en:m.name_zh,m.v,'var(--b-base)']],u:''})+'</div><p class="src">'+tr('图表：','Chart: ')+(isEN()?m.name_en:m.name_zh)+tr(' 最近收盘价（',' recent closes (')+(m.src||'')+')</p>':'')+
    '<p class="nsrc">'+esc(it.source||'')+' · <a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+tr('阅读原文 ↗','Read the original ↗')+'</a></p></article>';}).join('');
   window._rd=null;el.querySelectorAll('[data-art]').forEach(c=>{c.onclick=()=>{openArticle(c.dataset.art);c.classList.add('read');};c.onkeydown=e=>{if(e.key==='Enter')openArticle(c.dataset.art);};});
@@ -2657,7 +2657,7 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;syncPlan();const p
  let h='<div class="hero"><div class="hl"><small>'+dateS+'</small><h2>'+greet()+' 👋</h2><p>'+(p?(left?tr('今天还有 <b>'+left+'</b> 项要完成，大约 '+(left*10)+' 分钟。','<b>'+left+'</b> things left today, about '+(left*10)+' minutes.'):tr('今天的清单全部完成了！🎉','Today’s list is all done! 🎉')):tr('先花 1 分钟制定你的学习计划。','Take 1 minute to set up your study plan.'))+'</p><div class="hstats"><span>🔥 '+tr('连续 ','Streak ')+streak()+tr(' 天',' days')+'</span><span>🃏 '+tr('待复习 ','Due ')+dueN+'</span>'+(p&&p.months?'<span>📅 '+tr('预计完成 ','Finish by ')+new Date(p.end*864e5).toLocaleDateString(isEN()?'en-MY':'zh-CN',{month:'short',day:'numeric'})+'</span>':'')+'</div></div>'+
   (p?'<div class="hr">'+ring(total?doneAll/total:0,92)+'<b>'+(total?Math.round(doneAll/total*100):0)+'%</b><small>'+tr('计划进度','Plan progress')+'</small></div>':'')+'</div>';
  if(!p)h+='<button class="cta" id="startPlan"><span>🗓️</span><span><b>'+tr('制定我的学习计划','Create my study plan')+'</b><small>'+tr('选择想用多久学完，系统帮你排好每天的清单','Choose how long you want, and we’ll plan each day for you')+'</small></span><span>→</span></button>';
- else{h+='<div class="section"><div class="shead"><h3>'+tr('📋 今日学习清单','📋 Today’s checklist')+'</h3><small class="note">'+tr('完成后会自动划掉','Items cross off automatically when done')+'</small></div><ul class="checklist">';
+ else{h+='<div class="section"><div class="shead"><h3>'+tr('📋 今日学习清单','📋 Today’s checklist')+'</h3><small class="note">'+tr('','')+'</small></div><ul class="checklist">';
   const rows=[];if(dueN)rows.push('<li class="ci"><button class="cgo" data-due="1"><span class="cic">🔁</span><span class="ct"><b>'+tr('复习 '+dueN+' 张到期闪卡','Review '+dueN+' due flashcards')+'</b><small>'+tr('间隔复习 · 约 3 分钟','Spaced review · about 3 min')+'</small></span><span class="cchk"></span></button></li>');
   const R=S.relearn||{};C.forEach(c=>{const r=R[c[0]];if(!r)return;const on=r.on,doneT=!on&&r.dd===d;if(!on&&!doneT)return;const v=cv(c);rows.push('<li class="ci'+(doneT?' done':'')+'"><button class="cgo" data-rl="'+c[0]+'"><span class="cic">'+c[2]+'</span><span class="ct"><b>'+esc(v.t)+'</b><small><em>'+tr('重新学习','Relearn')+'</em> · '+BR[c[1]].ico+' '+brN(c[1])+'</small></span><span class="cchk">'+(doneT?'✓':'')+'</span></button></li>');});
   items.slice().sort((a,b)=>(pd[a.id]?1:0)-(pd[b.id]?1:0)).forEach(it=>{const v=itemView(it),done=!!pd[it.id],late=!done&&it.day<d;rows.push('<li class="ci'+(done?' done':'')+'"><button class="cgo" data-it="'+it.id+'"><span class="cic">'+v[0]+'</span><span class="ct"><b>'+esc(v[1])+'</b><small>'+(late?'<em>'+tr('补课','Catch-up')+'</em> · ':'')+esc(v[2])+'</small></span><span class="cchk">'+(done?'✓':'')+'</span></button>'+(done?'':'<button class="cmark" data-mk="'+it.id+'" aria-label="'+tr('标记完成','Mark done')+'">✓</button>')+'</li>');});
@@ -2681,7 +2681,7 @@ function renderMe(){if(!$('#meStats'))return;const D=S.days||{},d=today(),p=S.pl
  $('#meStats').innerHTML='<div class="kpis">'+kpi(tr('连续学习','Streak'),streak()+tr(' 天',' days'))+kpi(tr('学习天数','Days learned'),Object.keys(D).length)+kpi(tr('已懂课题','Topics understood'),C.filter(c=>S.known[c[0]]).length+' / '+C.length)+kpi(tr('模拟游戏','Games played'),(S.simHist||[]).length)+'</div><h3 style="margin-top:12px">'+tr('最近 5 周','Last 5 weeks')+'</h3><div class="heat">'+cal+'</div><h3 style="margin-top:12px">'+tr('各部分进度','Progress by section')+'</h3><div class="lrows">'+(($('#lrows')||{}).innerHTML||'')+'</div>';
  $('#mePlan').innerHTML=p?'<p>'+tr('目标：','Goal: ')+L2({basics:['学会投资基础','Learn the basics'],invest:['开始自己投资','Start investing myself'],retire:['规划退休与财务自由','Plan retirement & FI']}[p.goal]||['',''])+' · '+(p.months?tr(p.months+' 个月',p.months+' months'):tr('自己的节奏','My own pace'))+' · '+tr('每周 '+p.dpw+' 天',p.dpw+' days a week')+'</p><p>'+tr('已完成 ','Done ')+p.items.filter(i=>(S.pdone||{})[i.id]).length+' / '+p.items.length+'</p><button class="btn" id="rePlan">'+tr('重新制定计划','Re-plan')+'</button>':'<button class="btn primary" id="rePlan">'+tr('制定学习计划','Create a study plan')+'</button>';
  $('#rePlan').onclick=()=>openOnb();
- const mk=markedIds();$('#meMarks').innerHTML='<h3>'+tr('⭐ 我的重点单元','⭐ My bookmarked topics')+'</h3>'+(mk.length?'<div class="chips">'+mk.map(id=>{const c=byId[id];return '<button class="chip b-'+c[1]+' marked" data-id="'+id+'" data-mk="'+id+'"><span class="e">'+c[2]+'</span>'+esc(cv(c).t)+(S.known[id]?' ✓':'')+'</button>';}).join('')+'</div><div class="seg wrapseg" style="margin-top:10px"><button id="mkCards">🃏 '+tr('用闪卡复习重点','Review bookmarks as flashcards')+'</button><button id="mkMap">🗺️ '+tr('在地图上查看','Show on the map')+'</button></div>':'<p class="note">'+tr('打开任何课题，按右上角的 ☆ 就能加入重点，方便以后反复复习。','Open any topic and tap ☆ at the top right to bookmark it for repeated review.')+'</p>');
+ const mk=markedIds();$('#meMarks').innerHTML='<h3>'+tr('⭐ 我的重点单元','⭐ My bookmarked topics')+'</h3>'+(mk.length?'<div class="chips">'+mk.map(id=>{const c=byId[id];return '<button class="chip b-'+c[1]+' marked" data-id="'+id+'" data-mk="'+id+'"><span class="e">'+c[2]+'</span>'+esc(cv(c).t)+(S.known[id]?' ✓':'')+'</button>';}).join('')+'</div><div class="seg wrapseg" style="margin-top:10px"><button id="mkCards">🃏 '+tr('用闪卡复习重点','Review bookmarks as flashcards')+'</button><button id="mkMap">🗺️ '+tr('在地图上查看','Show on the map')+'</button></div>':'<p class="note">'+tr('在课程右上角按 ☆ 加入重点。','Tap ☆ in any lesson to star it.')+'</p>');
  $('#meMarks').querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.mk);});
  const mc=$('#mkCards');if(mc)mc.onclick=()=>{location.hash='cards';show('cards');todoMode='marked';buildDeck(false);};
  const mm=$('#mkMap');if(mm)mm.onclick=()=>{location.hash='map';show('map');const cb=$('#onlyMarked');cb.checked=true;cb.onchange({target:cb});};}
@@ -2764,16 +2764,16 @@ function importData(msgEl){try{const o=JSON.parse($('#bkText').value);if(!o||typ
 // ---------- settings ----------
 function renderSettings(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.filter(c=>stateOf(c[0])!=='unseen').length,c=cfg(),seg=(name,opts,val)=>'<div class="seg wrapseg" role="group">'+opts.map(o=>'<button data-'+name+'="'+o[0]+'" aria-pressed="'+(val===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
  $('#setBody').innerHTML='<div class="sethead"><h2>'+tr('设置','Settings')+'</h2><button class="iconbtn" id="setClose" aria-label="'+tr('关闭','Close')+'">✕</button></div>'+
- '<section><h3>'+tr('👤 你的称呼','👤 Your name')+'</h3><label class="obrow" for="stName"><span>'+tr('首页会显示「午安，你的名字」','Shown as “Good afternoon, name” on Today')+'</span><input type="text" id="stName" maxlength="20" value="'+esc(myName())+'" placeholder="'+tr('例如：小莹','e.g. Ying')+'"></label></section>'+'<section><h3>'+tr('🌐 语言','🌐 Language')+'</h3>'+seg('lang',[['zh','中文'],['en','English']],LANG)+'</section>'+
+ '<section><h3>'+tr('👤 你的称呼','👤 Your name')+'</h3><label class="obrow" for="stName"><span>'+tr('问候时的称呼','Name for greetings')+'</span><input type="text" id="stName" maxlength="20" value="'+esc(myName())+'" placeholder="'+tr('例如：小莹','e.g. Ying')+'"></label></section>'+'<section><h3>'+tr('🌐 语言','🌐 Language')+'</h3>'+seg('lang',[['zh','中文'],['en','English']],LANG)+'</section>'+
  '<section><h3>'+tr('🎨 外观','🎨 Appearance')+'</h3><small class="note">'+tr('主题','Theme')+'</small>'+seg('theme',[['system',tr('跟随系统','System')],['light',tr('浅色','Light')],['dark',tr('深色','Dark')]],c.theme)+'<small class="note">'+tr('字体大小','Text size')+'</small>'+seg('fs',[['s',tr('小','Small')],['m',tr('中','Medium')],['l',tr('大','Large')]],c.fs)+'</section>'+
- '<section><h3>'+tr('🎵 背景音乐','🎵 Background music')+'</h3><label class="obrow"><span>'+tr('播放音乐','Play music')+'</span><input type="checkbox" id="stMusic"'+(c.music.on?' checked':'')+'></label>'+seg('track',TRACKS.map(t=>[t[0],t[1]+' '+L2(t[2])]),c.music.track)+'<label class="obrow"><span>'+tr('音量','Volume')+'</span><input type="range" id="stVol" min="0" max="1" step="0.05" value="'+c.music.vol+'"></label><small class="note">'+tr('音乐在浏览器里即时生成，不占空间。浏览器规定要先点一下页面才能播放；切到别的 App 时会自动暂停，省电。','Music is generated live in the browser and takes no space. Browsers only allow sound after you tap the page; it pauses when you switch apps to save battery.')+'</small></section>'+
- '<section><h3>'+tr('🎉 动画','🎉 Animation')+'</h3><label class="obrow"><span>'+tr('完成时的庆祝动画（约 1 秒）','Celebration when you finish something (about 1 s)')+'</span><input type="checkbox" id="stCel"'+(c.celebrate?' checked':'')+'></label></section>'+
+ '<section><h3>'+tr('🎵 背景音乐','🎵 Background music')+'</h3><label class="obrow"><span>'+tr('播放音乐','Play music')+'</span><input type="checkbox" id="stMusic"'+(c.music.on?' checked':'')+'></label>'+seg('track',TRACKS.map(t=>[t[0],t[1]+' '+L2(t[2])]),c.music.track)+'<label class="obrow"><span>'+tr('音量','Volume')+'</span><input type="range" id="stVol" min="0" max="1" step="0.05" value="'+c.music.vol+'"></label><small class="note">'+tr('切到别的 App 会自动暂停。','Pauses when you switch apps.')+'</small></section>'+
+ '<section><h3>'+tr('🎉 动画','🎉 Animation')+'</h3><label class="obrow"><span>'+tr('完成时的庆祝动画','Celebration animation')+'</span><input type="checkbox" id="stCel"'+(c.celebrate?' checked':'')+'></label></section>'+
  '<section><h3>'+tr('🗓️ 学习计划','🗓️ Study plan')+'</h3><p>'+(S.plan2?tr('已完成 ','Done ')+S.plan2.items.filter(i=>(S.pdone||{})[i.id]).length+' / '+S.plan2.items.length:tr('还没有计划。','No plan yet.'))+'</p><button class="btn" id="stPlan">'+(S.plan2?tr('重新制定计划','Re-plan'):tr('制定学习计划','Create a study plan'))+'</button></section>'+
- '<section><h3>'+tr('⏰ 每日提醒','⏰ Daily reminder')+'</h3><label class="obrow"><span>'+tr('提醒时间','Reminder time')+'</span><input type="time" id="stTime" value="'+c.remind.time+'"></label><div class="seg wrapseg"><button id="stIcs">📅 '+tr('加到手机日历','Add to phone calendar')+'</button><button id="stPush" aria-pressed="'+!!c.remind.push+'">🔔 '+(c.remind.push?tr('App 推送：开','App push: on'):tr('App 推送：关','App push: off'))+'</button></div><label class="obrow"><span>🌅 '+tr('每日市场总结出炉时通知我（傍晚 6 点后）','Notify me when the daily market summary is out (after 6 pm)')+'</span><input type="checkbox" id="stBrief"'+(c.remind.brief?' checked':'')+'></label><small class="note" id="remMsg" aria-live="polite">'+tr('日历提醒最可靠，每部手机都能用。App 推送只在 App 版、登录后可用；iPhone 要先加到主画面。','Calendar reminders are the most reliable and work on every phone. App push needs the App version and sign-in; on iPhone, add it to your home screen first.')+'</small></section>'+
- '<section><h3>'+tr('💾 备份进度','💾 Back up progress')+'</h3><div class="seg wrapseg"><button id="bkOut">'+tr('导出（复制）','Export (copy)')+'</button><button id="bkIn">'+tr('导入','Import')+'</button></div><textarea id="bkText" rows="3" placeholder="'+tr('导入时，把之前导出的文字贴在这里','To import, paste previously exported text here')+'"></textarea><small class="note" id="bkMsg" aria-live="polite"></small></section>'+
- '<section><h3>'+tr('📈 学习进度','📈 Learning progress')+'</h3><p>'+tr('已看 '+sn+' / '+C.length+' 个课题，已懂 '+k+' 个。','Opened '+sn+' / '+C.length+' topics, understood '+k+'.')+'</p><button class="btn danger" id="rstLearn">'+tr('重置学习进度','Reset learning progress')+'</button><p class="note">'+tr('清除：已看、已懂、闪卡复习、起步清单、调查笔记、进阶模块、被动收入阶段和学习计划。','Clears: opened and understood topics, flashcard reviews, the starter list, research notes, advanced modules, passive-income stages and the study plan.')+'</p></section>'+
+ '<section><h3>'+tr('⏰ 每日提醒','⏰ Daily reminder')+'</h3><label class="obrow"><span>'+tr('提醒时间','Reminder time')+'</span><input type="time" id="stTime" value="'+c.remind.time+'"></label><div class="seg wrapseg"><button id="stIcs">📅 '+tr('加到手机日历','Add to phone calendar')+'</button><button id="stPush" aria-pressed="'+!!c.remind.push+'">🔔 '+(c.remind.push?tr('App 推送：开','App push: on'):tr('App 推送：关','App push: off'))+'</button></div><label class="obrow"><span>🌅 '+tr('市场总结出炉时通知我','Notify me when the market summary is out')+'</span><input type="checkbox" id="stBrief"'+(c.remind.brief?' checked':'')+'></label><small class="note" id="remMsg" aria-live="polite">'+tr('iPhone 要先把 App 加到主画面，才能收推送。','On iPhone, add the App to your home screen to get push.')+'</small></section>'+
+ '<section><h3>'+tr('💾 备份进度','💾 Back up progress')+'</h3><div class="seg wrapseg"><button id="bkOut">'+tr('导出','Export')+'</button><button id="bkIn">'+tr('导入','Import')+'</button></div><textarea id="bkText" rows="3" placeholder="'+tr('把导出的文字贴在这里','Paste exported text here')+'"></textarea><small class="note" id="bkMsg" aria-live="polite"></small></section>'+
+ '<section><h3>'+tr('📈 学习进度','📈 Learning progress')+'</h3><p>'+tr('已看 '+sn+' / '+C.length+' 个课题，已懂 '+k+' 个。','Opened '+sn+' / '+C.length+' topics, understood '+k+'.')+'</p><button class="btn danger" id="rstLearn">'+tr('重置学习进度','Reset learning progress')+'</button><p class="note">'+tr('清除课程进度、复习和学习计划。','Clears lesson progress, reviews and the study plan.')+'</p></section>'+
  '<section><h3>'+tr('🎮 模拟器','🎮 Simulator')+'</h3><p>'+(S.sim?tr('进行中：第 '+S.sim.m+' / '+(S.sim.n||60)+' 个月。','In progress: month '+S.sim.m+' / '+(S.sim.n||60)+'.'):tr('没有进行中的游戏。','No game in progress.'))+' '+tr('历史成绩 ','Past games: ')+((S.simHist||[]).length)+'</p><button class="btn danger" id="rstSim">'+tr('重置模拟器和历史成绩','Reset simulator and past games')+'</button></section>'+
- '<p class="note">'+tr('重置后无法恢复。已登录时，云端的进度也会一起清除。','Resets can’t be undone. When signed in, your cloud progress is cleared too.')+'</p><p class="note" id="setMsg" aria-live="polite"></p>';
+ '<p class="note">'+tr('无法恢复，云端进度也会一起清除。','Can’t be undone; cloud progress is cleared too.')+'</p><p class="note" id="setMsg" aria-live="polite"></p>';
  const B=$('#setBody');$('#setClose').onclick=closeSettings;
  $('#stName').onchange=e=>{setMyName(e.target.value);if(!$('#v-today').hidden)renderToday();$('#setMsg').textContent=tr('已更新称呼。','Name updated.');};
  B.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);renderSettings();});
@@ -2872,7 +2872,7 @@ function updateProgress(){
   $('#ringFg').setAttribute('stroke-dasharray',(k/C.length*100)+' 100');
   document.querySelectorAll('.chip').forEach(ch=>{const id=ch.dataset.id,v=S.viewed[id]||{},n=Object.keys(v).length,kk=!!S.known[id];ch.classList.toggle('known',kk);ch.classList.toggle('unseen',!kk&&n===0);ch.classList.toggle('partial',!kk&&n>0&&n<4);ch.classList.toggle('marked',isMarked(id));});
   document.querySelectorAll('.cluster').forEach(cl=>cl.classList.toggle('hasmark',!!cl.querySelector('.chip.marked')));
-  syncRelearn();const om=document.querySelector('label[for="onlyMarked"] span');if(om)om.textContent=tr('只显示我标记的重点 ⭐','Only show my bookmarked topics ⭐')+' ('+markedIds().length+')';if(!$('#v-me').hidden&&typeof renderMe==='function')renderMe();
+  syncRelearn();const om=document.querySelector('label[for="onlyMarked"] span');if(om)om.textContent=tr('只看 ⭐ 重点','⭐ Starred only')+' ('+markedIds().length+')';if(!$('#v-me').hidden&&typeof renderMe==='function')renderMe();
   renderLearn();
   ORDER.forEach(b=>{const el=document.querySelector('.cnt[data-b="'+b+'"]'); if(el){const l=inBranch(b); el.textContent=l.filter(c=>S.known[c[0]]).length+' / '+l.length;}});
   if(typeof syncPlan==='function'&&S.plan2){syncPlan();if(!$('#v-today').hidden&&!$('#drawer').classList.contains('on'))renderToday();}
@@ -2950,11 +2950,11 @@ function openCard(id){
     '<div class="quiz"><div class="blk"><h4>'+tr('✏️ 小测验','✏️ Quick quiz')+'</h4></div><p class="q">'+esc(q[0])+'</p><div class="opts">'+q[1].map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><p class="why" id="qWhy" aria-live="polite"></p></div>'];
   const S2=ex.deep.map((d,k)=>'<div class="deepcard">'+deepVisual(d,c,k)+'<div class="dtext"><span class="dnum">'+(k+1)+'</span>'+deepText(d)+'</div></div>');
   const S3=ex.cases.map(k=>'<div class="case"><span class="ctag '+k.tag+'">'+TAGN[k.tag]+'</span><h3>'+esc(k.t)+'</h3>'+(k.c?'<div class="cbox">'+chartSVG(k.c)+'</div>'+(k.c.src?'<p class="src">'+tr('资料：','Source: ')+esc(k.c.src)+'</p>':''):'')+'<p>'+esc(k.x)+'</p><p class="lesson">👉 '+esc(k.l)+'</p></div>');
-  const S4=ex.drills.map((d,j)=>'<div class="drillcard chat"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><div class="cscene">'+sceneEmoji(d[0]+' '+d[1],c,j)+'</div><div class="cmsg me"><span class="cav">🙋</span><p class="cbub">'+esc(d[0])+'</p></div><details class="drill chatd"><summary><span>💭 '+tr('先想一想，再点开看教练怎么说','Think first, then tap to hear the coach')+'</span></summary><div class="cmsg coach"><span class="cav">🧑‍🏫</span><p class="cbub">'+esc(d[1])+'</p></div></details></div>');
+  const S4=ex.drills.map((d,j)=>'<div class="drillcard chat"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><div class="cscene">'+sceneEmoji(d[0]+' '+d[1],c,j)+'</div><div class="cmsg me"><span class="cav">🙋</span><p class="cbub">'+esc(d[0])+'</p></div><details class="drill chatd"><summary><span>💭 '+tr('想好了，点开看答案','Tap to see the answer')+'</span></summary><div class="cmsg coach"><span class="cav">🧑‍🏫</span><p class="cbub">'+esc(d[1])+'</p></div></details></div>');
   const NEXT={intro:'deep',deep:'cases',cases:'drills',drills:null};
   const deck=(k,arr)=>'<div class="slides" data-s="'+k+'">'+arr.map((h,n)=>'<section class="slide"><div class="sno">'+(n+1)+' / '+arr.length+'</div>'+h+'</section>').join('')+'</div><div class="snav"><button class="btn sprev" aria-label="'+tr('上一张','Previous')+'">←</button><div class="sdots">'+arr.map((_,n)=>'<i'+(n?'':' class="on"')+'></i>').join('')+'</div><button class="btn primary snext"></button></div>';
   const P={intro:deck('intro',S1),deep:deck('deep',S2),cases:deck('cases',S3),drills:deck('drills',S4)};
-  const TABS=[['intro',tr('入门','Basics')],['deep',tr('深入','Deeper'),ex.deep.length],['cases',tr('案例与图表','Cases & charts'),ex.cases.length],['drills',tr('实战练习','Practice'),ex.drills.length]];
+  const TABS=[['intro',tr('入门','Basics')],['deep',tr('深入','Deeper'),ex.deep.length],['cases',tr('案例','Cases'),ex.cases.length],['drills',tr('练习','Practice'),ex.drills.length]];
   $('#dBody').innerHTML='<div class="dtitle"><div class="en">'+esc(v.sub)+'</div><h2 id="dTitle">'+esc(v.t)+'</h2></div>'+
     '<div class="ltabs" role="tablist">'+TABS.map(t=>'<button class="ltab" role="tab" data-t="'+t[0]+'">'+t[1]+(t[2]?'<span class="n">'+t[2]+'</span>':'')+((S.viewed[id]||{})[t[0]]?'<span class="seen">✓</span>':'')+'</button>').join('')+'</div>'+
     Object.keys(P).map(k=>'<div class="lpanel" data-p="'+k+'" hidden>'+P[k]+'</div>').join('');
@@ -2991,8 +2991,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#settings').hid
 // flashcards: modes all / todo / known
 let deck=[], di=0, todoMode='all';
 function buildDeck(shuffle){deck=todoMode==='due'?srsDue():todoMode==='marked'?markedIds():C.filter(c=>todoMode==='all'||(todoMode==='todo'?!S.known[c[0]]:!!S.known[c[0]])).map(c=>c[0]); if(shuffle){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}} di=0; renderFC();}
-function setDeckBtns(){[['deckDue','due',tr('今天复习','Due today')],['deckAll','all',tr('全部','All')],['deckTodo','todo',tr('还没懂的','Not yet learned')],['deckKnown','known',tr('已学会的','Learned')],['deckMarked','marked',tr('⭐ 重点','⭐ Bookmarked')]].forEach(x=>{const b=$('#'+x[0]);b.setAttribute('aria-pressed',todoMode===x[1]);const n=x[1]==='marked'?markedIds().length:x[1]==='due'?srsDue().length:x[1]==='all'?C.length:C.filter(c=>x[1]==='todo'?!S.known[c[0]]:!!S.known[c[0]]).length;b.textContent=x[2]+' ('+n+')';});
- $('#fcAgain').textContent=todoMode==='due'?tr('忘了，明天再复习','Forgot, review tomorrow'):todoMode==='known'?tr('其实还不熟，放回「还没懂」','Not sure after all, move back to “not yet learned”'):tr('还不熟，等下再看','Not sure yet, show again later');
+function setDeckBtns(){[['deckDue','due',tr('待复习','Due')],['deckAll','all',tr('全部','All')],['deckTodo','todo',tr('未懂','To learn')],['deckKnown','known',tr('已懂','Learned')],['deckMarked','marked',tr('⭐ 重点','⭐ Starred')]].forEach(x=>{const b=$('#'+x[0]);b.setAttribute('aria-pressed',todoMode===x[1]);const n=x[1]==='marked'?markedIds().length:x[1]==='due'?srsDue().length:x[1]==='all'?C.length:C.filter(c=>x[1]==='todo'?!S.known[c[0]]:!!S.known[c[0]]).length;b.textContent=x[2]+' ('+n+')';});
+ $('#fcAgain').textContent=todoMode==='due'?tr('忘了，明天再复习','Forgot, review tomorrow'):todoMode==='known'?tr('其实还不熟，放回「还没懂」','Not sure after all, move back to “not yet learned”'):tr('再看一次','See again');
  $('#fcKnow').textContent=todoMode==='due'?tr('记得 ✓','Remembered ✓'):todoMode==='known'?tr('还记得，下一张','Still know it, next'):tr('我懂了','Got it');}
 function renderFC(){
   setDeckBtns();const card=$('#card3d'); card.classList.remove('flip');
@@ -3000,7 +3000,7 @@ function renderFC(){
     $('#fcFront').innerHTML=todoMode==='due'?'<div class="big">✅</div><h2>'+tr('今天没有要复习的卡','Nothing due today')+'</h2><p class="tap">'+tr('学会的卡会按 1、3、7、14、30 天的间隔回来复习。明天再来看看。','Learned cards come back after 1, 3, 7, 14 and 30 days. Check again tomorrow.')+'</p>':todoMode==='known'?'<div class="big">📭</div><h2>'+tr('还没有学会的卡','No learned cards yet')+'</h2><p class="tap">'+tr('在「全部」或「还没懂的」里按「我懂了」，卡片就会出现在这里。','Tap “Got it” in “All” or “Not yet learned” and cards will appear here.')+'</p>':'<div class="big">🎉</div><h2>'+tr('全部都懂了！','All learned!')+'</h2><p class="tap">'+tr('切换到「已学会的」复习，或去「调查」页实际练习。','Switch to “Learned” to review, or practise in the research tab.')+'</p>';
     $('#fcBack').innerHTML=''; $('#fcCount').textContent=tr('0 张','0 cards'); return;}
   const c=byId[deck[di]], v=cv(c); card.className='card3d b-'+c[1];
-  $('#fcFront').innerHTML='<div class="big">'+c[2]+'</div><h2>'+esc(v.t)+'</h2><div class="tap">'+esc(v.sub)+'</div><p class="tap">'+tr('先用自己的话说说看，再点一下翻面','Say it in your own words, then tap to flip')+'</p>';
+  $('#fcFront').innerHTML='<div class="big">'+c[2]+'</div><h2>'+esc(v.t)+'</h2><div class="tap">'+esc(v.sub)+'</div><p class="tap">'+tr('先说说看，再点翻面','Say it first, then tap to flip')+'</p>';
   $('#fcBack').innerHTML='<h3 style="color:var(--c)">'+esc(v.t)+'</h3><p class="one" style="width:100%">'+esc(v.one)+'</p><div class="scene" style="width:100%">'+v.pic.map((f,j)=>(j?'<span class="arrow">→</span>':'')+'<div class="frame"><span class="pe">'+f[0]+'</span><span class="pl">'+esc(f[1])+'</span></div>').join('')+'</div>';
   $('#fcCount').textContent=(di+1)+' / '+deck.length+(S.known[c[0]]?tr(' · 已懂',' · learned'):'');
 }
