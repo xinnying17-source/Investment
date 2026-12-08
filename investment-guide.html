@@ -499,7 +499,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .nstk{display:flex;flex-wrap:wrap;gap:6px}
 .stk{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface2);font-weight:600;white-space:nowrap}
 .stk small{color:var(--muted);font-weight:500}
-.artview{position:fixed;inset:0;z-index:58;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+.artview{position:fixed;inset:0;z-index:57;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
 .avscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
 .avbar{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06);color:var(--ink);font-size:13.5px;font-weight:600}
 .avbar .avmeta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -558,6 +558,8 @@ body.noscroll{overflow:hidden}
 .wstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wstrip::-webkit-scrollbar{display:none}
 .wchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer;min-width:110px}
 .wchip b{font-size:13.5px}.wchip span{font-variant-numeric:tabular-nums;font-size:13px}
+#scrim{z-index:58}.drawer{z-index:59}
+a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
 /* bookmarks & relearn */
 .chip .mk{font-size:12px;margin-left:2px}
 .chip:not(.marked) .mk{display:none}
@@ -2392,6 +2394,19 @@ function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const x
   artShow(v,{list:1},fromHist,html,'📈 '+tr('股票列表','Stock list'));bindStk(v);
   const q=$('#stkQ');q.oninput=()=>{const t=q.value.trim().toLowerCase();v.querySelectorAll('.stkrow').forEach(r=>{r.hidden=!!t&&!r.textContent.toLowerCase().includes(t);});};
  }).catch(e=>{artShow(v,{list:1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📈');});}
+// ===== Words in news that link to lessons (no AI): first mention of each term in an article becomes tappable
+const TERMS=[['inflation',['通货膨胀','通胀','CPI','inflation']],['macro',['OPR','隔夜政策利率','GDP','国内生产总值','汇率','令吉','ringgit','interest rate','central bank','央行']],['dividend',['股息率','股息','dividend']],
+ ['pe',['市盈率','P/E','price-to-earnings']],['marketcap',['市值','market cap']],['bond',['伊斯兰债券','债券','国债','sukuk','bond']],['etf',['ETF']],['reit',['REIT','房地产信托','产业信托']],
+ ['epf',['EPF','公积金']],['gold',['黄金','gold']],['crypto',['比特币','加密货币','Bitcoin','crypto']],['bullbear',['牛市','熊市','bull market','bear market']],['bluechip',['蓝筹股','蓝筹','blue chip']],['ipo',['IPO','首次公开募股']],
+ ['correction',['回调','崩盘','sell-off','correction']],['volatility',['波动性','volatility']],['short',['做空','short selling']],['statements',['财报','季报','earnings report','balance sheet']],['fundamental',['基本面','fundamentals']],
+ ['sentiment',['市场情绪','恐慌','market sentiment']],['scam',['骗局','诈骗','scam']],['fees',['手续费','管理费','fees']],['shariah',['伊斯兰教法','Shariah']],['kline',['K 线','K线','蜡烛图','candlestick']],
+ ['pctchg',['涨幅','跌幅']],['vol',['成交量','成交额','trading volume']],['ma',['移动平均线','均线','moving average']],['orderbook',['买卖盘','T+2','bid','ask price']],['tags',['PN17','GN3','UMA','除息','ex-dividend']],
+ ['diversify',['分散投资','diversif']],['allocation',['资产配置','asset allocation']],['liquidity',['流动性','liquidity']],['players',['机构投资者','外资','foreign funds','institutional investors']]];
+function linkTerms(html,used){
+ for(const [id,words] of TERMS){if(used.has(id)||!byId[id])continue;
+  for(const w of words){const re=new RegExp('(^|[^A-Za-z>])('+w.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+')(?![A-Za-z])',w.match(/^[A-Za-z]/)?'i':'');const m=html.match(re);
+   if(m){const i=m.index+m[1].length;html=html.slice(0,i)+'<a href="#" class="term" data-lesson="'+id+'">'+m[2]+'</a>'+html.slice(i+m[2].length);used.add(id);break;}}}
+ return html;}
 // ===== Daily market summary (market_brief, written once a day after the Bursa close)
 function briefOf(r){let o=null;try{o=JSON.parse(isEN()?r.en:r.zh);}catch(e){}return o||{};}
 function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day=eq.'+day).then(rs=>{const r=rs[0];if(!r)return;const b=briefOf(r);
@@ -2406,18 +2421,21 @@ function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day
 function openArticle(id,fromHist){const v=artEl();
  const show=it=>{window._nItems[it.id]=it;const lang=isEN()?'en':'zh',L=(f)=>it[f+'_'+lang]||it[f+'_zh']||it[f+'_en']||'';const srcs=it.sources||[];const multi=srcs.length>1;
   const ind=((NEWS_I[it.country]||[]).find(i=>i[0]===it.industry)||['','📰','','']);
-  const paras=artText(it,lang).map(p=>'<p>'+p.map(l=>esc(l.t)+(multi&&l.src?'<sup>'+l.src.map(n=>n+1).join(',')+'</sup>':'')).join(isEN()?' ':'')+'</p>').join('');
+  const used=new Set();const lead=L('summary')?linkTerms(esc(L('summary')),used):'';
+  const paras=artText(it,lang).map(p=>'<p>'+p.map(l=>linkTerms(esc(l.t),used)+(multi&&l.src?'<sup>'+l.src.map(n=>n+1).join(',')+'</sup>':'')).join(isEN()?' ':'')+'</p>').join('');
+  const meaning=L('meaning')?linkTerms(esc(L('meaning')),used):'';
   artShow(v,{id:it.id},fromHist,
    '<h1>'+esc(L('title'))+'</h1>'+(isEN()||!it.title_en?'':'<p class="aven">'+esc(it.title_en)+'</p>')+
-   (L('summary')?'<p class="avlead">'+esc(L('summary'))+'</p>':'')+
+   (lead?'<p class="avlead">'+lead+'</p>':'')+
    ((it.points||[]).length?'<div class="avbox"><h3>🔢 '+tr('关键事实与数字','Key facts & numbers')+'</h3><ul>'+it.points.map(p=>'<li>'+esc(isEN()?p.en:p.zh)+'</li>').join('')+'</ul></div>':'')+
    '<div class="avart">'+paras+'</div>'+
-   (L('meaning')?'<div class="avbox mean"><h3>💡 '+tr('这代表什么（AI 分析）','What it means (AI analysis)')+'</h3><p>'+esc(L('meaning'))+'</p></div>':'')+
+   (meaning?'<div class="avbox mean"><h3>💡 '+tr('这代表什么（AI 分析）','What it means (AI analysis)')+'</h3><p>'+meaning+'</p></div>':'')+
+   (used.size?'<p class="note">📚 '+tr('文中有虚线底的词，点一下就能打开相关课程。','Tap a word with a dotted underline to open the related lesson.')+'</p>':'')+
    ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票名称看价格走势和相关新闻。','Tap a stock to see its price trend and related news.')+'</p></div>':'')+
    '<div id="avRel"></div>'+
    '<div class="avbox"><h3>🔗 '+tr('来源','Sources')+'</h3><ol class="avsrc">'+(srcs.length?srcs:[{outlet:it.source,title:it.title_en,url:it.url}]).map(x=>'<li>'+esc(x.outlet||'')+' — <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' ↗</a></li>').join('')+'</ol></div>'+
    '<p class="note">'+tr('这篇由 AI 读完原文后用中文写成，每一句都标明出处并由程序核对过数字，没有出处的内容已删除。「这代表什么」是 AI 的分析，不是事实，也不是投资建议。','Written by AI after reading the original article(s); every sentence cites its source and numbers were checked by a program; anything without a source was removed. “What it means” is AI analysis, not fact and not investment advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''));
-  bindStk(v);
+  bindStk(v);v.querySelectorAll('a.term').forEach(a=>a.onclick=e=>{e.preventDefault();lastTab='intro';openCard(a.dataset.lesson);});
   const rel=(it.related||[]).filter(Boolean);
   if(rel.length)nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&id=in.('+rel.join(',')+')&order=day.desc').then(rs=>{const el=$('#avRel');if(!el||!rs.length)return;
    el.innerHTML='<div class="avbox"><h3>🧵 '+tr('来龙去脉（相关旧闻）','The backstory (related earlier news)')+'</h3><ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a><br><span class="note">'+esc(isEN()?(r.summary_en||''):(r.summary_zh||r.summary_en||''))+'</span></li>').join('')+'</ol></div>';
