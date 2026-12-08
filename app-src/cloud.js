@@ -7,7 +7,7 @@
   const keep=()=>ls.get(KEEP)!=='0';
   let lang=ls.get('ig-lang')==='en'?'en':'zh';const T=(zh,en)=>lang==='en'?en:zh;
   const esc=v=>String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-  function hello(){const n=ls.get('ig-name'),h=new Date().getHours(),g=h<12?T('早安','Good morning'):h<18?T('午安','Good afternoon'):T('晚上好','Good evening');return n?g+T('，',', ')+esc(n)+' 👋':T('投资白话地图','Plain-Talk Investing Map');}
+  function hello(){const n=ls.get('ig-name'),h=new Date().getHours(),g=h<12?T('早安','Good morning'):h<18?T('午安','Good afternoon'):T('晚上好','Good evening');return n?g+T('，',', ')+esc(n)+' 👋':T('小树理财','Sapling');}
   const store={getItem:k=>{try{return (keep()?localStorage:sessionStorage).getItem(k);}catch(e){return null;}},
     setItem:(k,v)=>{try{(keep()?localStorage:sessionStorage).setItem(k,v);(keep()?sessionStorage:localStorage).removeItem(k);}catch(e){}},
     removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(e){}}};
