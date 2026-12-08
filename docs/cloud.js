@@ -85,11 +85,14 @@
   }
   wire();
   client.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){box.hidden=false;setMode('reset');}});
-  client.auth.getSession().then(({data})=>{const s=data&&data.session;if(s&&s.user)signedIn(s.user);else{box.hidden=false;setMode('in');}}).catch(()=>{box.hidden=false;});
+  // Offline with a saved login: open the app on this device's progress and reconnect when the network is back.
+  const hadLogin=()=>!!store.getItem('ig-auth');
+  function offlineStart(){box.hidden=true;resolveUser(null);window.addEventListener('online',function back(){client.auth.getSession().then(({data})=>{const s=data&&data.session;if(s&&s.user){signedIn(s.user);if(typeof window.onCloudBack==='function')window.onCloudBack();}else{box.hidden=false;setMode('in');}}).catch(()=>window.addEventListener('online',back,{once:true}));},{once:true});}
+  client.auth.getSession().then(({data})=>{const s=data&&data.session;if(s&&s.user)signedIn(s.user);else if(!navigator.onLine&&hadLogin())offlineStart();else{box.hidden=false;setMode('in');}}).catch(()=>{if(hadLogin())offlineStart();else box.hidden=false;});
 
   window.setCloudName=async n=>{try{if(user)await client.auth.updateUser({data:{display_name:n}});}catch(e){}};
   window.CLOUD={
-    async load(){const u=await userReady;if(!u)throw new Error('offline');
+    async load(){const u=user||await userReady;if(!u)throw new Error('offline');
       const fresh=ls.get(OWNER)!==u.id;ls.set(OWNER,u.id);
       const {data,error}=await client.from('progress').select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;
       return {data:data?data.data:null,fresh};},

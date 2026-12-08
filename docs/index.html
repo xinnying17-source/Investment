@@ -25,7 +25,7 @@
 <style>
 /* Layout: a hand-drawn-feeling study map — central bubble, five coloured branch clusters, slide-in lesson card */
 :root{
-  --tg:calc(env(safe-area-inset-top,0px) + min(26px,env(safe-area-inset-top,0px)));
+  --tg:calc(env(safe-area-inset-top,0px) + min(18px,env(safe-area-inset-top,0px)));
   --bg:#EEF3F1; --surface:#FFFFFF; --surface2:#F6F9F8; --ink:#17302A; --muted:#5A6D68; --line:#D3DEDA;
   --accent:#0D7A63; --accent-ink:#FFFFFF; --good:#13804F; --bad:#B42318; --warn-bg:#FFF4E5; --warn-ink:#8A4B00;
   --b-base:#2F68C8; --b-tools:#0E8565; --b-talk:#C24A0C; --b-analyze:#7442D6; --b-safe:#BE1F48;
@@ -374,7 +374,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .mstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .mcell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .mcell small{color:var(--muted);font-size:12px}.mcell b{font-variant-numeric:tabular-nums;font-size:17px}.mcell .spark{width:100%;height:26px}
-.ntabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.ntabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.ndate{display:flex;gap:6px;align-items:center}.ndate select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-width:180px}.ndate select.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .nind{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .nchip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13.5px;white-space:nowrap}
 .nchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -411,8 +411,8 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .subnav button{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:12px;padding:7px 13px;font-size:14px;font-weight:500;white-space:nowrap}
 .subnav button[aria-selected="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
 @media (max-width:820px){
- .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
- .bnav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;z-index:30;justify-content:space-around;gap:0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+ .wrap{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .bnav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;z-index:30;justify-content:space-around;gap:0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) max(6px,calc(env(safe-area-inset-bottom,0px) - 12px)) max(6px,env(safe-area-inset-left,0px))}
  .bnav button{flex:1;flex-direction:column;gap:1px;border:0;background:transparent;border-radius:12px;padding:6px 2px;font-size:11.5px;color:var(--muted)}
  .bnav .bi{font-size:21px}
  .bnav button[aria-current="page"]{background:var(--b-tools-soft);color:var(--accent)}
@@ -420,7 +420,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
  /* top bar reaches the very top of the screen (solid behind the clock); its content starts below iOS's faded band */
  :root{padding-top:0!important}
  .wrap{padding-top:0}
- .appbar{top:0;padding-top:calc(var(--tg) + 14px)}
+ .appbar{top:0;padding-top:calc(var(--tg) + 10px);padding-bottom:8px}
 }
 .appbar{margin-bottom:16px}
 /* Today */
@@ -2641,10 +2641,12 @@ function openArticle(id,fromHist){const v=artEl();
  nGet('news_items?select=*&id=eq.'+id).then(r=>{if(r[0])show(r[0]);});}
 function renderNews(){const root=$('#newsRoot');if(!root)return;
  const c=window.APP_CONFIG;if(!c||!c.SUPABASE_URL||/YOUR-PROJECT/.test(c.SUPABASE_URL)){root.innerHTML='<div class="panel"><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p>'+tr('财经新闻需要每天连接外部资料，只在 App 版提供。','Financial news needs a daily connection to outside data, so it is only available in the App version.')+'</p><p><a href="https://xinnying17-source.github.io/Investment/#news" target="_blank" rel="noopener">'+tr('打开 App 版的财经新闻 ↗','Open financial news in the App ↗')+'</a></p></div>';return;}
- const inds=NEWS_I[newsC],from=dayStr(new Date(Date.now()-(newsRange==='today'?1:7)*864e5)),wk=dayStr(new Date(Date.now()-7*864e5));
+ const inds=NEWS_I[newsC],from=dayStr(new Date(Date.now()-(newsRange==='today'?1:7)*864e5)),oneDay=/^\d{4}-\d{2}-\d{2}$/.test(newsRange),wk=dayStr(new Date(Date.now()-7*864e5));
  root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div id="nBrief"></div><div class="wstrip" id="wStrip"></div>'+
  '<div class="mstrip" id="mstrip"></div>'+
- '<div class="ntabs"><div class="seg" role="group">'+Object.keys(NEWS_C).map(k=>'<button data-nc="'+k+'" aria-pressed="'+(k===newsC)+'">'+NEWS_C[k][0]+' '+(isEN()?NEWS_C[k][2]:NEWS_C[k][1])+'</button>').join('')+'</div><div class="seg" role="group"><button data-nr="today" aria-pressed="'+(newsRange==='today')+'">'+tr('今天','Today')+'</button><button data-nr="week" aria-pressed="'+(newsRange==='week')+'">'+tr('过去 7 天','Past 7 days')+'</button></div></div>'+
+ '<div class="ntabs"><div class="seg" role="group">'+Object.keys(NEWS_C).map(k=>'<button data-nc="'+k+'" aria-pressed="'+(k===newsC)+'">'+NEWS_C[k][0]+' '+(isEN()?NEWS_C[k][2]:NEWS_C[k][1])+'</button>').join('')+'</div><div class="ndate"><div class="seg" role="group"><button data-nr="today" aria-pressed="'+(newsRange==='today')+'">'+tr('今天','Today')+'</button></div><select id="nDate" aria-label="'+tr('选择日期','Pick a date')+'"'+(newsRange!=='today'?' class="on"':'')+'>'+
+   (newsRange==='today'?'<option value="" selected>📅 '+tr('选择日期','Pick a date')+'</option>':'')+'<option value="week"'+(newsRange==='week'?' selected':'')+'>'+tr('过去 7 天','Past 7 days')+'</option>'+
+   Array.from({length:30},(_,i)=>{const d=new Date(Date.now()-(i+1)*864e5),k=dayStr(d);return '<option value="'+k+'"'+(newsRange===k?' selected':'')+'>'+d.toLocaleDateString(isEN()?'en-MY':'zh-CN',{month:'short',day:'numeric',weekday:'short'})+(i>=6?' · '+tr('深度','in-depth'):'')+'</option>';}).join('')+'</select></div></div>'+
  '<div class="nind" id="nInd"><button class="nchip'+(newsI===''?' on':'')+'" data-ni="">'+tr('全部行业','All industries')+'</button><button class="nchip'+(newsI==='watch'?' on':'')+'" data-ni="watch">⭐ '+tr('自选股相关','My watchlist')+'</button><button class="nchip'+(newsI==='saved'?' on':'')+'" data-ni="saved">🔖 '+tr('收藏','Saved')+'</button>'+inds.map(i=>'<button class="nchip'+(newsI===i[0]?' on':'')+'" data-ni="'+i[0]+'">'+i[1]+' '+(isEN()?i[3]:i[2])+' <span class="n" data-cnt="'+i[0]+'"></span></button>').join('')+'</div>'+
  '<div id="nList" class="nlist"><p class="note">'+tr('载入中…','Loading…')+'</p></div><div id="nStory"></div>'+
  '<p class="note">'+tr('AI 摘要只改写标题内容并经核对，详情请看原文。仅供学习，非投资建议。','AI summaries only rephrase the headline and are checked; read the original for details. For learning only.')+'</p></div>';
@@ -2656,7 +2658,7 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
  const wl=Object.keys(S.watch||{}).filter(isWatch);
  if(wl.length)loadStocks().then(all=>{const el=$('#wStrip');if(!el)return;el.innerHTML=wl.map(y=>all[y]).filter(Boolean).map(x=>{const c=stkChg(x,1),l=x.v[x.v.length-1];return '<button class="wchip" data-stk="'+esc(x.y)+'"><b>⭐ '+esc(x.name)+'</b><span>'+(+l).toFixed(l<10?3:2)+' <span class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</span></span></button>';}).join('');bindStk(el);}).catch(()=>{});
  $('#nRefresh').onclick=()=>{const before=window._nTop||'';newsCache={};window._nRefreshFrom=before;renderNews();const b=$('#nRefresh');b.disabled=true;b.textContent='⏳ '+tr('刷新中…','Refreshing…');};
- root.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{newsRange=b.dataset.nr;renderNews();});
+ root.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{newsRange=b.dataset.nr;renderNews();});{const ds=$('#nDate');if(ds)ds.onchange=()=>{if(ds.value){newsRange=ds.value;renderNews();}};}
  root.querySelectorAll('[data-ni]').forEach(b=>b.onclick=()=>{newsI=b.dataset.ni;renderNews();});
  const L=(o,f)=>o[f+'_'+(isEN()?'en':'zh')]||o[f+'_zh']||o[f+'_en']||'';
  Promise.all([nGet('news_meta?k=eq.last_run&select=v'),nGet('market_snap?select=*'),nGet('news_items?select=industry,day&country=eq.'+newsC+'&day=gte.'+wk)]).then(([meta,mk,cnt])=>{
@@ -2667,10 +2669,10 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
   const cc={};cnt.forEach(r=>{cc[r.industry]=(cc[r.industry]||0)+1;});root.querySelectorAll('[data-cnt]').forEach(s=>{const n=cc[s.dataset.cnt]||0;s.textContent=n?n:'';});
  }).catch(e=>{$('#nMeta').textContent=tr('暂时连不上新闻资料库：','Can’t reach the news database right now: ')+e.message;});
  (newsI==='saved'?(()=>{const ids=Object.keys(S.nsave||{}).filter(isSaved);return ids.length?nGet('news_items?select=*&id=in.('+ids.join(',')+')&order=day.desc'):Promise.resolve([]);})():newsI==='watch'?nGet('news_items?select=*&depth=eq.deep&day=gte.'+dayStr(new Date(Date.now()-7*864e5))+'&order=published_at.desc&limit=200').then(r=>{const w=new Set(Object.keys(S.watch||{}).filter(isWatch));return r.filter(i=>(i.stocks||[]).some(x=>w.has(x.y)));})
-  :nGet('news_items?select=*&country=eq.'+newsC+(newsI?'&industry=eq.'+newsI:'')+'&day=gte.'+from+'&order=published_at.desc&limit=80')).then(items=>{
+  :nGet('news_items?select=*&country=eq.'+newsC+(newsI?'&industry=eq.'+newsI:'')+(oneDay?'&day=eq.'+newsRange:'&day=gte.'+from)+'&order=published_at.desc&limit=80')).then(items=>{
   const el=$('#nList');if(!items.length&&newsI==='watch'){el.innerHTML='<div class="panel"><p>'+(Object.keys(S.watch||{}).some(isWatch)?tr('最近 7 天没有自选股的新闻。','No watchlist news in the past 7 days.'):tr('还没有自选股。按「📈 股票」挑选。','No watchlist yet. Tap “📈 Stocks” to add some.'))+'</p></div>';return;}
   if(!items.length&&newsI==='saved'){el.innerHTML='<div class="panel"><p>'+tr('还没有收藏。在文章右上角按 ☆。','Nothing saved yet. Tap ☆ on an article.')+'</p></div>';return;}
-  if(!items.length){el.innerHTML='<div class="panel"><p>'+(newsRange==='today'?tr('这个范围今天没有重要新闻。','No important news here today.')+' <button class="pill" data-nr2="week">'+tr('看过去 7 天','See the past 7 days')+'</button>':tr('过去 7 天没有这个行业的新闻。','No news for this industry in the past 7 days.'))+'</p></div>';const b=el.querySelector('[data-nr2]');if(b)b.onclick=()=>{newsRange='week';renderNews();};return;}
+  if(!items.length){el.innerHTML='<div class="panel"><p>'+(newsRange==='today'?tr('这个范围今天没有重要新闻。','No important news here today.')+' <button class="pill" data-nr2="week">'+tr('看过去 7 天','See the past 7 days')+'</button>':oneDay?tr('这一天没有这个范围的新闻。超过 7 天的日子只保留深度分析。','No news here on this day. Days older than a week keep only in-depth analyses.'):tr('过去 7 天没有这个行业的新闻。','No news for this industry in the past 7 days.'))+'</p></div>';const b=el.querySelector('[data-nr2]');if(b)b.onclick=()=>{newsRange='week';renderNews();};return;}
   items=items.filter(i=>i.depth!=='dup');window._nItems=window._nItems||{};items.forEach(i=>{window._nItems[i.id]=i;});
   const rank=i=>(i.depth==='deep'?2:0)+(i.summary_zh?1:0);
   items.sort((x,y)=>x.day===y.day?(rank(y)-rank(x)):(x.day<y.day?1:-1));
@@ -2979,9 +2981,12 @@ if(!S.viewed)S.viewed={};
 if(!S.lang){try{S.lang=localStorage.getItem('ig-lang')||'zh';}catch(e){S.lang='zh';}}
 LANG=S.lang;
 let dbRef=null,saveTimer=null,saving=false,dirty=false,syncMode='local';
-function setSync(t){syncMode=t;const el=document.getElementById('sync');if(el)el.textContent=t==='ok'?tr('✓ 进度已保存到你的账户','✓ Progress saved to your account'):t==='saving'?tr('保存中…','Saving…'):t==='err'?tr('暂时只保存在这个浏览器（稍后重试）','Saved on this browser for now (will retry)'):tr('进度保存在这个浏览器','Progress saved on this browser');}
+function setSync(t){syncMode=t;const el=document.getElementById('sync');if(el)el.textContent=t==='ok'?tr('✓ 进度已保存到你的账户','✓ Progress saved to your account'):t==='saving'?tr('保存中…','Saving…'):t==='err'?tr('暂时只保存在这个浏览器（稍后重试）','Saved on this browser for now (will retry)'):t==='offline'?tr('离线中 · 进度先存在手机，联网后自动同步','Offline · saved on this phone, syncs when you’re back online'):tr('进度保存在这个浏览器','Progress saved on this browser');}
 const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} if(dbRef){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,1200);}};
-async function flush(){if(!dbRef||saving||!dirty)return;saving=true;dirty=false;setSync('saving');try{await dbRef.set(JSON.parse(JSON.stringify(S)));setSync('ok');}catch(e){setSync('err');dirty=true;}saving=false;if(dirty)saveTimer=setTimeout(flush,4000);}
+async function flush(){if(!dbRef||saving||!dirty)return;saving=true;dirty=false;setSync('saving');try{await dbRef.set(JSON.parse(JSON.stringify(S)));setSync('ok');}catch(e){setSync(navigator.onLine?'err':'offline');dirty=true;}saving=false;if(dirty&&navigator.onLine)saveTimer=setTimeout(flush,4000);}
+const netErr=e=>!navigator.onLine||/offline|fetch|network|load failed/i.test((e&&e.message)||'');
+window.onCloudBack=()=>connectStore();
+window.addEventListener('online',()=>{if(dbRef&&dirty)flush();});
 function mergeRemote(r){if(!r)return;
   if((r.resetAt||0)>(S.resetAt||0)){['known','viewed','plan','notes','adv','road','srs','pdone','days'].forEach(k=>{S[k]=r[k]||{};});S.plan2=r.plan2||null;S.resetAt=r.resetAt;}
   if((r.updatedAt||0)>(S.updatedAt||0)){if(r.lang)S.lang=r.lang;if(r.simHist)S.simHist=r.simHist;if('sim' in r&&!r.sim&&(r.simResetAt||0)>(S.simResetAt||0)){S.sim=null;S.simResetAt=r.simResetAt;}}
@@ -2999,7 +3004,7 @@ function mergeRemote(r){if(!r)return;
   if(r.sim&&(!S.sim||(r.sim.updated||0)>(S.sim.updated||0)))S.sim=r.sim;
   if(r.plan2||(r.cfg&&r.cfg.onboarded)){cfg().onboarded=true;const o=document.getElementById('onb');if(o&&!o.hidden){o.hidden=true;if(typeof musicGesture==='function')musicGesture();}}}
 async function connectStore(){
-  if(window.CLOUD){try{const res=await window.CLOUD.load();if(res&&res.fresh){S={known:{},viewed:{},plan:{},notes:{},sim:null,adv:{},road:{},simHist:[],lang:S.lang||LANG,resetAt:0,updatedAt:0};}if(res&&res.data)mergeRemote(res.data);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}renderAllState();dbRef={set:d=>window.CLOUD.save(d)};if(!cfg().name&&window.SBUSER&&window.SBUSER.user_metadata&&window.SBUSER.user_metadata.display_name)cfg().name=window.SBUSER.user_metadata.display_name;setSync('ok');dirty=true;flush();}catch(e){setSync(e&&e.message==='offline'?'local':'err');}return;}
+  if(window.CLOUD){try{const res=await window.CLOUD.load();if(res&&res.fresh){S={known:{},viewed:{},plan:{},notes:{},sim:null,adv:{},road:{},simHist:[],lang:S.lang||LANG,resetAt:0,updatedAt:0};}if(res&&res.data)mergeRemote(res.data);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}renderAllState();dbRef={set:d=>window.CLOUD.save(d)};if(!cfg().name&&window.SBUSER&&window.SBUSER.user_metadata&&window.SBUSER.user_metadata.display_name)cfg().name=window.SBUSER.user_metadata.display_name;setSync('ok');dirty=true;flush();}catch(e){if(e&&e.message==='offline'&&navigator.onLine){setSync('local');}else if(netErr(e)){setSync('offline');window.addEventListener('online',()=>connectStore(),{once:true});}else setSync('err');}return;}
   if(!window.claude||typeof window.claude.use!=='function'){setSync('local');return;}
   try{const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);const uid=user&&await user.id();
     if(!db||!uid){setSync('local');return;}
@@ -3310,7 +3315,7 @@ if(!cfg().onboarded&&!S.plan2) openOnb();
 </script>
 
 <script>
-window.APP_V='ig-v12';
+window.APP_V='ig-v13';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
