@@ -24,7 +24,7 @@ fs.writeFileSync(tmp, '<!doctype html><html><head><meta charset="utf-8"><meta na
           try { openCard(c[0]); for (const t of ['intro', 'deep', 'cases', 'drills']) document.querySelector('.ltab[data-t="' + t + '"]').click(); } catch (e) { out.push('card ' + c[0] + ': ' + e.message); }
         }
         closeCard();
-        for (const v of VIEWS) { try { show(v); } catch (e) { out.push('view ' + v + ': ' + e.message); } if (document.documentElement.scrollWidth > innerWidth + 1) out.push('horizontal overflow in ' + v); }
+        for (const v of VIEWS) { try { show(v); } catch (e) { out.push('view ' + v + ': ' + e.message); } if (document.documentElement.scrollWidth > innerWidth + 1) out.push('horizontal overflow in ' + v); const w = document.querySelector('.wrap'); if (w && w.scrollWidth > w.clientWidth + 1) out.push('horizontal overflow inside the page in ' + v); }
         for (const sc of [['classic', 60], ['random', 36], ['random', 120]]) {
           S.sim = null; newSim({ scen: sc[0], n: sc[1], start: 20000, contrib: 500, dca: true, tpl: 'balanced', goal: 'beat', coach: true, autoReb: true });
           for (let i = 0; i < 130; i++) advance(); renderSim();

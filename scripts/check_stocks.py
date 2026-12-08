@@ -3,6 +3,7 @@ Supabase table stock_snap for the app's stock pages, watchlist and paper trading
 
 Runs inside the hourly news workflow but refreshes at most every 3 hours (news_meta k='stocks_at'), so Yahoo is
 asked ~8 times a day. A symbol that fails is skipped (its previous data stays); the step never fails the workflow.
+Also saves each symbol's market / sector / ETF flag and the USD, SGD and HKD ringgit rates (news_meta k='stk_info').
 Run locally with --check to just print every symbol with Yahoo's own name (to spot a wrong code)."""
 import json, os, sys, time, datetime, re, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,9 +51,19 @@ def main():
             bad.append(s['y']); print(f"skip {s['y']}: {type(e).__name__} {getattr(e, 'code', '')}")
         time.sleep(0.4)
     print(f'{len(rows)} stocks ok, {len(bad)} skipped {bad}')
+    fx = {}
+    for cur in ('USD', 'SGD', 'HKD'):   # ringgit value of one unit, for paper trading in RM
+        try:
+            m, pts = fetch({'y': cur + 'MYR=X'})
+            if pts and 0.01 < pts[-1][1] < 100: fx[cur] = pts[-1][1]
+        except Exception as e:
+            print(f'fx {cur}: {type(e).__name__}')
+    print('fx', fx)
     if check or not rows: return
+    info = {s['y']: [s.get('mkt', ''), s.get('sector', ''), s.get('kind', 'stock')] for s in S}
     try:
         sb('POST', 'stock_snap?on_conflict=y', rows, 'resolution=merge-duplicates,return=minimal')
+        sb('POST', 'news_meta?on_conflict=k', [{'k': 'stk_info', 'v': {'info': info, 'fx': fx}}], 'resolution=merge-duplicates,return=minimal')
         sb('POST', 'news_meta?on_conflict=k', [{'k': 'stocks_at', 'v': {'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'ok': len(rows), 'bad': bad}}], 'resolution=merge-duplicates,return=minimal')
         print('uploaded', len(rows))
     except Exception as e:
