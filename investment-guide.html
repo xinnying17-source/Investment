@@ -913,6 +913,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 </section>
 <section class="view" hidden="" id="v-news"><div id="newsRoot"></div></section>
+<section class="view" hidden="" id="v-paper"><div id="paperRoot"></div></section>
 <section class="view" hidden="" id="v-sim">
 <div id="simRoot"></div>
 </section>
@@ -2416,6 +2417,45 @@ function nRead(){try{return JSON.parse(localStorage.getItem('ig-nread')||'{}');}
 function markRead(id){try{const r=nRead();r[id]=Date.now();const k=Object.keys(r);if(k.length>2000)k.sort((a,b)=>r[a]-r[b]).slice(0,k.length-2000).forEach(x=>delete r[x]);localStorage.setItem('ig-nread',JSON.stringify(r));}catch(e){}}
 const isSaved=id=>!!(S.nsave&&S.nsave[id]&&S.nsave[id].on);
 function toggleSave(id){S.nsave=S.nsave||{};S.nsave[id]={on:!isSaved(id),t:Date.now()};save();}
+// ===== Paper trading with real daily closing prices (virtual RM10,000; App only)
+const PAPER_START=10000,FEE_RATE=0.002,FEE_MIN=8;
+const feeOf=v=>Math.max(FEE_MIN,v*FEE_RATE);
+const rm2=v=>'RM'+(+v).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+function paperFx(){return nGet('market_snap?select=sym,v').then(r=>{const u=r.find(x=>x.sym==='usdmyr');return u&&u.v&&u.v.length?+u.v[u.v.length-1]:null;}).catch(()=>null);}
+function pxRM(x,fx){const l=x&&x.v&&x.v[x.v.length-1];if(l==null)return null;return /\.KL$/.test(x.y)?l:(x.cur==='USD'&&fx?l*fx:null);}
+const lotOf=y=>/\.KL$/.test(y)?100:1;
+function paperValue(P,all,fx){let v=P.cash;for(const y in P.pos){const px=pxRM(all[y],fx);if(px!=null)v+=px*P.pos[y].q;else v+=P.pos[y].cost*P.pos[y].q;}return v;}
+function renderPaper(){const root=$('#paperRoot');if(!root)return;
+ if(!isApp()){root.innerHTML='<div class="panel"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p>'+tr('这个练习要用每天更新的真实股价，只在 App 版提供。','This uses real, daily-updated stock prices, so it’s only in the App version.')+'</p></div>';return;}
+ root.innerHTML='<p class="note">'+tr('载入股价中…','Loading prices…')+'</p>';
+ Promise.all([loadStocks(),paperFx()]).then(([all,fx])=>{
+  const P=S.paper=S.paper||{cash:PAPER_START,pos:{},log:[],hist:[],t:Date.now(),created:Date.now()};
+  const today=dayStr(new Date()),val=paperValue(P,all,fx);
+  const h=P.hist[P.hist.length-1];if(!h||h.d!==today){P.hist.push({d:today,v:+val.toFixed(2)});P.hist=P.hist.slice(-120);P.t=Date.now();save();}else if(Math.abs(h.v-val)>0.005){h.v=+val.toFixed(2);save();}
+  const ret=val/PAPER_START-1,stocks=Object.values(all).filter(x=>pxRM(x,fx)!=null).sort((a,b)=>a.name.localeCompare(b.name));
+  const rows=Object.keys(P.pos).map(y=>{const p=P.pos[y],x=all[y],px=pxRM(x,fx),pl=px!=null?(px/p.cost-1):null;return '<tr><td><a href="#" data-stk="'+esc(y)+'">'+esc(x?x.name:y)+'</a></td><td>'+p.q+'</td><td>'+rm2(p.cost)+'</td><td>'+(px!=null?rm2(px):'—')+'</td><td class="'+(pl>=0?'up':'down')+'">'+(pl!=null?pctS(pl):'—')+'</td><td><button class="pill" data-sell="'+esc(y)+'">'+tr('卖','Sell')+'</button></td></tr>';}).join('');
+  root.innerHTML='<div class="section"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p class="lead">'+tr('用 RM10,000 虚拟本金，按真实的每日收盘价买卖。不会动到真钱，用来练习下单、看盈亏和控制情绪。','Trade with RM10,000 of virtual money at real daily closing prices. No real money involved: practise placing orders, reading profit and loss, and keeping your cool.')+'</p>'+
+   '<div class="kpis"><div class="kpi"><small>'+tr('总值','Total value')+'</small><b>'+rm2(val)+'</b></div><div class="kpi"><small>'+tr('总回报','Total return')+'</small><b class="'+(ret>=0?'up':'down')+'">'+pctS(ret)+'</b></div><div class="kpi"><small>'+tr('现金','Cash')+'</small><b>'+rm2(P.cash)+'</b></div><div class="kpi"><small>'+tr('交易次数','Trades')+'</small><b>'+P.log.length+'</b></div></div>'+
+   (P.hist.length>1?'<div class="cbox">'+chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:[[tr('组合总值','Portfolio value'),P.hist.map(h=>h.v),ret>=0?'var(--good)':'var(--bad)']],u:'RM'})+'</div>':'<p class="note">'+tr('每天打开这页，会记下当天的总值，慢慢画成走势图。','Open this page each day and it records your total value, building up a chart over time.')+'</p>')+
+   '<div class="panel"><h3>🛒 '+tr('买入','Buy')+'</h3><label>'+tr('股票','Stock')+'<select id="ppStk">'+stocks.map(x=>'<option value="'+esc(x.y)+'">'+esc(x.name)+' ('+esc(x.code)+') · '+rm2(pxRM(x,fx))+'</option>').join('')+'</select></label>'+
+   '<label><span id="ppUnitL"></span><input type="number" id="ppQty" min="1" step="1" value="1"></label><p class="note" id="ppCost"></p><button class="btn primary" id="ppBuy">'+tr('买入','Buy')+'</button><p class="note" id="ppMsg" aria-live="polite"></p></div>'+
+   '<div class="panel"><h3>📦 '+tr('我的持股','My holdings')+'</h3>'+(rows?'<div class="ctable"><table><thead><tr><th>'+tr('股票','Stock')+'</th><th>'+tr('股数','Shares')+'</th><th>'+tr('平均成本','Avg cost')+'</th><th>'+tr('现价','Price')+'</th><th>'+tr('盈亏','P/L')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="note">'+tr('还没有持股。先从你看得懂的公司开始，也可以先读「📋 买卖盘与下单」那一课。','No holdings yet. Start with a company you understand, or read the “📋 Order book & orders” lesson first.')+'</p>')+'</div>'+
+   (P.log.length?'<details class="panel"><summary><b>🧾 '+tr('交易记录','Trade log')+'</b></summary><ul class="notes-l">'+P.log.slice().reverse().slice(0,40).map(l=>'<li class="'+(l.side==='B'?'good':'warn')+'"><small>'+esc(l.d)+'</small> '+(l.side==='B'?tr('买入 ','Bought '):tr('卖出 ','Sold '))+esc(l.name)+' × '+l.q+' @ '+rm2(l.px)+' · '+tr('费用 ','fee ')+rm2(l.fee)+'</li>').join('')+'</ul></details>':'')+
+   '<p class="note">'+tr('价格是每日收盘价（Yahoo Finance，每 3 小时更新），不是即时报价；美股按当天美元兑令吉汇率换算。模拟费用：交易额的 0.2%，最低 RM8（真实费用依券商而定）。','Prices are daily closes (Yahoo Finance, refreshed every 3 hours), not live quotes; US stocks are converted at the latest USD/MYR rate. Simulated fee: 0.2% of the trade value, minimum RM8 (real fees depend on your broker).')+'</p>'+
+   '<button class="btn danger" id="ppReset">'+tr('重新开始（回到 RM10,000）','Start over (back to RM10,000)')+'</button></div>';
+  bindStk(root);
+  const sel=$('#ppStk'),qty=$('#ppQty'),cost=$('#ppCost'),msg=$('#ppMsg');
+  const upd=()=>{const x=all[sel.value],lot=lotOf(sel.value),px=pxRM(x,fx),q=Math.max(1,Math.floor(+qty.value||1))*lot,v=px*q,f=feeOf(v);
+   $('#ppUnitL').textContent=lot>1?tr('手数（1 手 = 100 股）','Lots (1 lot = 100 shares)'):tr('股数','Shares');cost.textContent=tr('约 ','About ')+rm2(v)+' + '+tr('费用 ','fee ')+rm2(f)+' = '+rm2(v+f)+' · '+q+tr(' 股',' shares');};
+  sel.onchange=upd;qty.oninput=upd;upd();
+  $('#ppBuy').onclick=()=>{const y=sel.value,x=all[y],px=pxRM(x,fx),q=Math.max(1,Math.floor(+qty.value||1))*lotOf(y),v=px*q,f=feeOf(v);
+   if(v+f>P.cash+1e-9){msg.textContent=tr('现金不够：需要 ','Not enough cash: need ')+rm2(v+f)+tr('，你有 ',', you have ')+rm2(P.cash)+'。';return;}
+   const p=P.pos[y]||{q:0,cost:0};p.cost=(p.cost*p.q+v+f)/(p.q+q);p.q+=q;P.pos[y]=p;P.cash-=v+f;P.log.push({d:dayStr(new Date()),y,name:x.name,side:'B',q,px,fee:f});P.t=Date.now();save();celebrate(tr('买入成功','Order filled'));renderPaper();};
+  root.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const y=b.dataset.sell,p=P.pos[y],x=all[y],px=pxRM(x,fx);if(px==null)return;
+   const lot=lotOf(y),max=p.q/lot,ans=prompt(tr('要卖多少'+(lot>1?'手':'股')+'？（最多 ','How many '+(lot>1?'lots':'shares')+' to sell? (max ')+max+')',String(max));const n=Math.floor(+ans||0);if(!n||n<1)return;const q=Math.min(n,max)*lot,v=px*q,f=feeOf(v);
+   P.cash+=v-f;p.q-=q;if(p.q<=0)delete P.pos[y];P.log.push({d:dayStr(new Date()),y,name:x.name,side:'S',q,px,fee:f});P.t=Date.now();save();renderPaper();});
+  $('#ppReset').onclick=()=>{if(!confirm(tr('确定要清空持股和记录，回到 RM10,000 吗？','Clear holdings and history and go back to RM10,000?')))return;S.paper=null;save();renderPaper();};
+ }).catch(e=>{root.innerHTML='<p class="note">'+tr('暂时连不上股价资料：','Can’t reach the price data right now: ')+esc(e.message)+'</p>';});}
 // ===== Daily market summary (market_brief, written once a day after the Bursa close)
 function briefOf(r){let o=null;try{o=JSON.parse(isEN()?r.en:r.zh);}catch(e){}return o||{};}
 function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day=eq.'+day).then(rs=>{const r=rs[0];if(!r)return;const b=briefOf(r);
@@ -2573,9 +2613,9 @@ function goItem(it){if(it.t==='lesson'){const v=S.viewed[it.ref]||{};lastTab=['i
 function todayItems(){const p=S.plan2;if(!p)return [];const d=today(),pd=S.pdone||{};return p.items.filter(it=>(it.day<=d&&!pd[it.id])||pd[it.id]===d);}
 
 // ---------- nav ----------
-const SECT={today:['today'],learn:['map','cards','research','adv'],practice:['sim','portfolio','calc'],news:['news'],me:['me','plan']};
+const SECT={today:['today'],learn:['map','cards','research','adv'],practice:['sim','paper','portfolio','calc'],news:['news'],me:['me','plan']};
 const SECT_L={today:['🏠','今天','Today'],learn:['📚','学习','Learn'],practice:['🎮','练习','Practice'],news:['📰','新闻','News'],me:['👤','我的','Me']};
-const VIEW_L={map:['🗺️','概念地图','Concept map'],cards:['🃏','闪卡','Flashcards'],research:['🔍','分析调查','Research'],adv:['🎓','进阶','Advanced'],sim:['🎮','模拟投资','Simulator'],portfolio:['🧺','组合与体检','Portfolios'],calc:['🧮','复利计算','Compounding'],me:['📊','我的进度','My progress'],plan:['🌱','起步清单','Starter list']};
+const VIEW_L={map:['🗺️','概念地图','Concept map'],cards:['🃏','闪卡','Flashcards'],research:['🔍','分析调查','Research'],adv:['🎓','进阶','Advanced'],sim:['🎮','模拟投资','Simulator'],paper:['💹','真实价格练习','Paper trading'],portfolio:['🧺','组合与体检','Portfolios'],calc:['🧮','复利计算','Compounding'],me:['📊','我的进度','My progress'],plan:['🌱','起步清单','Starter list']};
 const secOf=v=>Object.keys(SECT).find(k=>SECT[k].includes(v))||'today';
 let lastView={},curView='today';
 function renderNav(v){const sec=secOf(v),bn=$('#bnav'),sn=$('#subnav');if(!bn)return;
@@ -2780,6 +2820,7 @@ function mergeRemote(r){if(!r)return;
   if((r.updatedAt||0)>(S.updatedAt||0)){if(r.lang)S.lang=r.lang;if(r.simHist)S.simHist=r.simHist;if('sim' in r&&!r.sim&&(r.simResetAt||0)>(S.simResetAt||0)){S.sim=null;S.simResetAt=r.simResetAt;}}
   if(r.srs){S.srs=S.srs||{};for(const id in r.srs){const a=S.srs[id],b=r.srs[id];if(!a||b.due>a.due)S.srs[id]=b;}}
   if(r.xray&&(!S.xray||(r.xray.t||0)>(S.xray.t||0)))S.xray=r.xray;
+  if(r.paper&&(!S.paper||(r.paper.t||0)>(S.paper.t||0)))S.paper=r.paper;
   if(r.days)S.days=Object.assign({},r.days,S.days||{});
   if(r.plan2&&(!S.plan2||(r.plan2.created||0)>(S.plan2.created||0))){S.plan2=r.plan2;S.pdone=r.pdone||{};}else if(r.plan2&&S.plan2&&r.plan2.created===S.plan2.created)S.pdone=Object.assign({},r.pdone||{},S.pdone||{});
   if((r.updatedAt||0)>(S.updatedAt||0)&&r.cfg)S.cfg=r.cfg;
@@ -3073,12 +3114,13 @@ $('#gearBtn').onclick=openSettings;$('#setScrim').onclick=closeSettings;
 $('#musicBtn').onclick=()=>{const c=cfg();c.music.on=!c.music.on;save();c.music.on?Music.play(c.music.track):Music.stop();renderNav(curView);};
 $('#meSettings').onclick=openSettings;
 
-const VIEWS=['today','map','cards','research','calc','plan','portfolio','sim','adv','news','me'];
+const VIEWS=['today','map','cards','research','calc','plan','portfolio','sim','paper','adv','news','me'];
 function show(v){if(!VIEWS.includes(v))v='today';lastView[secOf(v)]=v;curView=v;
   VIEWS.forEach(x=>{const el=$('#v-'+x);if(el)el.hidden=x!==v;});renderNav(v);
   if(v==='map') requestAnimationFrame(drawLinks);
   if(v==='cards'&&!deck.length&&todoMode==='all') buildDeck(false);
   if(v==='sim') renderSim();
+  if(v==='paper') renderPaper();
   if(v==='adv') renderAdv();
   if(v==='portfolio') renderXray();
   if(v==='news') renderNews();
