@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, APP, OUT = os.path.join(ROOT, 'investment-guide.html'), os.path.join(ROOT, 'app-src'), os.path.join(ROOT, 'docs')
 os.makedirs(os.path.join(OUT, 'vendor'), exist_ok=True)
 body = open(SRC, encoding='utf-8').read()
+APP_V = re.search(r"VERSION='([^']+)'", open(os.path.join(ROOT, 'app-src', 'sw.js'), encoding='utf-8').read()).group(1)
 title = re.search(r'<title>(.*?)</title>', body).group(1)
 body = re.sub(r'<title>.*?</title>\n?', '', body, count=1)
 body = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', '', body, count=1)
@@ -36,12 +37,13 @@ head = f'''<!doctype html>
 '''
 tail = '''
 <script>
+window.APP_V='__APP_V__';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>
 '''
-open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(head + body + tail)
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(head + body + tail.replace('__APP_V__', APP_V))
 for f in ['cloud.js', 'sw.js', 'manifest.webmanifest']:
     shutil.copy(os.path.join(APP, f), os.path.join(OUT, f))
 if not os.path.exists(os.path.join(OUT, 'config.js')):  # keep the user's filled-in config
