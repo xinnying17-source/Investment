@@ -33,3 +33,25 @@ Owner decisions this routine must respect:
 
 ## On the free Claude plan
 Scheduled Claude tasks need Pro or above. After a downgrade the 12:30 am task stops by itself; the hourly and midnight GitHub Actions keep everything running. Bug fixes then become manual: the failed-check issue tells you something broke. The workflow re-enables itself every night, so GitHub's 60-day idle pause doesn't apply.
+
+## Running cost (all free)
+
+| Part | Free limit | What the app uses |
+|---|---|---|
+| GitHub Actions | Unlimited for a public repository | Hourly news run (~5–20 min), midnight full run (timeout 60 min) |
+| GitHub Pages | Free | The app itself |
+| Supabase (free plan) | 500 MB database, 50,000 users | A few MB: news (headlines 7 days, in-depth 180 days), 94 stocks, 5-year weekly history. Hourly writes keep the project from pausing. |
+| Gemini API (no billing) | Free quota per model; Gemma fallback has a much larger quota | Capped at 200 successful calls a day (`GEMINI_DAILY_LIMIT`), in-depth analyses capped at 30 a day (`DEEP_PER_DAY`). When the cap is reached, work waits for the next day. Today's use is shown in the app: Settings → 🩺 System status. |
+| Yahoo Finance (prices, history, dividends) | Free, no key | Prices every 3 hours; 5-year history once a day |
+
+Features that use no AI at all: stock list and pages, dividends, DCA backtest, ETF comparison, news search, weekly recap, the news quiz (built from each analysis' own stock effects), watchlist alerts, paper trading vs index.
+
+Keep the Google Cloud project behind `GEMINI_API_KEY` **without billing enabled**; then Google can never charge, it only refuses calls when the free quota is used up.
+
+## Sharing with a friend (read-only)
+
+1. The friend opens the app link, adds it to the home screen and creates an account (their own email).
+2. Run `supabase/add_reader.sql` with their email in the Supabase SQL Editor.
+3. Optional: Supabase → Authentication → Sign In / Providers → turn off "Allow new users to sign up" so nobody else can register.
+
+The friend can read news and prices and keeps their own learning progress. They cannot change the backend: writes need the ingest key (a GitHub secret) or the service-role key, and settings in the app only affect their own account.

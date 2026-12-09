@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, 'news', '_work')
 STOCKS = {s['y']: s for s in json.load(open(os.path.join(ROOT, 'news', 'stocks.json'), encoding='utf-8'))['stocks']}
 PER_RUN = int(os.environ.get('DEEP_PER_RUN', '6'))      # events analysed per hourly run
-PER_DAY = int(os.environ.get('DEEP_PER_DAY', '45'))     # cap per Malaysian day
+PER_DAY = int(os.environ.get('DEEP_PER_DAY', '30'))     # cap per Malaysian day
 MAX_SENT = 140                                          # source sentences sent to Gemini (~5-6k tokens)
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
       'Accept-Language': 'en-MY,en;q=0.9'}

@@ -1,4 +1,4 @@
-// Supabase Edge Function: daily study reminders via Web Push.
+// Supabase Edge Function: daily study reminders, market-summary pushes and watchlist price alerts via Web Push.
 // GET  ?action=key  -> returns the VAPID public key (generated and stored on first use)
 // POST (from pg_cron, header x-cron-secret) -> sends reminders to users whose local hour matches
 // Deploy: Supabase Dashboard → Edge Functions → Deploy a new function → name "push-reminder" → paste this file.
@@ -70,5 +70,40 @@ Deno.serve(async (req) => {
       }
     }
   }
-  return json({ sent, removed, briefSent });
+  // Watchlist alerts: a stock in someone's watchlist moved at least their threshold (default 3%) on its latest
+  // trading day -> one push per stock per trading day. Uses the daily closes the GitHub job already stores.
+  let alertSent = 0;
+  const { data: snaps } = await sb.from("stock_snap").select("y,name,code,cur,x,v");
+  const snapBy = new Map((snaps ?? []).map((r) => [r.y, r]));
+  let sentLog: Record<string, string> = {};
+  try { sentLog = JSON.parse((await getCfg("alerts_sent")) || "{}"); } catch { sentLog = {}; }
+  const users = [...new Set((subs ?? []).map((s) => s.user_id))];
+  for (const uid of users) {
+    const { data: pr } = await sb.from("progress").select("data").eq("user_id", uid).maybeSingle();
+    const d = pr?.data ?? {}, rem = d.cfg?.remind ?? {};
+    if (rem.alert === false) continue;
+    const pct = Number(rem.alertPct) || 3;
+    for (const y of Object.keys(d.watch ?? {}).filter((k) => d.watch[k]?.on)) {
+      const r = snapBy.get(y); if (!r || !r.v || r.v.length < 2) continue;
+      const last = r.v[r.v.length - 1], prev = r.v[r.v.length - 2], chg = (last / prev - 1) * 100, day = r.x[r.x.length - 1];
+      if (Math.abs(chg) < pct) continue;
+      const key = uid + "|" + y; if (sentLog[key] === day) continue;
+      for (const s of (subs ?? []).filter((x) => x.user_id === uid)) {
+        const en = s.lang === "en", sign = chg > 0 ? "+" : "";
+        try {
+          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({
+            title: (chg > 0 ? "📈 " : "📉 ") + r.name + " " + sign + chg.toFixed(1) + "%",
+            body: en ? `Closed at ${last} ${r.cur || ""} (${day}). Tap for the chart and related news.` : `收盘 ${last} ${r.cur || ""}（${day}）。点开看走势和相关新闻。`,
+            url: "./?stk=" + encodeURIComponent(y) + "#news", tag: "ig-alert-" + y }));
+          alertSent++;
+        } catch (e) {
+          const code = (e as { statusCode?: number }).statusCode;
+          if (code === 404 || code === 410) { await sb.from("push_subs").delete().eq("endpoint", s.endpoint); removed++; }
+        }
+      }
+      sentLog[key] = day;
+    }
+  }
+  if (alertSent) await sb.from("push_config").upsert([{ k: "alerts_sent", v: JSON.stringify(sentLog) }]);
+  return json({ sent, removed, briefSent, alertSent });
 });

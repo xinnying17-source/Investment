@@ -601,6 +601,15 @@ body.noscroll{overflow:hidden}
 .up{color:var(--good)}.down{color:var(--bad)}
 .stkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:6px;font:inherit;color:var(--ink);cursor:pointer}
 .stkrow[hidden]{display:none!important}.sname{display:flex;flex-direction:column;min-width:0}.sname small,.sprice small{font-size:12px;color:var(--muted)}.sprice{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}.sprice small.up{color:var(--good)}.sprice small.down{color:var(--bad)}
+.ntools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.nsform{display:flex;gap:8px;margin:10px 0}.nsform .btn{margin:0;flex:none}
+.wkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.wkrow:last-child{border-bottom:0}.wkrow a{color:var(--accent)}.wkrow .pill{font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px}.wkrow .pill.up{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}.wkrow .pill.down{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.wkrow b.down{color:var(--bad)}
+.nquiz button.qok{background:color-mix(in srgb,var(--good) 18%,var(--surface));border-color:var(--good)}.nquiz button.qbad{background:color-mix(in srgb,var(--bad) 15%,var(--surface))}.nquiz .qres{margin-top:8px}
+.tdalert{margin-bottom:14px}.tdalert h3{margin-bottom:8px}
+.rngseg{margin:12px 0 6px}.rngchg{font-size:13.5px;color:var(--muted);margin:2px 0 10px}.rngchg .up{color:var(--good);font-weight:700}.rngchg .down{color:var(--bad);font-weight:700}
+.stktools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.stktools .btn{margin:0}
+.dcaform{display:flex;flex-direction:column;gap:10px}.dcaform label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}.dcaform select,.dcaform input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.dcarow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcakpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.dcakpi div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.dcakpi small{color:var(--muted);font-size:12px}.dcakpi b{font-size:17px;font-variant-numeric:tabular-nums}.dcakpi .up{color:var(--good)}.dcakpi .down{color:var(--bad)}
+.etfcmp td,.etfcmp th{font-size:12.5px;min-width:92px}.etfcmp a{color:var(--accent)}
 .stkg{font-family:var(--body);font-weight:700;font-size:15px;margin:16px 0 8px}.stkg small{font-weight:500;color:var(--muted);font-size:12.5px}
 .stkfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:0 max(16px,env(safe-area-inset-left,0px)) 2px}.stkfil::-webkit-scrollbar{display:none}
 .stkbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 4px}.stkbar select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
@@ -867,6 +876,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 </div>
 </div>
 </div>
+<div class="panel realtools"><h3 data-i18n="t_rt1">📆 用真实价格练习</h3><p class="note" data-i18n="t_rt2">每月定投真实的股票或 ETF，看过去几年会变成多少；或比较马来西亚人常买的美股／全球 ETF。</p><div class="stktools"><button class="btn primary" onclick="openDca()" data-i18n="t_rt3">📆 定投回测</button><button class="btn" onclick="openEtfCmp()" data-i18n="t_rt4">⚖️ ETF 对比</button></div></div>
 </section>
 <!-- PLAN -->
 <section class="view" hidden="" id="v-plan">
@@ -1637,7 +1647,7 @@ t59:'A 30-minute weekly market habit',t60:'10 min: check the weather',t61:'Any b
 t66:'My research notes',t67:'Fill one in for each company you research; it’s saved with your progress.',
 t68:'Company name','t69@ph':'e.g. Ah Meng Bakery Bhd',t70:'How it makes money (one sentence)','t71@ph':'e.g. sells bread to housing estates and coffee shops',t72:'5-year revenue / profit trend','t73@ph':'e.g. revenue rising steadily, profit dipped one year',t74:'Debt','t75@ph':'e.g. more cash than borrowings',t76:'Cash flow','t77@ph':'e.g. positive operating cash flow for 5 years',t78:'Moat','t79@ph':'e.g. long-term supply contracts with 40 coffee shops',t80:'P/E and dividend yield','t81@ph':'e.g. P/E 10 (peers about 15), yield 5%',t82:'Biggest risk','t83@ph':'e.g. flour prices jump',t84:'Why I want to buy',t85:'When I would sell (write the exit first)','t183@ph':'e.g. two losing quarters in a row, or the owner starts selling lots of shares',
 t86:'Copy notes',t87:'Clear',t88:'Saving automatically',
-t89:'Compounding: watch the snowball grow',t90:'Blue is what you put in; green is what your money earned.',
+t89:'Compounding: watch the snowball grow',t_rt1:'📆 Practise with real prices',t_rt2:'Invest monthly in a real stock or ETF and see what it became, or compare the US/global ETFs Malaysians often buy.',t_rt3:'📆 DCA backtest',t_rt4:'⚖️ Compare ETFs',t90:'Blue is what you put in; green is what your money earned.',
 t91:'Monthly investment (RM)',t92:'Years invested:',t93:'yrs',t94:'Assumed yearly return',t95:'2.5% · close to fixed deposit',t96:'4% · conservative',t97:'6% · mixed',t98:'8% · mostly stocks (bumpy)',
 t99:'<span><i style="background:var(--b-base)"></i>Money you put in</span><span><i style="background:var(--accent)"></i>Money made by money</span>',
 t100:'Simplified: fixed returns, before fees and inflation.',
@@ -2397,7 +2407,7 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else openArticle(e.id,true);}
+function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else openArticle(e.id,true);}
 function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);toTop();}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
@@ -2414,6 +2424,13 @@ function edgeSwipe(el,onBack){// in Safari tabs iOS already has its own edge-swi
   if(horiz&&(dx>innerWidth*0.3||fast)){el.style.transform='translateX(100%)';setTimeout(()=>{el.style.transition='';onBack();},190);}else{el.style.transform='';setTimeout(()=>{el.style.transition='';},210);}x0=null;})
  el.addEventListener('touchcancel',()=>{if(x0==null)return;x0=null;el.style.transition='transform .2s ease';el.style.transform='';setTimeout(()=>{el.style.transition='';},210);});}
 const SEFF={up:'🟢',down:'🔴',mixed:'🟠',watch:'🟡'};
+const SEFF_L={up:['利好','Positive'],down:['利空','Negative'],mixed:['好坏参半','Mixed'],watch:['先观察','Watch']};
+function newsQuiz(it){const q=(it.stocks||[]).find(x=>SEFF_L[x.effect]&&x.effect!=='watch');if(!q)return '';
+ return '<div class="avbox nquiz" data-ans="'+q.effect+'"><h3>🧠 '+tr('小测：读懂了吗？','Quick check: did it click?')+'</h3><p>'+tr('根据这篇分析，这件事对 ','According to this analysis, for ')+'<b>'+esc(q.name)+'</b>'+tr(' 可能是？',', this is likely…')+'</p><div class="seg wrapseg">'+
+  ['up','down','mixed','watch'].map(k=>'<button data-qa="'+k+'">'+SEFF[k]+' '+SEFF_L[k][isEN()?1:0]+'</button>').join('')+'</div><p class="note qres" hidden>'+esc(isEN()?q.en:q.zh)+'</p></div>';}
+function bindQuiz(root){root.querySelectorAll('.nquiz').forEach(b=>b.querySelectorAll('[data-qa]').forEach(x=>x.onclick=()=>{const ok=x.dataset.qa===b.dataset.ans;
+ b.querySelectorAll('[data-qa]').forEach(y=>{y.disabled=true;y.classList.toggle('qok',y.dataset.qa===b.dataset.ans);y.classList.toggle('qbad',y===x&&!ok);});
+ const r=b.querySelector('.qres');r.hidden=false;r.innerHTML=(ok?'✅ '+tr('答对了！','Correct!'):'❌ '+tr('答案是「','The answer is “')+SEFF_L[b.dataset.ans][isEN()?1:0]+tr('」。','”.'))+' '+r.innerHTML;if(ok)celebrate(tr('答对了','Correct'));}));}
 function artText(it,lang){let a=it['article_'+lang]||it.article_zh||it.article_en;try{a=typeof a==='string'?JSON.parse(a):a;}catch(e){a=[];}return Array.isArray(a)?a:[];}
 function artEl(){let v=$('#artView');if(!v){v=document.createElement('div');v.id='artView';v.className='artview';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');document.body.appendChild(v);edgeSwipe(v,()=>navBack('art'));}return v;}
 function artShow(v,entry,fromHist,html,meta,right){v.innerHTML='<div class="avbar"><button class="avback" id="avBack">← '+tr('返回','Back')+'</button><span class="avmeta">'+meta+'</span>'+(right||'')+'</div><div class="avscroll" id="avScroll"><div class="avbody">'+html+'</div></div>';
@@ -2446,11 +2463,24 @@ function openStock(y,fromHist){const v=artEl();loadStocks().then(all=>{const x=a
   const html='<h1>'+esc(x.name)+'</h1><p class="aven">'+esc(x.code)+' · '+mkLbl(stkMk(x))+' · '+(stkEtf(x)?'ETF':tr('个股','Stock'))+(stkSec(x)?' · '+secLbl(stkSec(x)):'')+' · '+esc(x.cur||'')+'</p>'+
    '<div class="stkhead"><b class="bigp">'+(+last).toFixed(last<10?3:2)+'</b><span class="'+(c1>=0?'up':'down')+'">'+pctS(c1)+' '+tr('（比前一天）','(vs previous day)')+'</span><span class="'+(cAll>=0?'up':'down')+'">'+pctS(cAll)+' '+tr('（'+n+' 个交易日）','('+n+' trading days)')+'</span></div>'+
    '<button class="btn '+(w?'':'primary')+'" id="stkWatch">'+(w?'⭐ '+tr('已在自选（点一下移除）','In watchlist (tap to remove)'):'☆ '+tr('加入自选','Add to watchlist'))+'</button>'+
-   '<div class="cbox">'+chartSVG({k:'line',x:x.x.map(d=>d.slice(5)),s:[[x.name,x.v,cAll>=0?'var(--good)':'var(--bad)']],u:''})+'</div>'+
+   '<div class="seg rngseg" role="group">'+['1M','3M','1Y','5Y'].map(r=>'<button data-rng="'+r+'" aria-pressed="'+(r==='3M')+'">'+r+'</button>').join('')+'</div><div class="cbox" id="stkChart"></div><p class="rngchg" id="stkRngChg"></p>'+
+   '<div class="avbox" id="stkDiv" hidden></div>'+
+   '<div class="stktools"><button class="btn" id="stkDca">📆 '+tr('定投回测','DCA backtest')+'</button>'+(stkEtf(x)?'<button class="btn" id="stkCmp">⚖️ '+tr('ETF 对比','Compare ETFs')+'</button>':'')+'</div>'+
    '<p class="src">'+tr('每日收盘价 · 非即时报价','Daily closes · not live')+'</p>'+
    '<div class="avbox"><h3>📚 '+tr('看不懂这张图？','Not sure how to read this?')+'</h3><div class="seg wrapseg"><button data-lesson="pctchg">📈 '+tr('涨跌与涨幅','Change & % change')+'</button><button data-lesson="timeframe">🗓️ '+tr('时间周期','Timeframes')+'</button><button data-lesson="quote">🧾 '+tr('报价页用词','Quote page terms')+'</button>'+(stkEtf(x)?'<button data-lesson="etf">🧺 '+tr('什么是 ETF','What is an ETF')+'</button>':'')+'</div></div>'+
    '<div class="avbox"><h3>📰 '+tr('相关深度分析','Related in-depth news')+'</h3><div id="stkNews"><p class="note">'+tr('载入中…','Loading…')+'</p></div></div>';
   artShow(v,{stock:y},fromHist,html,'📈 '+tr('股票','Stock'));
+  let H=null;const draw=r=>{v.querySelectorAll('[data-rng]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rng===r));
+   let xs,vs;if(r==='1M'||r==='3M'||!H){const k=r==='1M'?22:x.v.length;xs=x.x.slice(-k).map(d=>d.slice(5));vs=x.v.slice(-k);}else{const k=r==='1Y'?53:H.v.length;xs=H.x.slice(-k).map(d=>d.slice(2,7));vs=H.v.slice(-k);}
+   const ch=vs.length>1?vs[vs.length-1]/vs[0]-1:null;$('#stkChart').innerHTML=chartSVG({k:'line',x:xs,s:[[x.name,vs,ch>=0?'var(--good)':'var(--bad)']],u:''});
+   $('#stkRngChg').innerHTML=ch==null?'':'<span class="'+(ch>=0?'up':'down')+'">'+pctS(ch)+'</span> · '+tr(r==='1M'?'近 1 个月':r==='3M'?'近 3 个月':r==='1Y'?'近 1 年（每周收盘）':'近 5 年（每周收盘）',r==='1M'?'past month':r==='3M'?'past 3 months':r==='1Y'?'past year (weekly closes)':'past 5 years (weekly closes)')+((r==='1Y'||r==='5Y')&&!H?' · '+tr('长期资料明天起提供','long history arrives from tomorrow'):'');};
+  draw('3M');v.querySelectorAll('[data-rng]').forEach(b=>b.onclick=()=>draw(b.dataset.rng));
+  $('#stkDca').onclick=()=>openDca(y);const cb=$('#stkCmp');if(cb)cb.onclick=()=>openEtfCmp();
+  getHist(y).then(h=>{if(!h||!$('#stkDiv'))return;H=h;const di=divInfo(h,last),el=$('#stkDiv');el.hidden=false;
+   el.innerHTML='<h3>💰 '+tr('股息','Dividends')+'</h3>'+(di&&di.n?'<p><b>'+tr('过去 12 个月：','Past 12 months: ')+di.sum.toFixed(di.sum<1?3:2)+' '+esc(x.cur||'')+'</b>（'+di.n+tr(' 次',' payments')+'）· '+tr('股息率约 ','yield about ')+'<b>'+(di.yld*100).toFixed(2)+'%</b></p><p class="note">'+tr('最近：','Latest: ')+di.recent.map(d=>esc(d[0])+' '+d[1]).join(' · ')+'</p>'
+    :'<p class="note">'+(stkEtf(x)&&/\(UCITS\)/.test(x.name)?tr('累积型 ETF：股息自动再投资，反映在价格里，不会派发。','Accumulating ETF: dividends are reinvested into the price, not paid out.'):tr('过去 12 个月没有派息记录。','No dividends in the past 12 months.'))+'</p>')+
+    '<p class="src">'+tr('股息率 = 过去 12 个月股息 ÷ 现价，只供参考','Yield = past 12 months of dividends ÷ current price, for reference')+'</p>';
+   const on=v.querySelector('[data-rng][aria-pressed="true"]');if(on&&(on.dataset.rng==='1Y'||on.dataset.rng==='5Y'))draw(on.dataset.rng);});
   $('#stkWatch').onclick=()=>{toggleWatch(y);openStock(y,true);if(!$('#v-news').hidden)renderNews();};
   v.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.lesson);});
   nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&depth=eq.deep&stocks=cs.'+encodeURIComponent(JSON.stringify([{y}]))+'&order=day.desc&limit=20').then(rs=>{const el=$('#stkNews');if(!el)return;
@@ -2458,6 +2488,92 @@ function openStock(y,fromHist){const v=artEl();loadStocks().then(all=>{const x=a
    el.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});
  }).catch(e=>{artShow(v,{stock:y},fromHist,'<p class="note">'+tr('暂时连不上资料库：','Can’t reach the database right now: ')+esc(e.message)+'</p>','📈');});}
 let stkF={m:'all',k:'all',o:'name'};
+// ===== Watchlist moves on the Today page (same rule as the push alert)
+function todayAlerts(){const el=$('#todayRoot');const ids=Object.keys(S.watch||{}).filter(isWatch);if(!el||!ids.length||!window.APP_CONFIG||!window.SBUSER)return;
+ const pct=(+cfg().remind.alertPct||3)/100;loadStocks().then(all=>{const mv=ids.map(y=>all[y]).filter(x=>x&&Math.abs(stkChg(x,1)||0)>=pct);const old=$('#tdAlert');if(old)old.remove();if(!mv.length||!$('#todayRoot'))return;
+  const d=document.createElement('div');d.className='panel tdalert';d.id='tdAlert';d.innerHTML='<h3>📣 '+tr('自选股异动','Watchlist movers')+'</h3>'+mv.map(stkRow).join('');el.prepend(d);bindStk(d);}).catch(()=>{});}
+// ===== News search (all stored news: headlines 7 days, in-depth analyses 180 days)
+function openNewsSearch(fromHist){const v=artEl();
+ artShow(v,{nsearch:1},fromHist,'<h1>🔍 '+tr('搜索新闻','Search news')+'</h1><form id="nsForm" class="nsform"><input class="stksearch" id="nsQ" type="search" placeholder="'+tr('例如：OPR、Maybank、油价','e.g. OPR, Maybank, oil')+'" value="'+esc(window._nsQ||'')+'"><button class="btn primary">'+tr('搜索','Search')+'</button></form><div id="nsOut"></div><p class="src">'+tr('新闻标题保存 7 天，深度分析保存 180 天。','Headlines are kept 7 days, in-depth analyses 180 days.')+'</p>','🔍 '+tr('搜索','Search'));
+ const go=()=>{const q=($('#nsQ').value||'').replace(/[(),*%\\:"]/g,' ').trim();window._nsQ=q;const out=$('#nsOut');if(q.length<2){out.innerHTML='<p class="note">'+tr('至少输入 2 个字。','Type at least 2 characters.')+'</p>';return;}
+  out.innerHTML='<p class="note">'+tr('搜索中…','Searching…')+'</p>';const e=encodeURIComponent('*'+q+'*');
+  nGet('news_items?select=id,day,depth,title_zh,title_en,summary_zh,summary_en&or=(title_zh.ilike.'+e+',title_en.ilike.'+e+',summary_zh.ilike.'+e+',summary_en.ilike.'+e+')&order=day.desc&limit=60').then(rs=>{if(!$('#nsOut'))return;
+   out.innerHTML=rs.length?'<p class="note">'+rs.length+tr(' 篇',' results')+'</p><ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> '+(r.depth==='deep'?'📖 ':'')+'<a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a></li>').join('')+'</ol>':'<p class="note">'+tr('没有找到。试试英文名称或其他说法。','Nothing found. Try the English name or another word.')+'</p>';
+   out.querySelectorAll('[data-rel]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openArticle(a.dataset.rel);});}).catch(err=>{out.innerHTML='<p class="note">'+esc(err.message)+'</p>';});};
+ $('#nsForm').onsubmit=ev=>{ev.preventDefault();go();};if(window._nsQ)go();else setTimeout(()=>{const q=$('#nsQ');q&&q.focus();},250);}
+// ===== Weekly recap (no AI): this week's in-depth stories, markets, watchlist, paper portfolio and study days
+function openWeek(fromHist){const v=artEl();const from=dayStr(new Date(Date.now()-7*864e5));
+ artShow(v,{week:1},fromHist,'<h1>🗓️ '+tr('本周回顾','This week')+'</h1><p class="aven">'+from+' → '+dayStr(new Date())+'</p><div id="wkOut"><p class="note">'+tr('载入中…','Loading…')+'</p></div>','🗓️ '+tr('本周','This week'));
+ Promise.all([nGet('news_items?select=id,day,country,title_zh,title_en,stocks&depth=eq.deep&day=gte.'+from+'&order=day.desc&limit=40').catch(()=>[]),nGet('market_snap?select=*').catch(()=>[]),loadStocks().catch(()=>({}))]).then(([dp,mk,all])=>{const out=$('#wkOut');if(!out)return;
+  const ch5=a=>a&&a.length>5?a[a.length-1]/a[a.length-6]-1:null,pill=c=>c==null?'—':'<span class="pill '+(c>=0?'up':'down')+'">'+pctS(c)+'</span>';
+  const wl=Object.keys(S.watch||{}).filter(isWatch).map(y=>all[y]).filter(Boolean);
+  const P=S.paper,ph=P&&P.hist||[],pw=ph.length>1?(()=>{const b=ph.filter(h=>h.d<=from).pop()||ph[0];return ph[ph.length-1].v/b.v-1;})():null;
+  const days=Object.keys(S.days||{}).filter(d=>d>from).length;
+  const sc={};dp.forEach(i=>(i.stocks||[]).forEach(x=>{sc[x.name]=(sc[x.name]||0)+1;}));const topS=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  out.innerHTML='<div class="dcakpi"><div><small>'+tr('学习天数','Study days')+'</small><b>'+days+' / 7</b></div><div><small>'+tr('深度分析','In-depth stories')+'</small><b>'+dp.length+'</b></div><div><small>'+tr('模拟盘','Paper portfolio')+'</small><b>'+(pw==null?'—':pctS(pw))+'</b></div></div>'+
+   '<div class="avbox"><h3>🌍 '+tr('市场这 5 个交易日','Markets, last 5 trading days')+'</h3>'+mk.map(m=>'<div class="wkrow"><span>'+esc(isEN()?m.name_en:m.name_zh)+'</span>'+pill(ch5(m.v))+'</div>').join('')+'</div>'+
+   (wl.length?'<div class="avbox"><h3>⭐ '+tr('我的自选（5 个交易日）','My watchlist (5 trading days)')+'</h3>'+wl.map(x=>'<div class="wkrow"><a href="#" data-stk="'+esc(x.y)+'">'+esc(x.name)+'</a>'+pill(stkChg(x,5))+'</div>').join('')+'</div>':'')+
+   (topS.length?'<div class="avbox"><h3>🔥 '+tr('本周最常被提到的股票','Most-mentioned stocks this week')+'</h3><p>'+topS.map(t=>esc(t[0])+' ×'+t[1]).join(' · ')+'</p></div>':'')+
+   '<div class="avbox"><h3>📖 '+tr('本周深度分析','This week’s in-depth stories')+'</h3>'+(dp.length?'<ol class="tl avtl">'+dp.slice(0,15).map(r=>'<li><small>'+esc(r.day.slice(5))+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a></li>').join('')+'</ol>':'<p class="note">'+tr('这周还没有。','None yet this week.')+'</p>')+'</div>';
+  bindStk(out);out.querySelectorAll('[data-rel]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openArticle(a.dataset.rel);});});}
+// ===== Long history (5y weekly closes + dividends), uploaded once a day by scripts/check_stocks.py
+const HIST={};
+function getHist(y){if(HIST[y])return Promise.resolve(HIST[y]);return nGet('news_meta?k=eq.'+encodeURIComponent('h:'+y)+'&select=v').then(r=>{const v=r&&r[0]&&r[0].v;if(v&&v.v&&v.v.length)HIST[y]=v;return HIST[y]||null;}).catch(()=>null);}
+function divInfo(h,last){if(!h||!h.d)return null;const end=h.x[h.x.length-1],from=dayStr(new Date(new Date(end).getTime()-365*864e5)),yr=h.d.filter(d=>d[0]>from),sum=yr.reduce((a,d)=>a+d[1],0);return {sum,n:yr.length,yld:last?sum/last:0,recent:h.d.slice(-4).reverse()};}
+const FX_Y={USD:'USDMYR=X',SGD:'SGDMYR=X',HKD:'HKDMYR=X'};
+// Monthly investing with real weekly closes, in ringgit (converted with the exchange rate of that week)
+function dcaRun(h,fx,amt,years){const end=h.x[h.x.length-1],start=dayStr(new Date(new Date(end).getTime()-years*365.25*864e5));
+ const fxAt=d=>{if(!fx)return 1;let i=fx.x.findIndex(z=>z>=d);if(i<0)i=fx.x.length-1;return fx.v[i];};
+ let units=0,inv=0,first=null;const seen={},pts=[];
+ for(let i=0;i<h.x.length;i++){const d=h.x[i];if(d<start)continue;const p=h.v[i]*fxAt(d);if(first==null)first=p;const m=d.slice(0,7);if(!seen[m]){seen[m]=1;units+=amt/p;inv+=amt;pts.push([d,inv,units*p]);}else pts[pts.length-1]=[pts[pts.length-1][0],inv,units*p];}
+ if(!pts.length)return null;const lastP=h.v[h.v.length-1]*fxAt(end),val=units*lastP;pts[pts.length-1][2]=val;
+ return {inv,val,months:pts.length,from:pts[0][0],to:end,lump:inv/first*lastP,pts};}
+function openDca(y,fromHist){const v=artEl();loadStocks().then(all=>{const xs=Object.values(all).sort((a,b)=>(stkEtf(b)-stkEtf(a))||a.name.localeCompare(b.name));
+  const st=window._dca=Object.assign({amt:500,yrs:5},window._dca||{},{y:y||((window._dca&&window._dca.y)||'VOO')});
+  const html='<h1>📆 '+tr('定投回测','DCA backtest')+'</h1><p class="aven">'+tr('如果过去每个月固定投入，现在会怎样？用真实的每周收盘价和当时的汇率计算。','What if you had invested a fixed amount every month? Real weekly closes and the exchange rate of the time.')+'</p>'+
+   '<div class="panel dcaform"><label>'+tr('投资标的','Invest in')+'<select id="dcaY">'+xs.map(x=>'<option value="'+esc(x.y)+'"'+(x.y===st.y?' selected':'')+'>'+(stkEtf(x)?'🧺 ':'')+esc(x.name)+' ('+esc(x.code)+')</option>').join('')+'</select></label>'+
+   '<div class="dcarow"><label>'+tr('每月（RM）','Monthly (RM)')+'<input type="number" id="dcaAmt" min="50" step="50" value="'+st.amt+'"></label><label>'+tr('年数','Years')+'<select id="dcaYrs">'+[1,3,5].map(n=>'<option value="'+n+'"'+(n===st.yrs?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div></div><div id="dcaOut"><p class="note">'+tr('计算中…','Calculating…')+'</p></div>'+
+   '<p class="src">'+tr('只算价格变化（派息型标的的股息没有算进去；累积型 ETF 已包含）；没有扣手续费和汇率差价。过去的表现不代表未来。','Price only (dividends of distributing funds not included; accumulating ETFs already include them); no fees or FX spreads. Past performance is not a guide to the future.')+'</p>';
+  artShow(v,{dca:st.y},fromHist,html,'📆 '+tr('定投回测','DCA backtest'));
+  const run=()=>{st.y=$('#dcaY').value;st.amt=Math.max(50,+$('#dcaAmt').value||500);st.yrs=+$('#dcaYrs').value;const x=all[st.y],out=$('#dcaOut');out.innerHTML='<p class="note">'+tr('计算中…','Calculating…')+'</p>';
+   const fxY=x&&x.cur&&x.cur!=='MYR'?FX_Y[x.cur]:null;
+   Promise.all([getHist(st.y),fxY?getHist(fxY):null]).then(([h,fx])=>{if(!$('#dcaOut'))return;
+    if(!h){out.innerHTML='<p class="note">'+tr('这个标的的长期资料还没准备好（每天更新一次），明天再试。','Long history for this one isn’t ready yet (updated daily). Try tomorrow.')+'</p>';return;}
+    const inRM=!fxY||!!fx,r=dcaRun(h,inRM?fx:null,st.amt,st.yrs);if(!r){out.innerHTML='<p class="note">—</p>';return;}
+    const u=inRM?'RM':x.cur+' ',f=n=>u+Math.round(n).toLocaleString('en-MY'),g=r.val/r.inv-1,lg=r.lump/r.inv-1;
+    out.innerHTML='<div class="dcakpi"><div><small>'+tr('总投入','Invested')+'</small><b>'+f(r.inv)+'</b></div><div><small>'+tr('现在价值','Worth now')+'</small><b>'+f(r.val)+'</b></div><div><small>'+tr('盈亏','Gain / loss')+'</small><b class="'+(g>=0?'up':'down')+'">'+pctS(g)+'</b></div></div>'+
+     '<div class="cbox">'+chartSVG({k:'line',x:r.pts.map(p=>p[0].slice(2,7)),s:[[tr('累计投入','Total invested'),r.pts.map(p=>Math.round(p[1])),'var(--muted)'],[tr('市值','Value'),r.pts.map(p=>Math.round(p[2])),g>=0?'var(--good)':'var(--bad)']],u:''})+'</div>'+
+     '<p>'+tr(r.months+' 个月（'+r.from+' 起），每月 ','Over '+r.months+' months (from '+r.from+'), '+f(st.amt)+' a month ')+(isEN()?'':f(st.amt)+'。')+tr('如果在第一个月一次过投入同样的 '+f(r.inv)+'，现在约 '+f(r.lump)+'（'+pctS(lg)+'）。','If you had put the same '+f(r.inv)+' in all at once in the first month, it would be about '+f(r.lump)+' ('+pctS(lg)+').')+'</p>'+
+     (fxY&&inRM?'<p class="note">'+tr('已按每周的 '+x.cur+'/MYR 汇率换算成令吉，所以汇率涨跌也算在内。','Converted to ringgit with each week’s '+x.cur+'/MYR rate, so currency moves are included.')+'</p>':fxY?'<p class="note">'+tr('汇率资料还没准备好，暂时用 '+x.cur+' 计算。','Exchange-rate history isn’t ready; shown in '+x.cur+'.')+'</p>':'')+
+     '<button class="btn" data-lesson="dca">📚 '+tr('定投是什么？','What is DCA?')+'</button>';
+    const lb=out.querySelector('[data-lesson]');if(lb)lb.onclick=()=>{if(byId.dca){lastTab='intro';openCard('dca');}else lb.remove();};});};
+  ['#dcaY','#dcaYrs'].forEach(q=>$(q).onchange=run);$('#dcaAmt').onchange=run;run();
+ }).catch(e=>artShow(v,{dca:y||1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📆'));}
+// ETF comparison: the structural differences that matter to a Malaysian investor + real performance
+const ETF_CMP=[
+ ['VOO','Vanguard S&P 500','🇺🇸 美国','US','NYSE Arca','USD',['派息','Distributing'],['美国 500 大公司','US large caps (500)'],'30%',['有','Yes'],'0.03%'],
+ ['CSPX.L','iShares Core S&P 500 (CSPX)','🇮🇪 爱尔兰','Ireland','London (LSE)','USD',['累积','Accumulating'],['美国 500 大公司','US large caps (500)'],'15%',['一般没有','Generally no'],'0.07%'],
+ ['VT','Vanguard Total World','🇺🇸 美国','US','NYSE Arca','USD',['派息','Distributing'],['全球股票（发达＋新兴）','Global stocks (developed + emerging)'],'30%',['有','Yes'],'0.06%'],
+ ['VWRA.L','Vanguard FTSE All-World (VWRA)','🇮🇪 爱尔兰','Ireland','London (LSE)','USD',['累积','Accumulating'],['全球股票（发达＋新兴）','Global stocks (developed + emerging)'],'15%',['一般没有','Generally no'],'≈0.2%'],
+ ['0820EA.KL','FTSE Bursa Malaysia KLCI ETF','🇲🇾 马来西亚','Malaysia','Bursa','MYR',['派息','Distributing'],['马股 KLCI 30 大','Malaysia’s KLCI 30'],['无美国预扣税','No US withholding'],['没有','No'],'—']];
+function openEtfCmp(fromHist){const v=artEl();const L=isEN()?1:0;
+ const rows=[[tr('注册地','Domicile'),e=>isEN()?e[2].split(' ')[0]+' '+e[3]:e[2]],[tr('交易所','Exchange'),e=>e[4]],[tr('货币','Currency'),e=>e[5]],[tr('股息','Dividends'),e=>e[6][L]],[tr('投资范围','Holds'),e=>e[7][L]],[tr('美股股息预扣税','US dividend withholding'),e=>Array.isArray(e[8])?e[8][L]:e[8]],[tr('美国遗产税风险','US estate-tax exposure'),e=>e[9][L]],[tr('管理费（约）','Fee (approx.)'),e=>e[10]]];
+ const html='<h1>⚖️ '+tr('ETF 对比','Compare ETFs')+'</h1><p class="aven">'+tr('马来西亚投资者常比较的几只：同样追踪美股或全球股，注册地不同，税和风险就不同。','The ones Malaysian investors often compare: similar indexes, different domicile, so different tax and risk.')+'</p>'+
+  '<div class="ctable etfcmp"><table><thead><tr><th></th>'+ETF_CMP.map(e=>'<th><a href="#" data-stk="'+e[0]+'">'+esc(e[0].replace(/\.(L|KL)$/,''))+'</a></th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td class="rh">'+r[0]+'</td>'+ETF_CMP.map(e=>'<td>'+esc(r[1](e))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+  '<div class="avbox"><h3>💡 '+tr('重点','Key points')+'</h3><ul class="tl">'+
+  '<li>'+tr('马来西亚和美国没有全面的税务协定：直接买美国注册的 ETF（VOO、VT），股息要被预扣 30%。','Malaysia has no full tax treaty with the US: US-domiciled ETFs (VOO, VT) have 30% withheld from dividends.')+'</li>'+
+  '<li>'+tr('爱尔兰注册的 UCITS ETF（CSPX、VWRA）在基金层面通常只被预扣 15%，而且累积型会自动把股息再投资。','Irish UCITS ETFs (CSPX, VWRA) usually suffer 15% at fund level, and accumulating ones reinvest dividends automatically.')+'</li>'+
+  '<li>'+tr('非美国居民持有美国资产（例如 VOO）超过 US$60,000，身故时可能要缴美国遗产税；爱尔兰注册的 ETF 一般不算美国资产。','Non-US residents holding over US$60,000 of US assets (e.g. VOO) may face US estate tax at death; Irish-domiciled ETFs are generally not US assets.')+'</li>'+
+  '<li>'+tr('管理费会调整，买之前以发行商官网为准；券商手续费和汇率差价往往比管理费影响更大。','Fees change; check the issuer’s site before buying. Broker fees and FX spreads often matter more than the fund fee.')+'</li></ul></div>'+
+  '<div class="seg rngseg" role="group"><button data-r="1" aria-pressed="true">1Y</button><button data-r="5" aria-pressed="false">5Y</button></div><div class="cbox" id="cmpChart"><p class="note">'+tr('载入中…','Loading…')+'</p></div><p class="src" id="cmpNote">'+tr('起点 = 100；各自货币；累积型已含股息，派息型没有。不是投资建议。','Start = 100; own currency; accumulating funds include dividends, distributing ones don’t. Not investment advice.')+'</p>';
+ artShow(v,{etfcmp:1},fromHist,html,'⚖️ ETF');bindStk(v);
+ const cols=['var(--b-base)','var(--b-tools)','var(--b-analyze)','var(--b-talk)','var(--b-money)'];
+ Promise.all(ETF_CMP.map(e=>getHist(e[0]))).then(hs=>{const draw=yrs=>{v.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===yrs));
+   const ok=hs.map((h,i)=>[h,i]).filter(z=>z[0]);if(!ok.length){$('#cmpChart').innerHTML='<p class="note">'+tr('长期资料还没准备好（每天更新一次）。','Long history isn’t ready yet (updated daily).')+'</p>';return;}
+   const ref=ok[0][0],k=yrs===1?53:ref.x.length,xs=ref.x.slice(-k);
+   const ser=ok.map(([h,i])=>{const at=d=>{let j=h.x.findIndex(z=>z>=d);return j<0?h.v[h.v.length-1]:h.v[j];},b=at(xs[0]);return [ETF_CMP[i][0].replace(/\.(L|KL)$/,''),xs.map(d=>+(at(d)/b*100).toFixed(1)),cols[i]];});
+   $('#cmpChart').innerHTML=chartSVG({k:'line',x:xs.map(d=>d.slice(2,7)),s:ser,u:''});};
+  draw(1);v.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>draw(+b.dataset.r));});}
 function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const xs=Object.values(all);
   const mks=Object.keys(STK_MK).filter(k=>xs.some(x=>stkMk(x)===k)),wl=xs.filter(x=>isWatch(x.y));
   const chip=(attr,val,cur,lbl,n)=>'<button class="nchip'+(cur===val?' on':'')+'" data-'+attr+'="'+val+'">'+lbl+(n!=null?' <span class="n">'+n+'</span>':'')+'</button>';
@@ -2520,7 +2636,7 @@ function renderPaper(){const root=$('#paperRoot');if(!root)return;
   const rows=Object.keys(P.pos).map(y=>{const p=P.pos[y],x=all[y],px=pxRM(x,fx),pl=px!=null?(px/p.cost-1):null;return '<tr><td><a href="#" data-stk="'+esc(y)+'">'+esc(x?x.name:y)+'</a></td><td>'+p.q+'</td><td>'+rm2(p.cost)+'</td><td>'+(px!=null?rm2(px):'—')+'</td><td class="'+(pl>=0?'up':'down')+'">'+(pl!=null?pctS(pl):'—')+'</td><td><button class="pill" data-sell="'+esc(y)+'">'+tr('卖','Sell')+'</button></td></tr>';}).join('');
   root.innerHTML='<div class="section"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p class="lead">'+tr('用 RM10,000 虚拟本金，按真实收盘价练习买卖。','Practise with RM10,000 of virtual money at real closing prices.')+'</p>'+
    '<div class="kpis"><div class="kpi"><small>'+tr('总值','Total value')+'</small><b>'+rm2(val)+'</b></div><div class="kpi"><small>'+tr('总回报','Total return')+'</small><b class="'+(ret>=0?'up':'down')+'">'+pctS(ret)+'</b></div><div class="kpi"><small>'+tr('现金','Cash')+'</small><b>'+rm2(P.cash)+'</b></div><div class="kpi"><small>'+tr('交易次数','Trades')+'</small><b>'+P.log.length+'</b></div></div>'+
-   (P.hist.length>1?'<div class="cbox">'+chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:[[tr('组合总值','Portfolio value'),P.hist.map(h=>h.v),ret>=0?'var(--good)':'var(--bad)']],u:'RM'})+'</div>':'<p class="note">'+tr('每天打开会记下总值，画成走势图。','Open daily to build your value chart.')+'</p>')+
+   (P.hist.length>1?'<div class="cbox" id="ppChart">'+chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:[[tr('组合总值','Portfolio value'),P.hist.map(h=>h.v),ret>=0?'var(--good)':'var(--bad)']],u:'RM'})+'</div>':'<p class="note">'+tr('每天打开会记下总值，画成走势图。','Open daily to build your value chart.')+'</p>')+
    '<div class="panel"><h3>🛒 '+tr('买入','Buy')+'</h3><label>'+tr('股票','Stock')+'<select id="ppStk">'+stocks.map(x=>'<option value="'+esc(x.y)+'">'+esc(x.name)+' ('+esc(x.code)+') · '+rm2(pxRM(x,fx))+'</option>').join('')+'</select></label>'+
    '<label><span id="ppUnitL"></span><input type="number" id="ppQty" min="1" step="1" value="1"></label><p class="note" id="ppCost"></p><button class="btn primary" id="ppBuy">'+tr('买入','Buy')+'</button><p class="note" id="ppMsg" aria-live="polite"></p></div>'+
    '<div class="panel"><h3>📦 '+tr('我的持股','My holdings')+'</h3>'+(rows?'<div class="ctable"><table><thead><tr><th>'+tr('股票','Stock')+'</th><th>'+tr('股数','Shares')+'</th><th>'+tr('平均成本','Avg cost')+'</th><th>'+tr('现价','Price')+'</th><th>'+tr('盈亏','P/L')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="note">'+tr('还没有持股。','No holdings yet.')+'</p>')+'</div>'+
@@ -2528,6 +2644,11 @@ function renderPaper(){const root=$('#paperRoot');if(!root)return;
    '<p class="note">'+tr('每日收盘价；美股按当天汇率换算。模拟费用 0.2%（最低 RM8）。','Daily closes; US stocks at the latest exchange rate. Simulated fee 0.2% (min RM8).')+'</p>'+
    '<button class="btn danger" id="ppReset">'+tr('重新开始（回到 RM10,000）','Start over (back to RM10,000)')+'</button></div>';
   bindStk(root);
+  if(P.hist.length>1)nGet('market_snap?select=sym,x,v&sym=in.(klci,spx)').then(ms=>{const box=$('#ppChart');if(!box)return;const d0=P.hist[0].d;
+   const ser=[[tr('我的组合','My portfolio'),P.hist.map(h=>Math.round(h.v)),'var(--accent)']];let note='';
+   ms.forEach(m=>{const at=d=>{let j=-1;m.x.forEach((z,i)=>{if(z<=d)j=i;});return j<0?null:m.v[j];},b=at(d0);if(!b)return;const vs=P.hist.map(h=>{const a=at(h.d);return a==null?null:Math.round(PAPER_START*a/b);});if(vs.some(z=>z==null))return;
+    ser.push([m.sym==='klci'?'KLCI':'S&P 500',vs,m.sym==='klci'?'var(--b-money)':'var(--b-base)']);const diff=P.hist[P.hist.length-1].v/PAPER_START-vs[vs.length-1]/PAPER_START;note+=' · '+(m.sym==='klci'?'KLCI':'S&P 500')+' '+(diff>=0?tr('跑赢 ','ahead by '):tr('落后 ','behind by '))+Math.abs(diff*100).toFixed(1)+'%';});
+   if(ser.length>1)box.innerHTML=chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:ser,u:'RM'})+'<p class="note">'+tr('如果同一天把 RM10,000 放进指数','If the RM10,000 had gone into the index on day one')+note+'</p>';}).catch(()=>{});
   const sel=$('#ppStk'),qty=$('#ppQty'),cost=$('#ppCost'),msg=$('#ppMsg');
   const upd=()=>{const x=all[sel.value],lot=lotOf(sel.value),px=pxRM(x,fx),q=Math.max(1,Math.floor(+qty.value||1))*lot,v=px*q,f=feeOf(v);
    $('#ppUnitL').textContent=lot>1?tr('手数（1 手 = 100 股）','Lots (1 lot = 100 shares)'):tr('股数','Shares');cost.textContent=tr('约 ','About ')+rm2(v)+' + '+tr('费用 ','fee ')+rm2(f)+' = '+rm2(v+f)+' · '+q+tr(' 股',' shares');};
@@ -2595,7 +2716,7 @@ function openBrief(day,fromHist){const v=artEl();nGet('market_brief?select=*&day
   artShow(v,{brief:day},fromHist,html,'🌅 '+tr('每日市场总结','Daily market summary'));
   v.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});}
 function openArticle(id,fromHist){const v=artEl();
- const show=it=>{window._nItems[it.id]=it;const lang=isEN()?'en':'zh',L=(f)=>it[f+'_'+lang]||it[f+'_zh']||it[f+'_en']||'';const srcs=it.sources||[];const multi=srcs.length>1;
+ const show=it=>{(window._nItems=window._nItems||{})[it.id]=it;const lang=isEN()?'en':'zh',L=(f)=>it[f+'_'+lang]||it[f+'_zh']||it[f+'_en']||'';const srcs=it.sources||[];const multi=srcs.length>1;
   const ind=((NEWS_I[it.country]||[]).find(i=>i[0]===it.industry)||['','📰','','']);
   const used=new Set();const lead=L('summary')?linkTerms(esc(L('summary')),used):'';
   const paras=artText(it,lang).map(p=>'<p>'+p.map(l=>linkTerms(esc(l.t),used)+(multi&&l.src?'<sup>'+l.src.map(n=>n+1).join(',')+'</sup>':'')).join(isEN()?' ':'')+'</p>').join('');
@@ -2607,12 +2728,12 @@ function openArticle(id,fromHist){const v=artEl();
    '<div class="avart">'+paras+'</div>'+
    (meaning?'<div class="avbox mean"><h3>💡 '+tr('这代表什么（AI 分析）','What it means (AI analysis)')+'</h3><p>'+meaning+'</p></div>':'')+
    (used.size?'<p class="note">📚 '+tr('点虚线词看相关课程。','Tap dotted words to open the lesson.')+'</p>':'')+
-   ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票看走势与新闻。','Tap a stock for its chart and news.')+'</p></div>':'')+
+   ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票看走势与新闻。','Tap a stock for its chart and news.')+'</p></div>':'')+newsQuiz(it)+
    '<div id="avRel"></div>'+
    '<div class="avbox"><h3>🔗 '+tr('来源','Sources')+'</h3><ol class="avsrc">'+(srcs.length?srcs:[{outlet:it.source,title:it.title_en,url:it.url}]).map(x=>'<li>'+esc(x.outlet||'')+' — <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' ↗</a></li>').join('')+'</ol></div>'+
    '<p class="note">'+tr('AI 读原文后撰写，每句有出处，数字经程序核对。「这代表什么」是 AI 分析，非投资建议。','Written by AI from the original; every sentence is sourced and numbers are checked. “What it means” is AI analysis, not advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''),'<button class="avsave'+(isSaved(it.id)?' on':'')+'" id="avSave" aria-label="'+tr('收藏','Save')+'">'+(isSaved(it.id)?'⭐':'☆')+'</button>');
   markRead(it.id);const sv=$('#avSave');sv.onclick=()=>{toggleSave(it.id);const on=isSaved(it.id);sv.textContent=on?'⭐':'☆';sv.classList.toggle('on',on);const t=$('#toast');if(t){t.textContent=on?tr('已收藏 ⭐ 在新闻页「🔖 收藏」可以找到','Saved ⭐ Find it under “🔖 Saved” on the News page'):tr('已取消收藏','Removed from saved');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}};
-  bindStk(v);v.querySelectorAll('a.term').forEach(a=>a.onclick=e=>{e.preventDefault();lastTab='intro';openCard(a.dataset.lesson);});
+  bindStk(v);bindQuiz(v);v.querySelectorAll('a.term').forEach(a=>a.onclick=e=>{e.preventDefault();lastTab='intro';openCard(a.dataset.lesson);});
   const rel=(it.related||[]).filter(Boolean);
   if(rel.length)nGet('news_items?select=id,day,title_zh,title_en,summary_zh,summary_en&id=in.('+rel.join(',')+')&order=day.desc').then(rs=>{const el=$('#avRel');if(!el||!rs.length)return;
    el.innerHTML='<div class="avbox"><h3>🧵 '+tr('来龙去脉（相关旧闻）','The backstory (related earlier news)')+'</h3><ol class="tl avtl">'+rs.map(r=>'<li><small>'+esc(r.day)+'</small> <a href="#" data-rel="'+r.id+'">'+esc(isEN()?(r.title_en||r.title_zh):(r.title_zh||r.title_en))+'</a><br><span class="note">'+esc(isEN()?(r.summary_en||''):(r.summary_zh||r.summary_en||''))+'</span></li>').join('')+'</ol></div>';
@@ -2622,7 +2743,7 @@ function openArticle(id,fromHist){const v=artEl();
 function renderNews(){const root=$('#newsRoot');if(!root)return;
  const c=window.APP_CONFIG;if(!c||!c.SUPABASE_URL||/YOUR-PROJECT/.test(c.SUPABASE_URL)){root.innerHTML='<div class="panel"><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p>'+tr('财经新闻需要每天连接外部资料，只在 App 版提供。','Financial news needs a daily connection to outside data, so it is only available in the App version.')+'</p><p><a href="https://xinnying17-source.github.io/Investment/#news" target="_blank" rel="noopener">'+tr('打开 App 版的财经新闻 ↗','Open financial news in the App ↗')+'</a></p></div>';return;}
  const inds=NEWS_I[newsC],from=dayStr(new Date(Date.now()-(newsRange==='today'?1:7)*864e5)),oneDay=/^\d{4}-\d{2}-\d{2}$/.test(newsRange),wk=dayStr(new Date(Date.now()-7*864e5));
- root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div id="nBrief"></div><div class="wstrip" id="wStrip"></div>'+
+ root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div class="ntools"><button class="nchip" id="nSearch">🔍 '+tr('搜索新闻','Search news')+'</button><button class="nchip" id="nWeek">🗓️ '+tr('本周回顾','This week')+'</button></div><div id="nBrief"></div><div class="wstrip" id="wStrip"></div>'+
  '<div class="mstrip" id="mstrip"></div>'+
  '<div class="ntabs"><div class="seg" role="group">'+Object.keys(NEWS_C).map(k=>'<button data-nc="'+k+'" aria-pressed="'+(k===newsC)+'">'+NEWS_C[k][0]+' '+(isEN()?NEWS_C[k][2]:NEWS_C[k][1])+'</button>').join('')+'</div><div class="ndate"><div class="seg" role="group"><button data-nr="today" aria-pressed="'+(newsRange==='today')+'">'+tr('今天','Today')+'</button></div><select id="nDate" aria-label="'+tr('选择日期','Pick a date')+'"'+(newsRange!=='today'?' class="on"':'')+'>'+
    (newsRange==='today'?'<option value="" selected>📅 '+tr('选择日期','Pick a date')+'</option>':'')+'<option value="week"'+(newsRange==='week'?' selected':'')+'>'+tr('过去 7 天','Past 7 days')+'</option>'+
@@ -2637,6 +2758,7 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
   $('#briefBtn').onclick=()=>openBrief(r.day);}).catch(()=>{});
  const wl=Object.keys(S.watch||{}).filter(isWatch);
  if(wl.length)loadStocks().then(all=>{const el=$('#wStrip');if(!el)return;el.innerHTML=wl.map(y=>all[y]).filter(Boolean).map(x=>{const c=stkChg(x,1),l=x.v[x.v.length-1];return '<button class="wchip" data-stk="'+esc(x.y)+'"><b>⭐ '+esc(x.name)+'</b><span>'+(+l).toFixed(l<10?3:2)+' <span class="'+(c>=0?'up':'down')+'">'+pctS(c)+'</span></span></button>';}).join('');bindStk(el);}).catch(()=>{});
+ $('#nSearch').onclick=()=>openNewsSearch();$('#nWeek').onclick=()=>openWeek();
  $('#nRefresh').onclick=()=>{const before=window._nTop||'';newsCache={};window._nRefreshFrom=before;renderNews();const b=$('#nRefresh');b.disabled=true;b.textContent='⏳ '+tr('刷新中…','Refreshing…');};
  root.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{newsRange=b.dataset.nr;renderNews();});{const ds=$('#nDate');if(ds)ds.onchange=()=>{if(ds.value){newsRange=ds.value;renderNews();}};}
  root.querySelectorAll('[data-ni]').forEach(b=>b.onclick=()=>{newsI=b.dataset.ni;renderNews();});
@@ -2760,7 +2882,7 @@ function myName(){const c=cfg();if(!c.name){let n='';try{n=localStorage.getItem(
 function setMyName(n){n=String(n||'').trim().slice(0,20);cfg().name=n;try{n?localStorage.setItem('ig-name',n):localStorage.removeItem('ig-name');}catch(e){}save();if(window.setCloudName)window.setCloudName(n);}
 function greet(){const h=new Date().getHours(),g=h<12?tr('早安','Good morning'):h<18?tr('午安','Good afternoon'):tr('晚上好','Good evening'),n=myName();return n?g+tr('，',', ')+esc(n):g;}
 function ring(p,size){const r=15;return '<svg class="pring" viewBox="0 0 36 36" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="18" cy="18" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="'+r+'" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="'+Math.max(0.01,p*100)+' 100" transform="rotate(-90 18 18)"/></svg>';}
-function renderToday(){const el=$('#todayRoot');if(!el)return;syncPlan();const p=S.plan2,items=todayItems(),pd=S.pdone||{},d=today();
+function renderToday(){const el=$('#todayRoot');if(!el)return;setTimeout(todayAlerts,0);syncPlan();const p=S.plan2,items=todayItems(),pd=S.pdone||{},d=today();
  const total=p?p.items.length:0,doneAll=p?p.items.filter(i=>pd[i.id]).length:0,dueN=srsDue().length,q=quoteOfDay(S.qoff||0);
  const left=items.filter(i=>!pd[i.id]).length+(dueN?1:0)+C.filter(c=>relearning(c[0])).length;
  const dateS=new Date().toLocaleDateString(isEN()?'en-MY':'zh-CN',{weekday:'long',month:'long',day:'numeric'});
@@ -2872,6 +2994,16 @@ function exportData(msgEl){const txt=JSON.stringify(S);const ok=()=>{msgEl.textC
 function importData(msgEl){try{const o=JSON.parse($('#bkText').value);if(!o||typeof o!=='object'||!o.known)throw new Error('format');const keep=S.lang;S=Object.assign({known:{},viewed:{},plan:{},notes:{}},o);S.lang=S.lang||keep;S.resetAt=Date.now();save();renderAllState();msgEl.textContent=tr('已导入。','Imported.');}catch(e){msgEl.textContent=tr('格式不对，请贴上之前导出的完整文字。','That doesn’t look right; paste the full exported text.');}}
 
 // ---------- settings ----------
+function fillSys(){const el=$('#sysStat');if(!el)return;
+ nGet('news_meta?k=in.(gemini_budget,last_run,stocks_at,hist_at,health)&select=k,v').then(rs=>{const m={};rs.forEach(r=>m[r.k]=r.v||{});const el2=$('#sysStat');if(!el2)return;
+  const ago=t=>{if(!t)return '—';const h=(Date.now()-new Date(t).getTime())/36e5;return h<1?tr(Math.max(1,Math.round(h*60))+' 分钟前',Math.max(1,Math.round(h*60))+' min ago'):h<48?tr(Math.round(h)+' 小时前',Math.round(h)+' h ago'):tr(Math.round(h/24)+' 天前',Math.round(h/24)+' days ago');};
+  const g=m.gemini_budget||{},today=dayStr(new Date()),used=g.day===today?g.calls||0:0,lim=g.limit||200,row=(a,b,ok)=>'<div class="wkrow"><span>'+a+'</span><b class="'+(ok===false?'down':'')+'">'+b+'</b></div>';
+  el2.innerHTML=row('📰 '+tr('新闻更新','News updated'),ago(m.last_run&&m.last_run.at),!(m.last_run&&m.last_run.at)||Date.now()-new Date(m.last_run.at)<6*36e5)+
+   row('📈 '+tr('股价更新','Prices updated'),ago(m.stocks_at&&m.stocks_at.at)+(m.stocks_at&&m.stocks_at.ok?' · '+m.stocks_at.ok+tr(' 只',' symbols'):''))+
+   row('📚 '+tr('长期走势/股息','Long history / dividends'),m.hist_at&&m.hist_at.day?m.hist_at.day:'—')+
+   row('🤖 '+tr('今天 AI 用量（免费）','AI use today (free)'),used+' / '+lim+((g.day===today&&(g.exhausted||[]).length)?' · '+tr('已切换备用模型','switched to backup model'):''),used<lim)+
+   row('🌙 '+tr('夜间检查','Nightly check'),m.health&&m.health.at?(m.health.ok?'✅ ':'⚠️ ')+ago(m.health.at):'—',m.health?!!m.health.ok:undefined)+
+   '<p class="note">'+tr('AI 每天最多用 '+lim+' 次（Google 免费额度内），用完就等明天，不会收费。','AI is capped at '+lim+' calls a day (within Google’s free quota); when reached it waits for tomorrow, never charges.')+'</p>';}).catch(e=>{const el2=$('#sysStat');if(el2)el2.innerHTML='<p class="note">'+esc(e.message)+'</p>';});}
 function renderSettingsBody(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.filter(c=>stateOf(c[0])!=='unseen').length,c=cfg(),seg=(name,opts,val)=>'<div class="seg wrapseg" role="group">'+opts.map(o=>'<button data-'+name+'="'+o[0]+'" aria-pressed="'+(val===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
  $('#setBody').innerHTML='<div class="sethead"><h2>'+tr('设置','Settings')+'</h2><button class="iconbtn" id="setClose" aria-label="'+tr('关闭','Close')+'">✕</button></div>'+
  '<section><h3>'+tr('👤 你的称呼','👤 Your name')+'</h3><label class="obrow" for="stName"><span>'+tr('问候时的称呼','Name for greetings')+'</span><input type="text" id="stName" maxlength="20" value="'+esc(myName())+'" placeholder="'+tr('例如：小莹','e.g. Ying')+'"></label></section>'+'<section><h3>'+tr('🌐 语言','🌐 Language')+'</h3>'+seg('lang',[['zh','中文'],['en','English']],LANG)+'</section>'+
@@ -2879,8 +3011,8 @@ function renderSettingsBody(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.fil
  '<section><h3>'+tr('🎵 背景音乐','🎵 Background music')+'</h3><label class="obrow"><span>'+tr('播放音乐','Play music')+'</span><input type="checkbox" id="stMusic"'+(c.music.on?' checked':'')+'></label>'+seg('track',TRACKS.map(t=>[t[0],t[1]+' '+L2(t[2])]),c.music.track)+'<label class="obrow"><span>'+tr('音量','Volume')+'</span><input type="range" id="stVol" min="0" max="1" step="0.05" value="'+c.music.vol+'"></label><small class="note">'+tr('切到别的 App 会自动暂停。','Pauses when you switch apps.')+'</small></section>'+
  '<section><h3>'+tr('🎉 动画','🎉 Animation')+'</h3><label class="obrow"><span>'+tr('完成时的庆祝动画','Celebration animation')+'</span><input type="checkbox" id="stCel"'+(c.celebrate?' checked':'')+'></label></section>'+
  '<section><h3>'+tr('🗓️ 学习计划','🗓️ Study plan')+'</h3><p>'+(S.plan2?tr('已完成 ','Done ')+S.plan2.items.filter(i=>(S.pdone||{})[i.id]).length+' / '+S.plan2.items.length:tr('还没有计划。','No plan yet.'))+'</p><button class="btn" id="stPlan">'+(S.plan2?tr('重新制定计划','Re-plan'):tr('制定学习计划','Create a study plan'))+'</button></section>'+
- '<section><h3>'+tr('⏰ 每日提醒','⏰ Daily reminder')+'</h3><label class="obrow"><span>'+tr('提醒时间','Reminder time')+'</span><input type="time" id="stTime" value="'+c.remind.time+'"></label><div class="seg wrapseg"><button id="stIcs">📅 '+tr('加到手机日历','Add to phone calendar')+'</button><button id="stPush" aria-pressed="'+!!c.remind.push+'">🔔 '+(c.remind.push?tr('App 推送：开','App push: on'):tr('App 推送：关','App push: off'))+'</button></div><label class="obrow"><span>🌅 '+tr('市场总结出炉时通知我','Notify me when the market summary is out')+'</span><input type="checkbox" id="stBrief"'+(c.remind.brief?' checked':'')+'></label><small class="note" id="remMsg" aria-live="polite">'+tr('iPhone 要先把 App 加到主画面，才能收推送。','On iPhone, add the App to your home screen to get push.')+'</small></section>'+
- '<section><h3>'+tr('💾 备份进度','💾 Back up progress')+'</h3><div class="seg wrapseg"><button id="bkOut">'+tr('导出','Export')+'</button><button id="bkIn">'+tr('导入','Import')+'</button></div><textarea id="bkText" rows="3" placeholder="'+tr('把导出的文字贴在这里','Paste exported text here')+'"></textarea><small class="note" id="bkMsg" aria-live="polite"></small></section>'+
+ '<section><h3>'+tr('⏰ 每日提醒','⏰ Daily reminder')+'</h3><label class="obrow"><span>'+tr('提醒时间','Reminder time')+'</span><input type="time" id="stTime" value="'+c.remind.time+'"></label><div class="seg wrapseg"><button id="stIcs">📅 '+tr('加到手机日历','Add to phone calendar')+'</button><button id="stPush" aria-pressed="'+!!c.remind.push+'">🔔 '+(c.remind.push?tr('App 推送：开','App push: on'):tr('App 推送：关','App push: off'))+'</button></div><label class="obrow"><span>🌅 '+tr('市场总结出炉时通知我','Notify me when the market summary is out')+'</span><input type="checkbox" id="stBrief"'+(c.remind.brief?' checked':'')+'></label><label class="obrow"><span>📈 '+tr('自选股单日涨跌超过','Watchlist stock moves more than')+' <select id="stAlertPct">'+[3,5,8].map(n=>'<option value="'+n+'"'+((+c.remind.alertPct||3)===n?' selected':'')+'>'+n+'%</option>').join('')+'</select> '+tr('时通知我','in a day: notify me')+'</span><input type="checkbox" id="stAlert"'+(c.remind.alert!==false?' checked':'')+'></label><small class="note" id="remMsg" aria-live="polite">'+tr('iPhone 要先把 App 加到主画面，才能收推送。','On iPhone, add the App to your home screen to get push.')+'</small></section>'+
+ (window.APP_CONFIG&&window.SBUSER?'<section><h3>'+tr('🩺 系统状况','🩺 System status')+'</h3><div id="sysStat"><p class="note">'+tr('载入中…','Loading…')+'</p></div></section>':'')+'<section><h3>'+tr('💾 备份进度','💾 Back up progress')+'</h3><div class="seg wrapseg"><button id="bkOut">'+tr('导出','Export')+'</button><button id="bkIn">'+tr('导入','Import')+'</button></div><textarea id="bkText" rows="3" placeholder="'+tr('把导出的文字贴在这里','Paste exported text here')+'"></textarea><small class="note" id="bkMsg" aria-live="polite"></small></section>'+
  '<section><h3>'+tr('📈 学习进度','📈 Learning progress')+'</h3><p>'+tr('已看 '+sn+' / '+C.length+' 个课题，已懂 '+k+' 个。','Opened '+sn+' / '+C.length+' topics, understood '+k+'.')+'</p><button class="btn danger" id="rstLearn">'+tr('重置学习进度','Reset learning progress')+'</button><p class="note">'+tr('清除课程进度、复习和学习计划。','Clears lesson progress, reviews and the study plan.')+'</p></section>'+
  '<section><h3>'+tr('🎮 模拟器','🎮 Simulator')+'</h3><p>'+(S.sim?tr('进行中：第 '+S.sim.m+' / '+(S.sim.n||60)+' 个月。','In progress: month '+S.sim.m+' / '+(S.sim.n||60)+'.'):tr('没有进行中的游戏。','No game in progress.'))+' '+tr('历史成绩 ','Past games: ')+((S.simHist||[]).length)+'</p><button class="btn danger" id="rstSim">'+tr('重置模拟器和历史成绩','Reset simulator and past games')+'</button></section>'+
  '<p class="note">'+tr('无法恢复，云端进度也会一起清除。','Can’t be undone; cloud progress is cleared too.')+'</p><p class="note" id="setMsg" aria-live="polite"></p>';
@@ -2894,6 +3026,8 @@ function renderSettingsBody(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.fil
  $('#stVol').oninput=e=>{c.music.vol=+e.target.value;Music.vol(c.music.vol);};$('#stVol').onchange=()=>save();
  $('#stCel').onchange=e=>{c.celebrate=e.target.checked;save();if(c.celebrate)celebrate();};
  $('#stPlan').onclick=()=>{closeSettings();openOnb();};
+ $('#stAlert').onchange=e=>{c.remind.alert=e.target.checked;save();$('#remMsg').textContent=c.remind.alert?(c.remind.push?tr('已开启：自选股异动会推送给你（每只股票每个交易日最多一次）。','On: you’ll get a push when a watchlist stock moves (at most once per stock per trading day).'):tr('已记下。先开启上面的「App 推送」才会收到。','Saved. Turn on “App push” above to receive it.')):tr('已关闭异动提醒。','Move alerts off.');};
+ $('#stAlertPct').onchange=e=>{c.remind.alertPct=+e.target.value;save();};
  $('#stBrief').onchange=async e=>{const m=$('#remMsg');c.remind.brief=e.target.checked;save();
   if(!c.remind.push){m.textContent=tr('先开启上面的「App 推送」，市场总结通知才会送到。','Turn on “App push” above first so the summary notification can reach you.');return;}
   try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){const {error}=await window.SB.from('push_subs').update({brief:!!c.remind.brief}).eq('endpoint',sub.endpoint);if(error)throw error;}
@@ -2908,7 +3042,7 @@ function renderSettingsBody(){const k=C.filter(c=>S.known[c[0]]).length,sn=C.fil
  arm('rstSim',()=>{S.sim=null;S.simHist=[];S.simResetAt=Date.now();save();if(!$('#v-sim').hidden)renderSim();renderSettings();$('#setMsg').textContent=tr('模拟器已重置。','Simulator reset.');});}
 // Settings: a full-screen page. First a list of sections; tapping one shows just that section.
 let setSec=null;
-function renderSettings(){renderSettingsBody();const B=$('#setBody');
+function renderSettings(){renderSettingsBody();setTimeout(fillSys,0);const B=$('#setBody');
  // loose notes after a section belong to it
  let last=null;[...B.children].forEach(x=>{if(x.tagName==='SECTION')last=x;else if(last&&!x.classList.contains('sethead'))last.appendChild(x);});
  const secs=[...B.querySelectorAll(':scope>section')];
@@ -3292,4 +3426,6 @@ $('#dMark').onclick=()=>{if(cur){toggleMark(cur);setKnowBtn();}};
 C.forEach(c=>{if(S.known[c[0]])srsLearn(c[0]);});
 cfg(); applyLook(); setSync('local'); applyLang(); syncPlan(); planReady=true; show(location.hash.slice(1)||'today'); buildDeck(false); drawLinks(); connectStore();
 if(!cfg().onboarded&&!S.plan2) openOnb();
+// push alert deep link: ./?stk=SYMBOL opens that stock once signed in
+try{const q=new URLSearchParams(location.search).get('stk');if(q){history.replaceState(null,'',location.pathname+location.hash);let n=0;const go=()=>{if(window.SBUSER||n++>30)openStock(q);else setTimeout(go,500);};setTimeout(go,300);}}catch(e){}
 </script>
