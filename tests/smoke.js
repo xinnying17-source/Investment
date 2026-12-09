@@ -21,7 +21,7 @@ fs.writeFileSync(tmp, '<!doctype html><html><head><meta charset="utf-8"><meta na
           if (!EXTRA[c[0]]) out.push('missing EXTRA ' + c[0]);
           if (!C_EN[c[0]] || !EXTRA_EN[c[0]]) out.push('missing English ' + c[0]);
           else if (EXTRA_EN[c[0]].cases.length !== EXTRA[c[0]].cases.length) out.push('case count mismatch ' + c[0]);
-          try { openCard(c[0]); for (const t of ['intro', 'deep', 'cases', 'drills']) document.querySelector('.ltab[data-t="' + t + '"]').click(); } catch (e) { out.push('card ' + c[0] + ': ' + e.message); }
+          try { openCard(c[0]); for (const t of ['intro', 'deep', 'cases', 'drills', 'do']) document.querySelector('.ltab[data-t="' + t + '"]').click(); if (!MIS[c[0]]) out.push('no hands-on task for ' + c[0]); if (!document.querySelector('.dopanel .mission')) out.push('practice tab empty ' + c[0]); } catch (e) { out.push('card ' + c[0] + ': ' + e.message); }
         }
         closeCard();
         for (const v of VIEWS) { try { show(v); } catch (e) { out.push('view ' + v + ': ' + e.message); } if (document.documentElement.scrollWidth > innerWidth + 1) out.push('horizontal overflow in ' + v); const w = document.querySelector('.wrap'); if (w && w.scrollWidth > w.clientWidth + 1) out.push('horizontal overflow inside the page in ' + v); }
@@ -33,6 +33,12 @@ fs.writeFileSync(tmp, '<!doctype html><html><head><meta charset="utf-8"><meta na
         }
         try { buildPlan({ goal: 'basics', months: 3, dpw: 5 }); if (!S.plan2 || S.plan2.items.length < C.length) out.push('plan too short'); if (!todayItems().length) out.push('plan has nothing for today'); show('today'); if (!document.querySelector('#todayRoot .checklist')) out.push('today checklist missing'); show('me'); if (!document.querySelector('#meStats .kpis')) out.push('me stats missing'); openSettings(); if (!document.querySelector('#setBody [data-track]')) out.push('settings music missing'); closeSettings(); celebrate(); if (!icsText().includes('BEGIN:VEVENT')) out.push('calendar file broken'); } catch (e) { out.push('plan/today/me/settings: ' + e.message); }
         try { const id = C[0][0]; S.known[id] = true; S.marks = {}; toggleMark(id); if (!document.querySelector('.chip.marked[data-id="' + id + '"]')) out.push('bookmark not on map'); show('me'); if (!document.querySelector('#meMarks [data-mk="' + id + '"]')) out.push('bookmark not on me page'); todoMode = 'marked'; buildDeck(false); if (deck.length !== 1) out.push('bookmark deck wrong'); relearn(id); if (S.known[id] || !relearning(id)) out.push('relearn did not reset'); closeCard(); show('today'); if (!document.querySelector('#todayRoot [data-rl="' + id + '"]')) out.push('relearn not on today'); S.known[id] = true; updateProgress(); if (relearning(id)) out.push('relearn not cleared'); toggleMark(id); todoMode = 'all'; } catch (e) { out.push('marks/relearn: ' + e.message); }
+        try { for (const k in DRILL) for (let i = 0; i < 30; i++) { const q = DRILL[k](); if (!q[0] || !isFinite(q[1]) || q[0].includes('NaN') || q[3].includes('NaN')) out.push('bad drill ' + k + ': ' + q[0]); }
+          closeCard(); openCard('pe'); document.querySelector('.ltab[data-t="do"]').click(); const box = document.querySelector('.rdrill'); box.querySelector('.rin').value = '1'; box.querySelector('.rchk').click(); if (!box.querySelector('.rres').textContent) out.push('drill check gave no result');
+          document.querySelector('[data-mdone]').click(); if (!(S.applied.pe || {}).done) out.push('hands-on done not saved'); document.querySelector('[data-mdone]').click(); closeCard();
+          openRules(); document.querySelector('#rSave').click(); if (!S.rules || !rulesText(S.rules).length) out.push('rules not saved'); openGuide(); if (document.querySelectorAll('.gsec').length !== GUIDE.length) out.push('guide sections missing'); openReplay(); navBack('art'); navBack('art'); navBack('art');
+          show('map'); if (!document.querySelector('#units .phub [data-ph="rules"]')) out.push('practice hub missing'); S.rules = null;
+        } catch (e) { out.push('practice: ' + e.message); }
         S.sim = null; return out;
       }, L);
       fails.push(...r.map(x => `[${vp.width} ${L}] ${x}`));
