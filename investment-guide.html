@@ -126,6 +126,33 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grow{flex:1}
 
 
+
+/* practice: missions, random drills, rules, journal, replay, guide */
+.dopanel{display:flex;flex-direction:column;gap:14px}
+.mission{display:flex;flex-direction:column;gap:10px;background:var(--soft);border-radius:16px;padding:14px 16px}
+.mission h4,.rdrill h4{margin:0;font-size:14px;letter-spacing:.04em;color:var(--c)}
+.mission p{margin:0;font-size:16px;line-height:1.6}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px}
+.mnote{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.mnote textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical;width:100%}
+.rdrill{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.rdrill .rq{margin:0;font-size:16px;font-weight:500}
+.rrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rrow .rin{flex:1 1 120px;min-width:0;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink)}
+.rres{margin:0}
+.rdrill .rnew{align-self:flex-start}
+.phub{margin-top:18px}
+.phub h3{margin:0 0 2px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (min-width:821px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.jform{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.jform summary{cursor:pointer}
+.jform label{display:flex;flex-direction:column;gap:4px}
+.jdue .lrow2{width:100%}
+.jrv{z-index:65}
+.gsec summary{cursor:pointer;list-style-position:inside}
+.gsec ul{margin:8px 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 /* lesson tabs + charts */
 .dbody>*{flex-shrink:0}
 .ltabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 2px}
@@ -2424,7 +2451,7 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else openArticle(e.id,true);}
+function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else if(e.rules)openRules(true);else if(e.replay)openReplay(true,e.replay);else if(e.guide)openGuide(true);else openArticle(e.id,true);}
 function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);toTop();}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
@@ -2459,7 +2486,7 @@ function loadStocks(){if(STK&&Date.now()-STK_T<6e5)return Promise.resolve(STK);
  return Promise.all([nGet('stock_snap?select=*'),nGet('news_meta?k=eq.stk_info&select=v').catch(()=>[])]).then(([r,m])=>{STK={};r.forEach(x=>{STK[x.y]=x;});if(m&&m[0]&&m[0].v)STKI=m[0].v;STK_T=Date.now();return STK;});}
 // market / type / sector of a symbol (from the price job; falls back to the symbol itself)
 const STK_MK={my:['🇲🇾','马来西亚','Malaysia'],us:['🇺🇸','美国','US'],sg:['🇸🇬','新加坡','Singapore'],hk:['🇭🇰','香港','Hong Kong'],uk:['🇬🇧','伦敦','London'],crypto:['🪙','加密货币','Crypto']};
-const STK_SEC={banking:['🏦','银行金融','Banks & finance'],utilities:['💡','公用事业','Utilities'],energy:['🛢️','能源','Energy'],bigtech:['💻','科技巨头','Big tech'],tech:['💻','科技','Tech'],telco:['📶','电讯','Telecoms'],consumer:['🛒','消费','Consumer'],health:['🏥','医疗','Healthcare'],property:['🏠','房地产','Property'],plantation:['🌴','种植','Plantation'],industrial:['🏭','工业','Industrial'],crypto:['🪙','加密货币','Crypto'],index:['📊','指数','Index'],commodities:['🥇','商品','Commodities'],bonds:['📜','债券','Bonds'],dividend:['💰','股息','Dividend'],insurance:['🛡️','保险','Insurance']};
+const STK_SEC={banking:['🏦','银行金融','Banks & finance'],utilities:['💡','公用事业','Utilities'],energy:['🛢️','能源','Energy'],bigtech:['💻','科技巨头','Big tech'],tech:['💻','科技','Tech'],telco:['📶','电讯','Telecoms'],consumer:['🛒','消费','Consumer'],health:['🏥','医疗','Healthcare'],property:['🏠','房地产','Property'],reit:['🏢','房地产信托 REIT','REITs'],plantation:['🌴','种植','Plantation'],industrial:['🏭','工业','Industrial'],crypto:['🪙','加密货币','Crypto'],index:['📊','指数','Index'],commodities:['🥇','商品','Commodities'],bonds:['📜','债券','Bonds'],dividend:['💰','股息','Dividend'],insurance:['🛡️','保险','Insurance']};
 function stkMk(x){const i=STKI.info&&STKI.info[x.y];if(i&&i[0])return i[0];const y=x.y;return /\.KL$/.test(y)?'my':/\.SI$/.test(y)?'sg':/\.HK$/.test(y)?'hk':/\.L$/.test(y)?'uk':/-USD$/.test(y)?'crypto':'us';}
 function stkEtf(x){const i=STKI.info&&STKI.info[x.y];return i?i[2]==='etf':/\bETF\b/.test(x.name||'');}
 function stkSec(x){const i=STKI.info&&STKI.info[x.y];return i&&i[1]||'';}
@@ -2654,13 +2681,16 @@ function renderPaper(){const root=$('#paperRoot');if(!root)return;
   root.innerHTML='<div class="section"><h2>💹 '+tr('真实价格练习','Paper trading')+'</h2><p class="lead">'+tr('用 RM10,000 虚拟本金，按真实收盘价练习买卖。','Practise with RM10,000 of virtual money at real closing prices.')+'</p>'+
    '<div class="kpis"><div class="kpi"><small>'+tr('总值','Total value')+'</small><b>'+rm2(val)+'</b></div><div class="kpi"><small>'+tr('总回报','Total return')+'</small><b class="'+(ret>=0?'up':'down')+'">'+pctS(ret)+'</b></div><div class="kpi"><small>'+tr('现金','Cash')+'</small><b>'+rm2(P.cash)+'</b></div><div class="kpi"><small>'+tr('交易次数','Trades')+'</small><b>'+P.log.length+'</b></div></div>'+
    (P.hist.length>1?'<div class="cbox" id="ppChart">'+chartSVG({k:'line',x:P.hist.map(h=>h.d.slice(5)),s:[[tr('组合总值','Portfolio value'),P.hist.map(h=>h.v),ret>=0?'var(--good)':'var(--bad)']],u:'RM'})+'</div>':'<p class="note">'+tr('每天打开会记下总值，画成走势图。','Open daily to build your value chart.')+'</p>')+
+   (jDue(P).length?'<div class="panel jdue"><h3>📓 '+tr('该回顾了（买入满 4 周）','Time to review (4 weeks since buying)')+'</h3>'+jDue(P).map(l=>'<button class="lrow2" data-jr="'+P.log.indexOf(l)+'"><span class="lem">📓</span><span class="ltx"><b>'+esc(l.name)+'</b><small>'+esc(l.d)+' · '+esc(l.j.txt.slice(0,60))+'</small></span><span class="lst">→</span></button>').join('')+'</div>':'')+
    '<div class="panel"><h3>🛒 '+tr('买入','Buy')+'</h3><label>'+tr('股票','Stock')+'<select id="ppStk">'+stocks.map(x=>'<option value="'+esc(x.y)+'">'+esc(x.name)+' ('+esc(x.code)+') · '+rm2(pxRM(x,fx))+'</option>').join('')+'</select></label>'+
-   '<label><span id="ppUnitL"></span><input type="number" id="ppQty" min="1" step="1" value="1"></label><p class="note" id="ppCost"></p><button class="btn primary" id="ppBuy">'+tr('买入','Buy')+'</button><p class="note" id="ppMsg" aria-live="polite"></p></div>'+
+   '<label><span id="ppUnitL"></span><input type="number" id="ppQty" min="1" step="1" value="1"></label><p class="note" id="ppCost"></p>'+jForm()+'<p class="note">'+(S.rules?tr('📜 会按你的守则检查。','📜 Checked against your rules.'):'<a href="#" id="ppRules">📜 '+tr('先写「我的投资守则」','Write "My investing rules" first')+'</a>')+'</p><button class="btn primary" id="ppBuy">'+tr('买入','Buy')+'</button><p class="note" id="ppMsg" aria-live="polite"></p></div>'+
    '<div class="panel"><h3>📦 '+tr('我的持股','My holdings')+'</h3>'+(rows?'<div class="ctable"><table><thead><tr><th>'+tr('股票','Stock')+'</th><th>'+tr('股数','Shares')+'</th><th>'+tr('平均成本','Avg cost')+'</th><th>'+tr('现价','Price')+'</th><th>'+tr('盈亏','P/L')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="note">'+tr('还没有持股。','No holdings yet.')+'</p>')+'</div>'+
-   (P.log.length?'<details class="panel"><summary><b>🧾 '+tr('交易记录','Trade log')+'</b></summary><ul class="notes-l">'+P.log.slice().reverse().slice(0,40).map(l=>'<li class="'+(l.side==='B'?'good':'warn')+'"><small>'+esc(l.d)+'</small> '+(l.side==='B'?tr('买入 ','Bought '):tr('卖出 ','Sold '))+esc(l.name)+' × '+l.q+' @ '+rm2(l.px)+' · '+tr('费用 ','fee ')+rm2(l.fee)+'</li>').join('')+'</ul></details>':'')+
+   (P.log.length?'<details class="panel"><summary><b>🧾 '+tr('交易记录','Trade log')+'</b></summary><ul class="notes-l">'+P.log.slice().reverse().slice(0,40).map(l=>'<li class="'+(l.side==='B'?'good':'warn')+'"><small>'+esc(l.d)+'</small> '+(l.side==='B'?tr('买入 ','Bought '):tr('卖出 ','Sold '))+esc(l.name)+' × '+l.q+' @ '+rm2(l.px)+' · '+tr('费用 ','fee ')+rm2(l.fee)+(l.j?'<br><small>📓 '+esc(l.j.txt)+(l.rv?' · '+tr('回顾：','Review: ')+({y:tr('理由成立','still holds'),p:tr('部分成立','partly'),n:tr('不成立','did not hold')}[l.rv.ok])+(l.rv.txt?' — '+esc(l.rv.txt):''):'')+'</small>':'')+'</li>').join('')+'</ul></details>':'')+
    '<p class="note">'+tr('每日收盘价；美股按当天汇率换算。模拟费用 0.2%（最低 RM8）。','Daily closes; US stocks at the latest exchange rate. Simulated fee 0.2% (min RM8).')+'</p>'+
    '<button class="btn danger" id="ppReset">'+tr('重新开始（回到 RM10,000）','Start over (back to RM10,000)')+'</button></div>';
   bindStk(root);
+  root.querySelectorAll('[data-jr]').forEach(b=>b.onclick=()=>jReview(P,P.log[+b.dataset.jr],all,fx,renderPaper));
+  const prl=$('#ppRules');if(prl)prl.onclick=e=>{e.preventDefault();openRules();};
   if(P.hist.length>1)nGet('market_snap?select=sym,x,v&sym=in.(klci,spx)').then(ms=>{const box=$('#ppChart');if(!box)return;const d0=P.hist[0].d;
    const ser=[[tr('我的组合','My portfolio'),P.hist.map(h=>Math.round(h.v)),'var(--accent)']];let note='';
    ms.forEach(m=>{const at=d=>{let j=-1;m.x.forEach((z,i)=>{if(z<=d)j=i;});return j<0?null:m.v[j];},b=at(d0);if(!b)return;const vs=P.hist.map(h=>{const a=at(h.d);return a==null?null:Math.round(PAPER_START*a/b);});if(vs.some(z=>z==null))return;
@@ -2672,18 +2702,270 @@ function renderPaper(){const root=$('#paperRoot');if(!root)return;
   sel.onchange=upd;qty.oninput=upd;upd();
   $('#ppBuy').onclick=()=>{const y=sel.value,x=all[y],px=pxRM(x,fx),q=Math.max(1,Math.floor(+qty.value||1))*lotOf(y),v=px*q,f=feeOf(v);
    if(v+f>P.cash+1e-9){msg.textContent=tr('现金不够：需要 ','Not enough cash: need ')+rm2(v+f)+tr('，你有 ',', you have ')+rm2(P.cash)+'。';return;}
-   const p=P.pos[y]||{q:0,cost:0};p.cost=(p.cost*p.q+v+f)/(p.q+q);p.q+=q;P.pos[y]=p;P.cash-=v+f;P.log.push({d:dayStr(new Date()),y,name:x.name,side:'B',q,px,fee:f});P.t=Date.now();save();celebrate(tr('买入成功','Order filled'));renderPaper();};
+   const jt=($('#jTxt').value||'').trim(),je=($('#jExit').value||'').trim();if(jt.length<4){msg.textContent=tr('先在交易日记写下买入理由（至少一句）。','Write your reason in the trade journal first (at least a sentence).');$('#jTxt').focus();return;}
+   const rw=ruleWarn(y,x,v,P,all,fx);if(rw.length&&!confirm(tr('⚠️ 这笔交易违反你的守则：\n\n','⚠️ This trade breaks your rules:\n\n')+rw.join('\n')+tr('\n\n还是要买吗？','\n\nBuy anyway?')))return;
+   const p=P.pos[y]||{q:0,cost:0};p.cost=(p.cost*p.q+v+f)/(p.q+q);p.q+=q;P.pos[y]=p;P.cash-=v+f;P.log.push({d:dayStr(new Date()),ts:Date.now(),y,name:x.name,side:'B',q,px,fee:f,j:{why:$('#jWhy').value,txt:jt.slice(0,500),exit:je.slice(0,500)},rb:rw.length?1:0});P.t=Date.now();save();celebrate(tr('买入成功','Order filled'));renderPaper();};
   root.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const y=b.dataset.sell,p=P.pos[y],x=all[y],px=pxRM(x,fx);if(px==null)return;
    const lot=lotOf(y),max=p.q/lot,ans=prompt(tr('要卖多少'+(lot>1?'手':'股')+'？（最多 ','How many '+(lot>1?'lots':'shares')+' to sell? (max ')+max+')',String(max));const n=Math.floor(+ans||0);if(!n||n<1)return;const q=Math.min(n,max)*lot,v=px*q,f=feeOf(v);
    P.cash+=v-f;p.q-=q;if(p.q<=0)delete P.pos[y];P.log.push({d:dayStr(new Date()),y,name:x.name,side:'S',q,px,fee:f});P.t=Date.now();save();renderPaper();});
   $('#ppReset').onclick=()=>{if(!confirm(tr('确定要清空持股和记录，回到 RM10,000 吗？','Clear holdings and history and go back to RM10,000?')))return;S.paper=null;save();renderPaper();};
  }).catch(e=>{root.innerHTML='<p class="note">'+tr('暂时连不上股价资料：','Can’t reach the price data right now: ')+esc(e.message)+'</p>';});}
+// ===== Practice ("实战"): each lesson ends with a hands-on task on real data, a random calculation drill,
+// plus my investing rules, a trade journal with 4-week reviews, a crash replay on real prices and a Malaysia how-to guide.
+// All of it runs in the browser on data the app already has: no AI calls.
+const MIS={
+ inflation:['打开「复利计算」，每月 RM300、20 年、6%，先看结果，再勾选「扣除通胀 3%」。相差多少？写下你的发现。','Open the compound calculator: RM300 a month, 20 years, 6%. Then tick "minus 3% inflation". How big is the gap? Write it down.',['view:calc']],
+ compound:['在「复利计算」把年数从 10 年拉到 30 年，记下 10、20、30 年的金额。第二个 10 年和第三个 10 年各多赚多少？','In the compound calculator, slide from 10 to 30 years and note the amounts at 10, 20 and 30. How much does each extra decade add?',['view:calc']],
+ risk:['打开 VOO 和比特币的股票页，都选 5Y。各自最大的一次下跌大约多少 %？你睡得着哪一个？','Open VOO and Bitcoin, choose 5Y. Roughly how big was each one’s worst fall? Which could you sleep through?',['stk:VOO','stk:BTC-USD']],
+ diversify:['在股票列表里分别看 Top Glove（单一公司）和 FBM KLCI ETF（一篮子）的 5Y 走势。差别在哪里？','In the list, compare Top Glove (one company) with the FBM KLCI ETF (a basket) over 5Y. What is different?',['stk:7113.KL','stk:0820EA.KL']],
+ liquidity:['列出你现在所有的钱放在哪里（储蓄、定存、EPF、股票…），在旁边写「几天能拿到现金」。','List where all your money is (savings, FD, EPF, shares…) and write next to each how many days it takes to get cash.',[]],
+ horizon:['做一次「历史回放」：选 VOO，从最高点开始一路走。如果你的钱 1 年后就要用，结果会怎样？','Run the crash replay on VOO from the peak. If you needed the money in 1 year, how would it have gone?',['replay']],
+ allocation:['在「我的投资守则」里设定你的资产比例（股票／债券和定存／现金）。写下为什么是这个比例。','Set your asset mix in "My investing rules" (shares / bonds & FD / cash) and write why.',['rules']],
+ fd:['在银行 App 或网站找一个今天的 12 个月定存利率，和「复利计算」里的 2.5% 比较。扣掉通胀后还剩多少？','Find a real 12-month FD rate from a bank today and compare with 2.5% in the calculator. What is left after inflation?',['view:calc']],
+ stock:['打开 Maybank 的股票页：现价多少？1 手（100 股）要多少钱？过去 5 年涨跌多少？','Open Maybank: price now? Cost of 1 lot (100 shares)? Change over 5 years?',['stk:1155.KL']],
+ bond:['打开 BND（美国债券 ETF）和 VOO，都选 5Y。2022 年两个都跌了吗？跌幅差多少？','Open BND (US bond ETF) and VOO on 5Y. Did both fall in 2022? By how much each?',['stk:BND','stk:VOO']],
+ ut:['查你考虑的一个单位信托：销售费、年管理费各多少？用「费用侵蚀」题算 20 年会吃掉多少。','For a unit trust you are considering, find the sales charge and annual fee. Use the fee drill to see 20 years of cost.',['calc']],
+ etf:['打开「ETF 对比」，看 VOO、CSPX、VWRA 的费用、股息税和货币。如果你只能选一个，选哪个？为什么？','Open ETF compare: fees, dividend tax and currency for VOO, CSPX, VWRA. If you could pick only one, which and why?',['etfcmp']],
+ reit:['在股票列表找一只马来西亚 REIT，看它过去一年派息多少，算出股息率。和定存比呢？','Find a Malaysian REIT in the list, check last year’s payouts and work out the yield. How does it compare with FD?',['list']],
+ epf:['登录 KWSP i-Akaun，看你 Akaun Persaraan 的余额，对照你年龄的基本储蓄（Simpanan Asas）。你够资格用 i-Invest 吗？','Log in to KWSP i-Akaun, check your Akaun Persaraan against the Basic Savings for your age. Are you eligible for i-Invest?',['guide']],
+ gold:['打开 GLD（黄金 ETF）和 VOO 的 5Y 走势，哪个涨得多？黄金在股市大跌那段时间表现如何？','Open GLD (gold ETF) and VOO on 5Y. Which rose more? How did gold do while shares fell?',['stk:GLD','stk:VOO']],
+ crypto:['打开比特币的股票页选 5Y，找出最大的一次下跌。如果你投入 RM1,000，最低时剩多少？','Open Bitcoin on 5Y, find the worst fall. If you had put in RM1,000, what was left at the bottom?',['stk:BTC-USD']],
+ bullbear:['做一次「历史回放」，在每一步决定持有、卖出或加码，最后和「什么都不做」比较。','Do the crash replay: hold, sell or add at each step, then compare with doing nothing.',['replay']],
+ bluechip:['在股票列表的马来西亚部分挑 3 只你认得的大公司，打开看它们 5 年的走势和股息。','Pick 3 big Malaysian names you know from the list, and look at their 5-year chart and dividends.',['list']],
+ dividend:['打开 Maybank 的股票页，看过去一年派息合计多少，自己算一次股息率，再和页面显示的比对。','Open Maybank, add up last year’s dividends, work out the yield yourself and check it against the page.',['stk:1155.KL']],
+ marketcap:['做一题「随机计算」：用股价 × 股数算市值。然后想：市值大就一定安全吗？','Do the random drill: price × shares = market cap. Then ask: is big always safe?',['calc']],
+ pe:['做两题「随机计算」算市盈率。再想想：同样 P/E 15，一家增长快、一家在衰退，哪个更贵？','Do two random P/E drills. Then: same P/E 15, one growing and one shrinking — which is really dearer?',['calc']],
+ players:['在新闻里找一条大量买卖或基金进出的新闻，判断是散户还是机构在动。','Find a news item about big buying or fund flows and decide whether retail or institutions are moving.',['news']],
+ chase:['在股票列表按「涨幅」排，找一只最近大涨的。看它的 5Y 图：现在是高位还是低位？你会追吗？','Sort the list by gain, pick a recent jumper, look at 5Y: is it high or low now? Would you chase it?',['list']],
+ stuck:['在「我的投资守则」写下：跌多少你会重新检视（不是自动卖）。再在模拟交易里为一只持股写好卖出条件。','In "My investing rules" set the drop that makes you re-check (not auto-sell). Then write an exit condition for a paper holding.',['rules','paper']],
+ correction:['做一次「历史回放」，留意最低点出现前你有几次想卖。','Do the crash replay and count how often you wanted to sell before the bottom.',['replay']],
+ leek:['在新闻里找一条「保证高回报」或「名人推荐」类的内容，用本课的三个问题检查它。','Find a "guaranteed return" or celebrity tip in the news and test it with this lesson’s three questions.',['news']],
+ dca:['打开「定投回测」，用 VOO 每月 RM500 跑 5 年，再换成一次性投入比较。哪个好？为什么不一定？','Open the DCA backtest: VOO, RM500 a month for 5 years, then compare with a lump sum. Which won, and why it is not always so?',['dca:VOO']],
+ volatility:['打开 VOO、Top Glove、比特币，都选 1Y，比较每天涨跌的幅度。哪一个你看着会心慌？','Open VOO, Top Glove and Bitcoin on 1Y and compare daily swings. Which one makes you nervous?',['stk:VOO','stk:7113.KL','stk:BTC-USD']],
+ short:['做空的风险没有上限。用「随机计算」里的涨跌题：股价从 RM2 涨到 RM5，做空的人亏多少 %？','Short losses have no cap. If a share goes from RM2 to RM5, how much % does a short seller lose?',['calc']],
+ position:['在「我的投资守则」设定单一股票最多占多少 %。之后模拟交易超过时 App 会提醒你。','Set the max % per single stock in "My investing rules". Paper trading will warn you when you go over.',['rules']],
+ value:['在模拟交易里挑一只股票，买入前写下「我认为它值多少，为什么」，4 周后回顾。','Pick a stock in paper trading; before buying, write what you think it is worth and why. Review in 4 weeks.',['paper']],
+ ipo:['在新闻里找一则马来西亚 IPO 新闻，写下：公司做什么、募资用来做什么、你最担心什么。','Find a Malaysian IPO in the news and write: what the company does, what the money is for, what worries you most.',['news']],
+ pumpdump:['在股票列表找一只 1 年内大起大落的股票，看它的成交和新闻，判断是基本面还是炒作。','Find a stock that spiked and crashed within a year; check its news and decide: fundamentals or hype?',['list']],
+ fundamental:['照「调查一家公司 7 步」研究一家你熟悉的马来西亚公司，填进「我的调查笔记」。','Follow "Research a company in 7 steps" for a Malaysian company you know and fill in your research notes.',['view:research']],
+ statements:['到 Bursa 网站下载一家公司最新年报，找出营收、净利、负债三个数字，写进调查笔记。','Download a company’s latest annual report from Bursa, find revenue, profit and debt, and note them.',['view:research']],
+ moat:['挑 3 家你每天会用到的公司（电讯、便利店、银行），写下各自的护城河是什么、会不会被打破。','Pick 3 companies you use daily (telco, store, bank) and write their moat and how it could break.',['view:research']],
+ technical:['打开任一股票页的 1Y 图，找出最近一次「跌破后又回来」的位置。它能预测下一次吗？','Open any 1Y chart and find the last "broke down then came back". Would it have predicted the next move?',['list']],
+ macro:['看今天的新闻简报，找出一条关于利率、汇率或油价的消息，写下它可能影响哪些行业。','From today’s brief, pick one item on rates, the ringgit or oil and write which sectors it could affect.',['news']],
+ sentiment:['看本周回顾里的市场情绪，再对照你的自选股。大家恐慌时，你的守则让你做什么？','Read this week’s recap mood, then your watchlist. When people panic, what do your rules tell you to do?',['news','rules']],
+ scam:['打开证监会（SC）的投资警示名单（Investor Alert List），搜一个你听过的平台名字。','Open the SC Investor Alert List and search for a platform name you have heard of.',[]],
+ emergency:['做一题「随机计算」算应急基金。再算你自己的：每月必要开支 × 6 = ？现在有多少？','Do the emergency fund drill, then your own: monthly essentials × 6 = ? How much do you have now?',['calc']],
+ circle:['在「我的投资守则」写下 3 种你看得懂、会去研究的投资，和 3 种你暂时不碰的。','In "My investing rules" list 3 things you understand and will research, and 3 you will not touch for now.',['rules']],
+ fomo:['在模拟交易里，下一次想买时先写好理由和卖出条件。4 周后看看理由还成不成立。','Next time you want to buy in paper trading, write the reason and exit first. Check in 4 weeks if it still holds.',['paper']],
+ fees:['做一题「费用侵蚀」计算。再查你现在用的券商或基金，一年总共收你多少 %？','Do the fee-drag drill, then check your own broker or fund: how many % a year in total?',['calc']],
+ borrow:['做一题「借钱投资」计算：本钱 RM10,000、借 RM10,000，市场跌 30%，你的本钱剩多少？','Drill: RM10,000 own + RM10,000 borrowed, the market falls 30%. How much of your own money is left?',['calc']],
+ kline:['打开任一股票页，选 1M。找出一根上影线很长的日子，猜猜那天发生了什么，再去新闻里找答案。','Open any stock on 1M, find a day with a long upper wick, guess what happened, then check the news.',['list']],
+ pctchg:['做两题「随机计算」：先跌 x% 要涨多少才回本。记下跌 50% 要涨多少。','Do two drills: after a fall of x%, what rise gets you back? Note the answer for a 50% fall.',['calc']],
+ quote:['打开 Maybank 股票页，找出：现价、前一天涨跌 %、5 年变化。','Open Maybank and find: price, change vs previous day, 5-year change.',['stk:1155.KL']],
+ vol:['在新闻里找一条某股票「成交量大增」的消息，打开那只股票看当天价格怎么动。','Find news of a volume spike, open that stock and see how its price moved that day.',['news']],
+ ma:['做一题「随机计算」算 5 日均线。再打开一只股票的 3M 图，目测价格在均线上方还是下方。','Do the moving average drill, then open a 3M chart: is the price above or below its average?',['calc']],
+ timeframe:['打开同一只股票，依序切换 1M、1Y、5Y。同一只股票在不同周期看起来有什么不同？','Open one stock and switch 1M, 1Y, 5Y. How different does it look at each?',['stk:VOO']],
+ orderbook:['做一题「随机计算」算买 N 手要多少钱（含费用）。再到模拟交易真的下一张单。','Do the lot cost drill (with fees), then place a real paper order.',['calc','paper']],
+ tags:['打开你的券商 App，找出一个你不认识的符号或标记，查清楚它的意思，写下来。','Open your broker app, find a symbol or tag you do not know, look it up and note it.',[]],
+ budget:['做一题「随机计算」分 50/30/20。再用你自己的月薪算一次，看看你现在的储蓄比例。','Do the 50/30/20 drill, then use your own pay: what is your real savings rate now?',['calc']],
+ card:['做一题「随机计算」：信用卡欠款只还最低额，一个月利息多少？再查你自己的卡利率。','Drill: card balance with only the minimum paid — one month’s interest? Then check your own card’s rate.',['calc']],
+ insurance:['列出你现在有的保险（公司医药卡、自己买的、EPF 的保障），写下缺了什么。','List your current cover (company medical card, your own policies, EPF cover) and note what is missing.',[]],
+ buyrent:['用「复利计算」算：首付的钱如果拿去每月投资，20 年后多少？和房子的预期升值比一比。','Use the calculator: if the down payment were invested instead, what after 20 years? Compare with expected house growth.',['view:calc']],
+ prs:['做一题「随机计算」算 PRS 能省多少税。再看「马来西亚实操」里最新的减免上限和年限。','Do the PRS tax drill, then read the latest relief cap and years in the Malaysia guide.',['calc','guide']],
+ sspn:['看「马来西亚实操」里 SSPN 的减免规则，算一下你的家庭是否用得上。','Read the SSPN relief rules in the Malaysia guide and check whether your family could use it.',['guide']],
+ iinvest:['照「马来西亚实操」的 i-Invest 步骤，在 i-Akaun 里找到投资页面（先不用买），记下可以投的上限。','Follow the i-Invest steps in the Malaysia guide and find the investment page in i-Akaun (no need to buy). Note your limit.',['guide']],
+ shariah:['在 ETF 对比或股票列表找一只伊斯兰（Shariah）ETF，和普通 ETF 比较 5Y 表现和费用。','Find a Shariah ETF and compare its 5Y result and fees with a regular one.',['stk:0828EA.KL','stk:0820EA.KL']]
+};
+// ---- Random calculation drills: new numbers every time, with the worked answer
+const rnd=(a,b,st)=>{st=st||1;return Math.round((a+Math.random()*(b-a))/st)*st;};
+const f2=x=>(+x).toLocaleString('en-MY',{maximumFractionDigits:2,minimumFractionDigits:0});
+const DRILL={
+ inflation:()=>{const r=rnd(2,6,.5),i=rnd(2,5,.5),a=((1+r/100)/(1+i/100)-1)*100;return [tr('定存利息 '+r+'%，通胀 '+i+'%。实际（扣通胀后）回报约多少 %？','FD pays '+r+'%, inflation is '+i+'%. Roughly what is the real return in %?'),a,'%',tr('(1+'+r+'%) ÷ (1+'+i+'%) − 1 ≈ '+f2(a)+'%','(1+'+r+'%) ÷ (1+'+i+'%) − 1 ≈ '+f2(a)+'%'),.15];},
+ compound:()=>{const p=rnd(5,50,5)*1000,r=rnd(4,9),n=rnd(5,25,5),v=p*Math.pow(1+r/100,n);return [tr('一次投入 RM'+f2(p)+'，每年 '+r+'%，复利 '+n+' 年后有多少 RM？','RM'+f2(p)+' invested once at '+r+'% a year. How much after '+n+' years?'),v,'RM',f2(p)+' × (1+'+r+'%)^'+n+' = RM'+f2(v),.01];},
+ dividend:()=>{const px=rnd(2,12,.1),d=rnd(.1,.8,.01),y=d/px*100;return [tr('股价 RM'+f2(px)+'，一年派息每股 RM'+f2(d)+'。股息率多少 %？','Price RM'+f2(px)+', dividends RM'+f2(d)+' a share a year. Yield in %?'),y,'%','RM'+f2(d)+' ÷ RM'+f2(px)+' = '+f2(y)+'%',.02];},
+ reit:()=>DRILL.dividend(),
+ pe:()=>{const e=rnd(.1,1.5,.05),pe=rnd(8,30),px=+(e*pe).toFixed(2);return [tr('股价 RM'+f2(px)+'，每股盈利（EPS）RM'+f2(e)+'。市盈率（P/E）多少？','Price RM'+f2(px)+', EPS RM'+f2(e)+'. What is the P/E?'),px/e,'',tr('RM'+f2(px)+' ÷ RM'+f2(e)+' = '+f2(px/e)+' 倍：要 '+f2(px/e)+' 年的盈利才「赚回」股价','RM'+f2(px)+' ÷ RM'+f2(e)+' = '+f2(px/e)+'×: '+f2(px/e)+' years of profit to "earn back" the price'),.02];},
+ marketcap:()=>{const px=rnd(1,20,.1),sh=rnd(1,12,.5),v=px*sh;return [tr('股价 RM'+f2(px)+'，总股数 '+f2(sh)+' 亿股。市值多少亿令吉？','Price RM'+f2(px)+', '+f2(sh*100)+' million shares. Market cap in RM billion?'),isEN()?v/10:v,isEN()?'RM bn':tr('亿',''),isEN()?'RM'+f2(px)+' × '+f2(sh*100)+'m = RM'+f2(v/10)+'bn':'RM'+f2(px)+' × '+f2(sh)+' 亿 = '+f2(v)+' 亿令吉',.02];},
+ pctchg:()=>{if(Math.random()<.5){const a=rnd(1,10,.05),b=+(a*(1+rnd(-40,60)/100)).toFixed(2),c=(b/a-1)*100;return [tr('股价从 RM'+f2(a)+' 变成 RM'+f2(b)+'，涨跌多少 %？（跌就填负数）','The price went from RM'+f2(a)+' to RM'+f2(b)+'. Change in %? (negative if down)'),c,'%','('+f2(b)+' − '+f2(a)+') ÷ '+f2(a)+' = '+f2(c)+'%',.02];}
+  const x=rnd(10,70,5),u=(1/(1-x/100)-1)*100;return [tr('先跌 '+x+'%，要涨多少 % 才能回到原价？','After a '+x+'% fall, what % rise gets you back to the start?'),u,'%',tr('1 ÷ (1 − '+x+'%) − 1 = '+f2(u)+'%：跌得越深，回本越难','1 ÷ (1 − '+x+'%) − 1 = '+f2(u)+'%: the deeper the fall, the harder the climb back'),.02];},
+ correction:()=>{const a=rnd(2,10,.1),d=rnd(8,45),b=+(a*(1-d/100)).toFixed(2),c=(1-b/a)*100;return [tr('最高 RM'+f2(a)+'，现在 RM'+f2(b)+'。从高点跌了多少 %？10% 以上叫回调，20% 以上叫熊市。','Peak RM'+f2(a)+', now RM'+f2(b)+'. How far down from the peak in %? 10%+ is a correction, 20%+ a bear market.'),c,'%','1 − '+f2(b)+' ÷ '+f2(a)+' = '+f2(c)+'%',.02];},
+ short:()=>{const a=rnd(1,5,.1),b=+(a*(1+rnd(30,200)/100)).toFixed(2),c=(b/a-1)*100;return [tr('你在 RM'+f2(a)+' 做空，股价涨到 RM'+f2(b)+'。你亏了本金的多少 %？','You shorted at RM'+f2(a)+' and it rose to RM'+f2(b)+'. Loss as % of the starting price?'),c,'%','('+f2(b)+' − '+f2(a)+') ÷ '+f2(a)+' = '+f2(c)+'%'+tr('，而且还可以继续涨',', and it can keep rising'),.02];},
+ dca:()=>{const amt=rnd(2,10)*100,p=[rnd(1,3,.1),rnd(1,3,.1),rnd(1,3,.1)],u=p.reduce((s,x)=>s+amt/x,0),avg=amt*3/u;return [tr('连续 3 个月每月投 RM'+amt+'，价格分别是 RM'+p.map(f2).join('、RM')+'。平均每单位成本多少？','RM'+amt+' a month for 3 months at RM'+p.map(f2).join(', RM')+'. Average cost per unit?'),avg,'RM',tr('总投入 RM'+amt*3+' ÷ 总单位 '+f2(u)+' = RM'+f2(avg)+'（比三个价格的简单平均 RM'+f2((p[0]+p[1]+p[2])/3)+' 低）','RM'+amt*3+' ÷ '+f2(u)+' units = RM'+f2(avg)+' (below the simple average RM'+f2((p[0]+p[1]+p[2])/3)+')'),.01];},
+ fees:()=>{const p=rnd(1,5)*10000,r=rnd(5,8),f=rnd(.5,2,.25),n=rnd(10,30,5),a=p*Math.pow(1+r/100,n),b=p*Math.pow(1+(r-f)/100,n);return [tr('RM'+f2(p)+'，年回报 '+r+'%，'+n+' 年。每年费用 '+f+'% 会让你最后少拿多少 RM？','RM'+f2(p)+' at '+r+'% for '+n+' years. How much less do you end with if fees are '+f+'% a year?'),a-b,'RM',tr('无费用 RM'+f2(a)+' − 有费用 RM'+f2(b)+' = RM'+f2(a-b),'No fees RM'+f2(a)+' − with fees RM'+f2(b)+' = RM'+f2(a-b)),.01];},
+ ut:()=>DRILL.fees(),
+ position:()=>{const t=rnd(10,50)*1000,v=rnd(5,40)*100,pc=v/t*100;return [tr('组合总值 RM'+f2(t)+'，其中一只股票值 RM'+f2(v)+'。它占多少 %？','Portfolio RM'+f2(t)+', one stock RM'+f2(v)+'. What % is it?'),pc,'%','RM'+f2(v)+' ÷ RM'+f2(t)+' = '+f2(pc)+'%',.02];},
+ emergency:()=>{const e=rnd(15,50)*100,m=[3,6][rnd(0,1)];return [tr('每月必要开支 RM'+f2(e)+'，想存 '+m+' 个月的应急基金。目标多少 RM？','Essentials RM'+f2(e)+' a month, you want '+m+' months of emergency fund. Target in RM?'),e*m,'RM','RM'+f2(e)+' × '+m+' = RM'+f2(e*m),.001];},
+ borrow:()=>{const own=10000,b=rnd(5,20,5)*1000,d=rnd(10,40,5),left=(own+b)*(1-d/100)-b;return [tr('自己 RM'+f2(own)+'，再借 RM'+f2(b)+' 一起投资。市场跌 '+d+'%，还了借款后你还剩多少 RM？','RM'+f2(own)+' of your own plus RM'+f2(b)+' borrowed. The market falls '+d+'%. After repaying, what is left?'),left,'RM',tr('(RM'+f2(own+b)+' × '+(100-d)+'%) − 借款 RM'+f2(b)+' = RM'+f2(left)+'（亏了 '+f2((1-left/own)*100)+'%，不借只会亏 '+d+'%）','(RM'+f2(own+b)+' × '+(100-d)+'%) − RM'+f2(b)+' loan = RM'+f2(left)+' (down '+f2((1-left/own)*100)+'%; without the loan, only '+d+'%)'),.01];},
+ ma:()=>{const p=[0,0,0,0,0].map(()=>rnd(2,3,.01)),a=p.reduce((s,x)=>s+x,0)/5;return [tr('最近 5 天收盘价：RM'+p.map(f2).join('、')+'。5 日均线是多少？','Last 5 closes: RM'+p.map(f2).join(', ')+'. What is the 5-day moving average?'),a,'RM',tr('相加 ÷ 5 = RM'+f2(a),'Sum ÷ 5 = RM'+f2(a)),.005];},
+ orderbook:()=>{const px=rnd(.5,10,.05),l=rnd(1,10),v=px*100*l,fee=Math.max(8,v*.002);return [tr('股价 RM'+f2(px)+'，买 '+l+' 手（1 手 100 股），费用按 0.2%（最低 RM8）。总共要付多少 RM？','Price RM'+f2(px)+', buy '+l+' lots (100 shares each), fee 0.2% (min RM8). Total to pay?'),v+fee,'RM','RM'+f2(px)+' × '+l*100+' = RM'+f2(v)+' + '+tr('费用','fee')+' RM'+f2(fee)+' = RM'+f2(v+fee),.01];},
+ budget:()=>{const s=rnd(25,80)*100,k=['50','30','20'][rnd(0,2)];return [tr('月薪（扣 EPF 后）RM'+f2(s)+'。按 50/30/20，'+({50:'必需开支',30:'想要的东西',20:'储蓄和投资'}[k])+'（'+k+'%）可以用多少 RM？','Take-home RM'+f2(s)+'. Under 50/30/20, how much for '+({50:'needs',30:'wants',20:'saving and investing'}[k])+' ('+k+'%)?'),s*k/100,'RM','RM'+f2(s)+' × '+k+'% = RM'+f2(s*k/100),.001];},
+ card:()=>{const b=rnd(10,80)*100,r=[15,17,18][rnd(0,2)],i=b*r/100/12;return [tr('信用卡欠 RM'+f2(b)+'，年利率 '+r+'%。没还清的话，一个月利息大约多少 RM？','Card balance RM'+f2(b)+' at '+r+'% a year. Roughly one month of interest if not cleared?'),i,'RM','RM'+f2(b)+' × '+r+'% ÷ 12 = RM'+f2(i),.01];},
+ prs:()=>{const c=rnd(10,30)*100,t=[8,13,21,24][rnd(0,3)],rel=Math.min(c,3000);return [tr('你今年放了 RM'+f2(c)+' 到 PRS，你的最高税率是 '+t+'%。假设减免上限 RM3,000，大约省多少税（RM）？','You put RM'+f2(c)+' into PRS this year and your top tax rate is '+t+'%. With a RM3,000 relief cap, roughly how much tax do you save?'),rel*t/100,'RM',tr('可减免 RM'+f2(rel)+' × '+t+'% = RM'+f2(rel*t/100)+'（实际以 LHDN 规定为准）','Relief RM'+f2(rel)+' × '+t+'% = RM'+f2(rel*t/100)+' (check LHDN for the current rules)'),.01];},
+ fd:()=>{const p=rnd(5,50)*1000,r=rnd(2.5,4,.05),m=[3,6,12][rnd(0,2)],i=p*r/100*m/12;return [tr('定存 RM'+f2(p)+'，年利率 '+r+'%，存 '+m+' 个月，利息多少 RM？','FD RM'+f2(p)+' at '+r+'% a year for '+m+' months. Interest in RM?'),i,'RM','RM'+f2(p)+' × '+r+'% × '+m+'/12 = RM'+f2(i),.01];},
+ bond:()=>{const fv=rnd(1,10)*1000,c=rnd(3,6,.25);return [tr('面值 RM'+f2(fv)+' 的债券，票息 '+c+'%，每年利息多少 RM？','A RM'+f2(fv)+' bond with a '+c+'% coupon. Interest each year in RM?'),fv*c/100,'RM','RM'+f2(fv)+' × '+c+'% = RM'+f2(fv*c/100),.001];},
+ stuck:()=>{const c=rnd(1,8,.05),x=rnd(8,25);return [tr('买入价 RM'+f2(c)+'，你定的规则是跌 '+x+'% 就重新检视。那个价位是多少 RM？','Bought at RM'+f2(c)+'; your rule is to re-check after a '+x+'% fall. At what price?'),c*(1-x/100),'RM','RM'+f2(c)+' × (1 − '+x+'%) = RM'+f2(c*(1-x/100)),.005];},
+ allocation:()=>{const t=rnd(10,60)*1000,tg=[60,70,80][rnd(0,2)],now=rnd(tg+5,tg+15),sell=t*(now-tg)/100;return [tr('组合 RM'+f2(t)+'，目标股票 '+tg+'%，涨了之后股票占 '+now+'%。要卖掉多少 RM 股票才回到目标？','Portfolio RM'+f2(t)+', target '+tg+'% shares, now '+now+'% after a rise. How much in shares to sell to rebalance?'),sell,'RM','RM'+f2(t)+' × ('+now+'% − '+tg+'%) = RM'+f2(sell),.01];}
+};
+DRILL.volatility=DRILL.pctchg;DRILL.chase=DRILL.pctchg;DRILL.horizon=DRILL.compound;DRILL.etf=DRILL.fees;DRILL.iinvest=DRILL.fees;DRILL.value=DRILL.pe;DRILL.fundamental=DRILL.pe;
+DRILL.diversify=DRILL.position;DRILL.risk=DRILL.correction;DRILL.bullbear=DRILL.correction;DRILL.quote=DRILL.pctchg;DRILL.bluechip=DRILL.dividend;DRILL.sspn=DRILL.compound;DRILL.buyrent=DRILL.compound;DRILL.fomo=DRILL.pctchg;DRILL.crypto=DRILL.pctchg;DRILL.gold=DRILL.pctchg;DRILL.timeframe=DRILL.ma;
+function drillHTML(id){const g=DRILL[id];if(!g)return '';return '<div class="rdrill" data-dr="'+id+'"></div>';}
+function bindDrill(box){const id=box.dataset.dr,g=DRILL[id];if(!g)return;const q=g(),ans=q[1],u=q[2];
+ box.innerHTML='<h4>🎲 '+tr('随机计算题（每次数字都不同）','Random drill (new numbers every time)')+'</h4><p class="rq">'+esc(q[0])+'</p><div class="rrow">'+(u==='RM'?'<span>RM</span>':'')+'<input type="number" inputmode="decimal" step="any" class="rin" aria-label="'+tr('你的答案','Your answer')+'">'+(u&&u!=='RM'?'<span>'+esc(u)+'</span>':'')+'<button class="btn primary rchk">'+tr('对答案','Check')+'</button></div><p class="rres" aria-live="polite"></p><button class="pill rnew">🔄 '+tr('换一题','New numbers')+'</button>';
+ const inp=box.querySelector('.rin'),res=box.querySelector('.rres');
+ box.querySelector('.rchk').onclick=()=>{const v=parseFloat(String(inp.value).replace(/,/g,''));if(isNaN(v)){res.textContent=tr('先填一个数字。','Type a number first.');return;}
+  const ok=Math.abs(v-ans)<=Math.max(Math.abs(ans)*q[4],.011);const st=S.drills=S.drills||{};const s=st[id]=st[id]||{n:0,ok:0,t:0};s.n++;if(ok)s.ok++;s.t=Date.now();save();
+  res.innerHTML=(ok?'<b class="up">✓ '+tr('答对了','Correct')+'</b> ':'<b class="down">✗ '+tr('答案是 ','The answer is ')+(u==='RM'?'RM':'')+f2(ans)+(u&&u!=='RM'?' '+esc(u):'')+'</b> ')+'<br><small>'+esc(q[3])+'</small>';if(ok)celebrate(tr('答对了！','Correct!'));};
+ box.querySelector('.rnew').onclick=()=>bindDrill(box);}
+// ---- Mission slide inside the lesson
+const MIS_BTN={view:v=>({calc:['🧮',tr('复利计算','Compound calculator')],research:['🔍',tr('分析调查','Research')],portfolio:['🧺',tr('组合','Portfolios')]}[v]||['➡️',v]),
+ stk:y=>['📈',(STK&&STK[y]&&STK[y].name)||({'1155.KL':'Maybank','BTC-USD':'Bitcoin','7113.KL':'Top Glove','0820EA.KL':'FBM KLCI ETF','0828EA.KL':'Shariah ETF'}[y])||y],
+ dca:()=>['📆',tr('定投回测','DCA backtest')],etfcmp:()=>['⚖️',tr('ETF 对比','ETF compare')],list:()=>['📋',tr('股票列表','Stock list')],paper:()=>['💹',tr('模拟交易','Paper trading')],
+ rules:()=>['📜',tr('我的投资守则','My investing rules')],replay:()=>['⏪',tr('历史回放','Crash replay')],news:()=>['📰',tr('新闻','News')],guide:()=>['🇲🇾',tr('马来西亚实操','Malaysia how-to')],calc:()=>['🎲',tr('下面的随机题','The drill below')]};
+function misAct(a){const [k,arg]=a.split(':');return [k,arg];}
+function misHTML(id){const m=MIS[id];if(!m)return '';const ap=(S.applied||{})[id];
+ const btns=m[2].map(a=>{const [k,arg]=misAct(a);const b=(MIS_BTN[k]||(()=>['➡️',k]))(arg);if(k==='calc')return '';if(!isApp()&&['stk','dca','etfcmp','list','paper','news'].includes(k))return '';return '<button class="pill" data-ma="'+esc(a)+'">'+b[0]+' '+esc(b[1])+'</button>';}).join('');
+ return '<div class="mission"><h4>🎯 '+tr('实战任务','Hands-on task')+'</h4><p>'+esc(isEN()?m[1]:m[0])+'</p>'+(btns?'<div class="mbtns">'+btns+'</div>':'')+
+  '<label class="mnote"><span>'+tr('📝 我的发现（会保存）','📝 What I found (saved)')+'</span><textarea rows="3" data-mn="'+id+'" placeholder="'+tr('写下数字和你的想法…','Write the numbers and your thoughts…')+'">'+esc(ap&&ap.a||'')+'</textarea></label>'+
+  '<button class="btn '+(ap&&ap.done?'done':'primary')+'" data-mdone="'+id+'">'+(ap&&ap.done?'✅ '+tr('已完成实战（点一下取消）','Done (tap to undo)'):tr('我做完了 ✓','I did it ✓'))+'</button></div>';}
+function misGo(a){const [k,arg]=misAct(a);
+ const after=()=>{if(k==='view'){location.hash=arg;show(arg);toTop();}else if(k==='news'){location.hash='news';show('news');toTop();}else if(k==='paper'){location.hash='paper';show('paper');toTop();}
+  else if(k==='stk')openStock(arg);else if(k==='dca')openDca(arg);else if(k==='etfcmp')openEtfCmp();else if(k==='list')openStockList();else if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();};
+ if(['view','news','paper'].includes(k)){closeCard();setTimeout(after,50);}else after();}
+function bindMission(root,id){root.querySelectorAll('[data-ma]').forEach(b=>b.onclick=()=>misGo(b.dataset.ma));
+ const ta=root.querySelector('[data-mn]');if(ta)ta.oninput=()=>{const A=S.applied=S.applied||{};const x=A[id]=A[id]||{};x.a=ta.value.slice(0,2000);x.t=Date.now();save();};
+ const d=root.querySelector('[data-mdone]');if(d)d.onclick=()=>{const A=S.applied=S.applied||{};const x=A[id]=A[id]||{};x.done=!x.done;x.t=Date.now();save();
+  d.className='btn '+(x.done?'done':'primary');d.textContent=x.done?'✅ '+tr('已完成实战（点一下取消）','Done (tap to undo)'):tr('我做完了 ✓','I did it ✓');if(x.done)celebrate(tr('实战完成！','Task done!'));if(typeof renderUnits==='function')renderUnits();};
+ root.querySelectorAll('.rdrill').forEach(bindDrill);}
+const appliedN=()=>C.filter(c=>((S.applied||{})[c[0]]||{}).done).length;
+// ---- My investing rules
+const RULE_NO=[['crypto',['加密货币','Crypto']],['penny',['仙股（低于 RM0.50）','Penny stocks (under RM0.50)']],['tips',['群组／网红的「内幕消息」','Tips from chat groups / influencers']],['borrow',['借钱投资','Borrowing to invest']],['short',['做空和期货','Shorting and futures']],['ipo',['刚上市就抢购的 IPO','Day-one IPO rush']]];
+function rulesOf(){return Object.assign({monthly:300,eq:70,bd:20,cash:10,maxOne:10,em:6,review:20,years:10,yes:'',no:{crypto:1,tips:1,borrow:1},t:0},S.rules||{});}
+function rulesText(r){return [tr('每月投资 RM'+r.monthly+'，至少坚持 '+r.years+' 年。','Invest RM'+r.monthly+' a month for at least '+r.years+' years.'),tr('资产比例：股票／ETF '+r.eq+'% · 债券和定存 '+r.bd+'% · 现金 '+r.cash+'%。','Mix: shares/ETFs '+r.eq+'% · bonds & FD '+r.bd+'% · cash '+r.cash+'%.'),tr('单一股票最多占组合 '+r.maxOne+'%。','No single stock above '+r.maxOne+'% of the portfolio.'),tr('先存够 '+r.em+' 个月应急基金才投资。','Keep '+r.em+' months of emergency fund before investing.'),tr('任何持股跌 '+r.review+'% 时，重新检视买入理由（不是自动卖）。','If any holding falls '+r.review+'%, re-check the reason I bought it (not an automatic sell).')].concat(RULE_NO.filter(x=>r.no[x[0]]).length?[tr('我不碰：','I do not touch: ')+RULE_NO.filter(x=>r.no[x[0]]).map(x=>L2(x[1])).join('、')]:[]).concat(r.yes?[tr('我看得懂、会研究的：','What I understand and will research: ')+r.yes]:[]);}
+function openRules(fromHist){const v=artEl(),r=rulesOf();
+ const num=(k,l,min,max,st)=>'<label class="obrow"><span>'+l+'</span><input type="number" data-r="'+k+'" min="'+min+'" max="'+max+'" step="'+(st||1)+'" value="'+r[k]+'"></label>';
+ const html='<h1>📜 '+tr('我的投资守则','My investing rules')+'</h1><p class="aven">'+tr('写下来，冲动的时候才有东西提醒你。模拟交易会按这里的规则提醒你。','Write them down so something reminds you when you feel the urge. Paper trading will warn you based on these.')+'</p>'+
+  '<div class="avbox">'+num('monthly',tr('每月投资（RM）','Monthly amount (RM)'),0,100000,50)+num('years',tr('至少坚持（年）','Stay invested at least (years)'),1,50)+
+  '<small class="note">'+tr('资产比例（加起来 100%）','Asset mix (adds up to 100%)')+'</small>'+num('eq',tr('股票／ETF %','Shares / ETFs %'),0,100)+num('bd',tr('债券和定存 %','Bonds & FD %'),0,100)+num('cash',tr('现金 %','Cash %'),0,100)+'<p class="note" id="rSum"></p>'+
+  num('maxOne',tr('单一股票最多占 %','Max % in one stock'),1,100)+num('em',tr('应急基金（个月开支）','Emergency fund (months)'),0,24)+num('review',tr('跌多少 % 就重新检视','Re-check after a fall of %'),5,80)+
+  '<small class="note">'+tr('我不碰：','I do not touch:')+'</small>'+RULE_NO.map(x=>'<label class="chk"><input type="checkbox" data-no="'+x[0]+'"'+(r.no[x[0]]?' checked':'')+'> '+L2(x[1])+'</label>').join('')+
+  '<label class="mnote"><span>'+tr('我看得懂、会研究的投资','What I understand and will research')+'</span><textarea rows="2" data-r="yes" placeholder="'+tr('例如：马来西亚银行股、全球 ETF','e.g. Malaysian banks, global ETFs')+'">'+esc(r.yes)+'</textarea></label>'+
+  '<button class="btn primary" id="rSave">'+tr('保存守则','Save my rules')+'</button></div><div class="avbox" id="rView"></div>'+
+  '<p class="note">'+tr('仅供学习，不是投资建议。','For learning only, not investment advice.')+'</p>';
+ artShow(v,{rules:1},fromHist,html,'📜 '+tr('守则','Rules'));
+ const sum=()=>{const s=['eq','bd','cash'].reduce((a,k)=>a+(+v.querySelector('[data-r="'+k+'"]').value||0),0);$('#rSum').innerHTML=s===100?'✓ 100%':'<b class="down">'+tr('现在加起来是 '+s+'%','Adds up to '+s+'% now')+'</b>';};
+ const view=()=>{const x=rulesOf();$('#rView').innerHTML=S.rules?'<h3>'+tr('我的守则','My rules')+'</h3><ol>'+rulesText(x).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'<p class="note">'+tr('还没保存。','Not saved yet.')+'</p>';};
+ v.querySelectorAll('[data-r="eq"],[data-r="bd"],[data-r="cash"]').forEach(i=>i.oninput=sum);sum();view();
+ $('#rSave').onclick=()=>{const x=rulesOf();v.querySelectorAll('[data-r]').forEach(i=>{x[i.dataset.r]=i.dataset.r==='yes'?i.value.slice(0,300):Math.max(0,+i.value||0);});x.no={};v.querySelectorAll('[data-no]').forEach(i=>{if(i.checked)x.no[i.dataset.no]=1;});x.t=Date.now();S.rules=x;save();view();celebrate(tr('守则已保存','Rules saved'));};}
+// check a paper buy against my rules; returns a list of warnings
+function ruleWarn(y,x,addRM,P,all,fx){const r=S.rules;if(!r)return [];const w=[],tot=paperValue(P,all,fx),pos=P.pos[y],have=pos?pos.q*pxRM(x,fx):0,pct=(have+addRM)/Math.max(tot,1)*100;
+ if(pct>r.maxOne)w.push(tr('买了之后这只股票占组合 '+pct.toFixed(0)+'%，超过你的上限 '+r.maxOne+'%。','After this, it would be '+pct.toFixed(0)+'% of your portfolio, above your '+r.maxOne+'% limit.'));
+ if(r.no&&r.no.crypto&&(stkMk(x)==='crypto'||/-USD$/.test(y)))w.push(tr('你的守则写着不碰加密货币。','Your rules say no crypto.'));
+ if(r.no&&r.no.penny&&+x.v[x.v.length-1]<.5&&!/-USD$/.test(y))w.push(tr('这是仙股（低于 RM0.50），你的守则写着不碰。','This is a penny stock (under RM0.50); your rules say no.'));
+ return w;}
+// ---- Trade journal: every paper buy needs a reason; after 4 weeks it asks you to review
+const J_WHY=[['biz',['看好公司的生意','I like the business']],['div',['想收股息','For dividends']],['cheap',['觉得价格便宜','Looks cheap']],['etf',['长期定投指数','Long-term index investing']],['news',['看到新闻','Saw it in the news']],['tip',['别人推荐','Someone recommended it']],['fomo',['怕错过','Fear of missing out']]];
+function jForm(){return '<details class="jform" open><summary><b>📓 '+tr('交易日记（买入前先写）','Trade journal (write before buying)')+'</b></summary><label>'+tr('主要原因','Main reason')+'<select id="jWhy">'+J_WHY.map(x=>'<option value="'+x[0]+'">'+L2(x[1])+'</option>').join('')+'</select></label>'+
+ '<label class="mnote"><span>'+tr('具体理由（至少一句）','Your reason (at least a sentence)')+'</span><textarea id="jTxt" rows="2" placeholder="'+tr('例如：每年派息稳定，P/E 比同业低','e.g. steady dividends, lower P/E than peers')+'"></textarea></label>'+
+ '<label class="mnote"><span>'+tr('什么情况下会卖／重新检视','When would you sell or re-check?')+'</span><textarea id="jExit" rows="2" placeholder="'+tr('例如：连续两年盈利下跌；或跌 20% 时重看','e.g. two years of falling profit; or re-check at −20%')+'"></textarea></label></details>';}
+function jDue(P){const now=Date.now();return (P&&P.log||[]).filter(l=>l.side==='B'&&l.j&&!l.rv&&l.ts&&now-l.ts>=28*864e5);}
+function jReview(P,l,all,fx,done){const x=all[l.y],px=x?pxRM(x,fx):null,chg=px!=null&&l.px?(px/l.px-1):null;
+ const dlg=document.createElement('div');dlg.className='artview jrv';dlg.innerHTML='<div class="avbar"><button class="avback">← '+tr('返回','Back')+'</button><span class="avmeta">📓 '+tr('4 周回顾','4-week review')+'</span></div><div class="avscroll"><div class="avbody">'+
+  '<h1>'+esc(l.name)+'</h1><p class="aven">'+esc(l.d)+' '+tr('买入','bought')+' @ '+rm2(l.px)+(chg!=null?' · '+tr('现在 ','now ')+rm2(px)+' <span class="'+(chg>=0?'up':'down')+'">'+pctS(chg)+'</span>':'')+'</p>'+
+  '<div class="avbox"><p><b>'+tr('当时的原因：','Your reason then: ')+'</b>'+esc(L2((J_WHY.find(w=>w[0]===l.j.why)||[0,['','']])[1]))+' — '+esc(l.j.txt)+'</p><p><b>'+tr('卖出条件：','Exit condition: ')+'</b>'+esc(l.j.exit||'—')+'</p></div>'+
+  '<div class="avbox"><b>'+tr('理由还成立吗？','Does the reason still hold?')+'</b><div class="seg wrapseg">'+[['y',tr('成立','Yes')],['p',tr('部分','Partly')],['n',tr('不成立','No')]].map(o=>'<button data-ok="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+
+  '<label class="mnote"><span>'+tr('学到了什么？下次会怎么做？','What did you learn? What will you do next time?')+'</span><textarea id="jLearn" rows="3"></textarea></label><button class="btn primary" id="jSave">'+tr('保存回顾','Save review')+'</button></div>'+
+  '<p class="note">'+tr('价格涨跌不代表决定对错：好的决定也会遇到坏运气。重点是理由。','Price moves do not prove a decision right or wrong; good decisions meet bad luck too. Focus on the reason.')+'</p></div></div>';
+ document.body.appendChild(dlg);let ok='';const close=()=>dlg.remove();dlg.querySelector('.avback').onclick=close;
+ dlg.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{ok=b.dataset.ok;dlg.querySelectorAll('[data-ok]').forEach(z=>z.setAttribute('aria-pressed',z===b));});
+ dlg.querySelector('#jSave').onclick=()=>{if(!ok){alert(tr('先选一个：成立／部分／不成立','Pick one first: yes / partly / no'));return;}l.rv={ok,txt:dlg.querySelector('#jLearn').value.slice(0,1000),d:dayStr(new Date()),chg};P.t=Date.now();save();close();celebrate(tr('回顾完成','Review saved'));if(done)done();};}
+// ---- Crash replay on real weekly prices: start at the peak before the biggest fall, decide every 4 weeks
+const RP_ASSETS=['VOO','QQQ','0820EA.KL','1155.KL','BTC-USD','7113.KL'];
+function openReplay(fromHist,y){const v=artEl();y=y||'VOO';
+ const pick='<div class="seg wrapseg">'+RP_ASSETS.map(a=>'<button data-ra="'+a+'"'+(a===y?' aria-pressed="true"':'')+'>'+esc({'0820EA.KL':'KLCI ETF','1155.KL':'Maybank','BTC-USD':'Bitcoin','7113.KL':'Top Glove'}[a]||a)+'</button>').join('')+'</div>';
+ artShow(v,{replay:y},fromHist,'<h1>⏪ '+tr('历史回放：真实的大跌','Crash replay: a real fall')+'</h1><p class="aven">'+tr('用真实的每周价格，从最高点开始。你有 RM10,000 已经投进去，另外 RM3,000 现金。每 4 周做一次决定。','Real weekly prices, starting at the peak. You have RM10,000 invested and RM3,000 in cash. Decide every 4 weeks.')+'</p>'+pick+'<div id="rpBox"><p class="note">'+tr('载入真实价格…','Loading real prices…')+'</p></div>','⏪ '+tr('回放','Replay'));
+ v.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>openReplay(true,b.dataset.ra));
+ if(!isApp()){$('#rpBox').innerHTML='<p class="note">'+tr('只在 App 版提供（需要登录载入真实价格）。','App version only (needs sign-in for real prices).')+'</p>';return;}
+ getHist(y).then(h=>{const box=$('#rpBox');if(!box)return;if(!h||!h.v||h.v.length<60){box.innerHTML='<p class="note">'+tr('这只的历史价格还没准备好，换一只试试。','History not ready for this one yet; try another.')+'</p>';return;}
+  // biggest peak-to-trough fall
+  let pk=0,best=[0,0,0];for(let i=1;i<h.v.length;i++){if(h.v[i]>h.v[pk])pk=i;const dd=1-h.v[i]/h.v[pk];if(dd>best[2])best=[pk,i,dd];}
+  const p0=best[0],tr0=best[1],end=Math.min(h.v.length-1,tr0+52);
+  const st={i:p0,u:10000/h.v[p0],cash:3000,log:[],sold:false};
+  const val=i=>st.u*h.v[i]+st.cash;
+  const draw=()=>{const i=st.i,done=i>=end,ch=h.v.slice(p0,i+1).map(z=>Math.round(z/h.v[p0]*10000)),xs=h.x.slice(p0,i+1).map(d=>d.slice(2,7));
+   let html='<div class="kpis"><div class="kpi"><small>'+tr('日期','Date')+'</small><b>'+esc(h.x[i])+'</b></div><div class="kpi"><small>'+tr('从高点','From the peak')+'</small><b class="'+(h.v[i]>=h.v[p0]?'up':'down')+'">'+pctS(h.v[i]/h.v[p0]-1)+'</b></div><div class="kpi"><small>'+tr('你的总值','Your total')+'</small><b>'+rm2(val(i))+'</b></div><div class="kpi"><small>'+tr('现金','Cash')+'</small><b>'+rm2(st.cash)+'</b></div></div>'+
+    '<div class="cbox">'+chartSVG({k:'line',x:xs,s:[[tr('RM10,000 不动的话','RM10,000 left alone'),ch,'var(--b-base)']],u:'RM'})+'</div>';
+   if(!done)html+='<div class="avbox"><b>'+tr('现在你会怎么做？','What do you do now?')+'</b><div class="seg wrapseg"><button data-rd="hold">🧘 '+tr('持有不动','Hold')+'</button>'+(st.cash>=1000?'<button data-rd="add">➕ '+tr('加码 RM1,000','Add RM1,000')+'</button>':'')+(st.u>0?'<button data-rd="sell">🏃 '+tr('全部卖出','Sell everything')+'</button>':'<button data-rd="back">↩️ '+tr('用现金全部买回','Buy back with all cash')+'</button>')+'</div></div>';
+   else{const fin=val(end),hold=10000/h.v[p0]*h.v[end]+3000,low=10000/h.v[p0]*h.v[tr0]+3000;
+    S.replay=S.replay||{};S.replay[y]={t:Date.now(),me:Math.round(fin),hold:Math.round(hold)};save();
+    html+='<div class="avbox"><h3>'+tr('结局','The result')+'</h3><p>'+tr('你的总值：','Your total: ')+'<b>'+rm2(fin)+'</b></p><p>'+tr('什么都不做：','Doing nothing: ')+'<b>'+rm2(hold)+'</b></p><p>'+tr('在最低点（','Selling at the bottom (')+esc(h.x[tr0])+tr('）全部卖掉：',', the worst week): ')+'<b>'+rm2(low)+'</b></p><p>'+(fin>=hold?tr('你比「不动」做得更好或一样。是因为加码，还是运气？','You did as well as or better than doing nothing. Was it adding, or luck?'):tr('你比「不动」少了 '+rm2(hold-fin)+'。大多数人在大跌时卖出，然后错过了反弹。','You ended '+rm2(hold-fin)+' behind doing nothing. Most people sell in a crash and miss the rebound.'))+'</p><p class="note">'+tr('这段最大跌幅：','Biggest fall in this period: ')+(best[2]*100).toFixed(0)+'%（'+esc(h.x[p0])+' → '+esc(h.x[tr0])+'）。'+tr('过去的走势不代表未来。','Past moves do not predict the future.')+'</p><button class="btn primary" id="rpAgain">'+tr('再玩一次','Play again')+'</button></div>';}
+   if(st.log.length)html+='<details class="panel"><summary>'+tr('我的决定','My decisions')+' ('+st.log.length+')</summary><ul class="notes-l">'+st.log.map(l=>'<li><small>'+esc(l[0])+'</small> '+esc(l[1])+'</li>').join('')+'</ul></details>';
+   box.innerHTML=html;
+   box.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const a=b.dataset.rd,px=h.v[st.i];
+    if(a==='add'){st.u+=1000/px;st.cash-=1000;st.log.push([h.x[st.i],tr('加码 RM1,000','Added RM1,000')]);}
+    else if(a==='sell'){st.cash+=st.u*px;st.u=0;st.log.push([h.x[st.i],tr('全部卖出','Sold everything')]);}
+    else if(a==='back'){st.u=st.cash/px;st.cash=0;st.log.push([h.x[st.i],tr('全部买回','Bought back in')]);}
+    else st.log.push([h.x[st.i],tr('持有','Held')]);
+    st.i=Math.min(end,st.i+4);draw();});
+   const ag=$('#rpAgain');if(ag)ag.onclick=()=>openReplay(true,y);};
+  draw();});}
+// ---- Malaysia how-to guide (facts checked December 2026; each one says where to confirm)
+const GUIDE_CHECKED='2026-12';
+const GUIDE=[
+ ['🪪',['开户：CDS 户口 + 交易户口','Accounts: CDS + trading account'],[
+  ['在马股买股票需要两个户口：CDS 户口（放你的股票）和券商的交易户口（用来下单）。','To buy Malaysian shares you need two accounts: a CDS account (holds your shares) and a broker trading account (places orders).'],
+  ['可以在 Bursa Anywhere App 或券商 App 在线开户。CDS 开户费通常约 RM10，以券商为准。','You can open online through the Bursa Anywhere app or a broker app. The CDS fee is usually about RM10; check with the broker.'],
+  ['选券商时比较：每笔佣金和最低收费、能不能买美股／港股、外汇换算费、是否收平台月费。','Compare brokers on: commission and minimum per trade, access to US/HK shares, FX conversion fee, any platform fee.']],
+  ['Bursa Malaysia · 各券商官网','Bursa Malaysia · broker websites']],
+ ['🧾',['买卖马股的费用','Costs of trading Malaysian shares'],[
+  ['券商佣金：各家不同，常见有最低收费（例如每笔 RM7–RM9 左右，以券商为准）。','Broker commission: varies; many have a minimum per trade (around RM7–9, check your broker).'],
+  ['清算费：成交额的 0.03%，每笔上限 RM1,000。','Clearing fee: 0.03% of the trade value, capped at RM1,000 per contract.'],
+  ['印花税：每 RM1,000 约 RM1（0.1%），每笔上限 RM1,000。这个税率和上限由政府定期调整，下单前看券商的收费表。','Stamp duty: about RM1 per RM1,000 (0.1%), capped at RM1,000 per contract. The government reviews the rate and cap; check your broker’s fee table.'],
+  ['一手 = 100 股。股价 RM2 的股票，最少要 RM200 加费用。','One lot = 100 shares. A RM2 stock needs at least RM200 plus fees.']],
+  ['Rakuten Trade、moomoo MY 收费表；PwC Malaysian Tax Booklet（印花税）','Rakuten Trade and moomoo MY fee pages; PwC Malaysian Tax Booklet (stamp duty)']],
+ ['💰',['税：股息和资本利得','Tax: dividends and gains'],[
+  ['马来西亚上市公司的股息：一年超过 RM100,000 的部分要缴 2% 股息税（2025 年起）；大多数人在这个门槛以下。','Malaysian company dividends: a 2% tax on dividend income above RM100,000 a year (from 2025); most people are below this.'],
+  ['个人买卖上市股票的利润：目前不用缴资本利得税（2024 年起的资本利得税针对公司出售非上市股票）。','Profits from selling listed shares: individuals currently pay no capital gains tax (the 2024 CGT covers companies selling unlisted shares).'],
+  ['直接买美股或美国注册的 ETF（例如 VOO）：美国会先扣 30% 股息预扣税，因为马来西亚和美国没有税务协定；填 W-8BEN 也不会降到 15%。','US shares or US-listed ETFs (e.g. VOO): the US withholds 30% of dividends, because Malaysia has no tax treaty with the US; a W-8BEN does not lower it to 15%.'],
+  ['爱尔兰注册的 ETF（例如 CSPX、VWRA）：基金层面通常只被扣 15%，而且一般不涉及美国遗产税。看「ETF 对比」。','Ireland-domiciled ETFs (e.g. CSPX, VWRA): usually only 15% withheld inside the fund, and generally outside US estate tax. See ETF compare.']],
+  ['LHDN；KPMG / EY Budget 2025 分析；IRS W-8BEN 说明','LHDN; KPMG / EY Budget 2025 notes; IRS W-8BEN instructions']],
+ ['🧓',['税务减免：PRS 和 SSPN','Tax relief: PRS and SSPN'],[
+  ['PRS（私人退休计划）：每年最多 RM3,000 的个人所得税减免，已延长到 2030 课税年。','PRS: up to RM3,000 of income tax relief a year, extended to year of assessment 2030.'],
+  ['SSPN：每年净存款（存入减提款）最多 RM8,000 的减免，目前到 2027 课税年；提款会减少可申报的金额。','SSPN: relief on up to RM8,000 a year of net savings (deposits minus withdrawals), currently until YA 2027; withdrawals reduce the claim.'],
+  ['减免是从「应课税收入」扣掉，不是直接扣税：省下的钱 = 减免额 × 你的最高税率。','Relief comes off taxable income, not off the tax: the saving = relief × your top tax rate.']],
+  ['Budget 2025 / 2027 资料（Malay Mail、RinggitPlus）；以 LHDN 公布为准','Budget 2025 / 2027 coverage (Malay Mail, RinggitPlus); LHDN is the final word']],
+ ['🧺',['EPF i-Invest','EPF i-Invest'],[
+  ['55 岁以下：只有 Akaun Persaraan 超过你年龄的「基本储蓄」时才能用，最多投超过部分的 30%，每次最少 RM1,000。','Under 55: only if your Akaun Persaraan is above the Basic Savings for your age; up to 30% of the excess, RM1,000 minimum.'],
+  ['步骤：登录 i-Akaun → 投资（Investment）→ 交易 → 买入 → 选基金公司和基金 → 输入金额 → 确认。','Steps: log in to i-Akaun → Investment → Transactions → Buy → choose manager and fund → amount → confirm.'],
+  ['线上 i-Invest 的销售费上限比找代理低很多（资料显示约 0.5% 对 3%）。基本储蓄的标准会调整，买之前先看 KWSP 官网。','Online i-Invest sales charges are capped far lower than through agents (about 0.5% vs 3% in published guides). Basic Savings levels change; check KWSP first.']],
+  ['KWSP i-Invest 页面；基金公司 FAQ','KWSP i-Invest page; fund manager FAQs']],
+ ['🛒',['第一次买 ETF 的检查清单','Checklist before your first ETF'],[
+  ['应急基金存够了吗？信用卡和高息债还清了吗？','Is your emergency fund in place? Are cards and high-interest debts cleared?'],
+  ['写好「我的投资守则」：每月多少、比例多少、跌多少要重看。','Write "My investing rules": how much a month, what mix, when to re-check.'],
+  ['选 ETF 看四件事：追踪什么指数、年费、注册地（影响股息税）、交易货币。','Check four things in an ETF: index tracked, annual fee, domicile (dividend tax), trading currency.'],
+  ['先在「模拟交易」练一个月，写交易日记，再用真钱小额开始。','Practise for a month in paper trading with the journal, then start small with real money.']],
+  ['本 App 课程','This app’s lessons']]
+];
+function openGuide(fromHist){const v=artEl();const D=S.guide||{};
+ const html='<h1>🇲🇾 '+tr('马来西亚实操指南','Malaysia how-to guide')+'</h1><p class="aven">'+tr('资料查证于 ','Checked ')+GUIDE_CHECKED+tr('。税务和收费会变，做决定前以官方和券商公布为准。',' . Taxes and fees change; confirm with official sources and your broker before acting.')+'</p>'+
+  GUIDE.map((g,i)=>'<details class="avbox gsec"'+(i?'':' open')+'><summary><b>'+g[0]+' '+esc(L2(g[1]))+'</b>'+(D[i]?' <span class="up">✓</span>':'')+'</summary><ul>'+g[2].map(p=>'<li>'+esc(L2(p))+'</li>').join('')+'</ul><p class="src">'+tr('资料：','Sources: ')+esc(L2(g[3]))+'</p><label class="chk"><input type="checkbox" data-gd="'+i+'"'+(D[i]?' checked':'')+'> '+tr('我看懂了／做到了','I understand / have done this')+'</label></details>').join('')+
+  '<p class="note">'+tr('仅供学习，不是投资或税务建议。','For learning only, not investment or tax advice.')+'</p>';
+ artShow(v,{guide:1},fromHist,html,'🇲🇾 '+tr('实操','How-to'));
+ v.querySelectorAll('[data-gd]').forEach(c=>c.onchange=()=>{S.guide=S.guide||{};if(c.checked)S.guide[c.dataset.gd]=Date.now();else delete S.guide[c.dataset.gd];save();});}
+// ---- Practice hub card (Learn page and Me page)
+function practiceHub(){const due=jDue(S.paper).length,ap=appliedN();
+ return '<div class="phub"><h3>🛠️ '+tr('实战练习','Practice')+'</h3><p class="note">'+tr('已完成实战任务 ','Hands-on tasks done ')+ap+' / '+C.length+'</p><div class="pgrid">'+
+  '<button class="tile" data-ph="rules"><span>📜</span><b>'+tr('我的投资守则','My investing rules')+'</b><small>'+(S.rules?tr('已写好，点开修改','Saved; tap to edit'):tr('还没写','Not written yet'))+'</small></button>'+
+  '<button class="tile" data-ph="replay"><span>⏪</span><b>'+tr('历史回放','Crash replay')+'</b><small>'+tr('真实大跌里做决定','Decide inside a real fall')+'</small></button>'+
+  '<button class="tile" data-ph="journal"><span>📓</span><b>'+tr('交易日记','Trade journal')+'</b><small>'+(due?tr(due+' 笔等你回顾',due+' to review'):tr('模拟交易时写','Written when paper trading'))+'</small></button>'+
+  '<button class="tile" data-ph="guide"><span>🇲🇾</span><b>'+tr('马来西亚实操','Malaysia how-to')+'</b><small>'+tr('开户、费用、税、EPF','Accounts, fees, tax, EPF')+'</small></button></div></div>';}
+function bindHub(root){root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const k=b.dataset.ph;if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();else{location.hash='paper';show('paper');toTop();}});}
+
 // ===== Learn: unit cards -> lesson list (replaces the concept map view)
 function unitStats(b){const cs=inBranch(b),k=cs.filter(c=>S.known[c[0]]).length,p=cs.filter(c=>!S.known[c[0]]&&stateOf(c[0])!=='unseen').length,m=cs.filter(c=>isMarked(c[0])).length;return {n:cs.length,k,p,m};}
 function renderUnits(){const el=$('#units');if(!el)return;const tot=C.length,kn=C.filter(c=>S.known[c[0]]).length;
  el.innerHTML='<div class="uhead"><h2>📚 '+tr('课程','Lessons')+'</h2><span>'+tr('已懂 ','Understood ')+kn+' / '+tot+'</span></div><div class="ugrid">'+ORDER.map(b=>{const st=unitStats(b),pc=st.n?Math.round(st.k/st.n*100):0;
-  return '<button class="unit b-'+b+'" data-unit="'+b+'"><span class="uico">'+BR[b].ico+'</span><b>'+esc(brN(b))+'</b><small>'+esc(brW(b))+'</small><span class="ubar"><i style="width:'+pc+'%"></i></span><span class="umeta">'+st.k+' / '+st.n+(st.p?' · ◐ '+st.p:'')+(st.m?' · ⭐ '+st.m:'')+'</span></button>';}).join('')+'</div>';
- el.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openUnit(b.dataset.unit));
+  return '<button class="unit b-'+b+'" data-unit="'+b+'"><span class="uico">'+BR[b].ico+'</span><b>'+esc(brN(b))+'</b><small>'+esc(brW(b))+'</small><span class="ubar"><i style="width:'+pc+'%"></i></span><span class="umeta">'+st.k+' / '+st.n+(st.p?' · ◐ '+st.p:'')+(st.m?' · ⭐ '+st.m:'')+'</span></button>';}).join('')+'</div>'+practiceHub();
+ el.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openUnit(b.dataset.unit));bindHub(el);
  if(window._curUnit&&$('#unitList')&&!$('#artView').hidden)renderUnitList(window._curUnit);}
 function renderUnitList(b){const el=$('#unitList');if(!el)return;
  el.innerHTML=inBranch(b).map((c,i)=>{const st=S.known[c[0]]?'done':stateOf(c[0])==='unseen'?'new':'part';const v=cv(c);
@@ -2912,10 +3194,12 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;setTimeout(todayAl
   items.slice().sort((a,b)=>(pd[a.id]?1:0)-(pd[b.id]?1:0)).forEach(it=>{const v=itemView(it),done=!!pd[it.id],late=!done&&it.day<d;rows.push('<li class="ci'+(done?' done':'')+'"><button class="cgo" data-it="'+it.id+'"><span class="cic">'+v[0]+'</span><span class="ct"><b>'+esc(v[1])+'</b><small>'+(late?'<em>'+tr('补课','Catch-up')+'</em> · ':'')+esc(v[2])+'</small></span><span class="cchk">'+(done?'✓':'')+'</span></button>'+(done?'':'<button class="cmark" data-mk="'+it.id+'" aria-label="'+tr('标记完成','Mark done')+'">✓</button>')+'</li>');});
   if(!rows.length)rows.push('<li class="cempty">'+tr('今天没有新任务。可以复习闪卡、看看新闻，或提前学下一课。','No new tasks today. Review flashcards, read the news, or get ahead on the next lesson.')+'</li>');
   h+=rows.join('')+'</ul></div>';}
+ {const jd=jDue(S.paper).length;if(jd)h+='<button class="cta" id="jDueGo"><span>📓</span><span><b>'+tr(jd+' 笔模拟交易满 4 周，该回顾了',jd+' paper trades are 4 weeks old: time to review')+'</b><small>'+tr('看看当初的买入理由还成不成立','See whether your reasons still hold')+'</small></span><span>→</span></button>';}
  h+='<div class="qcard" id="qcard"><div class="qq">“'+esc(L2(q))+'”</div><div class="qa">— '+(isEN()?q[3]:q[2])+'</div><button class="pill" id="qnext">'+tr('换一句','Another quote')+'</button></div>';
  h+='<div class="tgrid"><button class="tile" data-go="map"><span>📚</span><b>'+tr('课程','Lessons')+'</b><small>'+tr('按单元学习','Learn by unit')+'</small></button><button class="tile" data-go="cards"><span>🃏</span><b>'+tr('闪卡','Flashcards')+'</b><small>'+tr('3 分钟复习','3-minute review')+'</small></button><button class="tile" data-go="sim"><span>🎮</span><b>'+tr('模拟投资','Simulator')+'</b><small>'+tr('边玩边练','Learn by playing')+'</small></button><button class="tile" data-go="news"><span>📰</span><b>'+tr('财经新闻','News')+'</b><small id="newsTease">'+tr('今天发生什么','What happened today')+'</small></button></div>';
  el.innerHTML=h;
  const sp=$('#startPlan');if(sp)sp.onclick=()=>openOnb();
+ const jg=$('#jDueGo');if(jg)jg.onclick=()=>{location.hash='paper';show('paper');toTop();};
  el.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const it=S.plan2.items.find(x=>x.id===b.dataset.it);if(it)goItem(it);});
  el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.pdone[b.dataset.mk]=today();markActive();save();celebrate();renderToday();renderNav(curView);});
  el.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.rl);});
@@ -2927,7 +3211,7 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;setTimeout(todayAl
 // ---------- Me ----------
 function renderMe(){if(!$('#meStats'))return;const D=S.days||{},d=today(),p=S.plan2;
  let cal='';for(let i=34;i>=0;i--){const x=d-i;cal+='<i class="'+(D[x]?'on':'')+(x===d?' t':'')+'" title="'+new Date(x*864e5).toISOString().slice(0,10)+'"></i>';}
- $('#meStats').innerHTML='<div class="kpis">'+kpi(tr('连续学习','Streak'),streak()+tr(' 天',' days'))+kpi(tr('学习天数','Days learned'),Object.keys(D).length)+kpi(tr('已懂课题','Topics understood'),C.filter(c=>S.known[c[0]]).length+' / '+C.length)+kpi(tr('模拟游戏','Games played'),(S.simHist||[]).length)+'</div><h3 style="margin-top:12px">'+tr('最近 5 周','Last 5 weeks')+'</h3><div class="heat">'+cal+'</div><h3 style="margin-top:12px">'+tr('各部分进度','Progress by section')+'</h3><div class="lrows">'+(($('#lrows')||{}).innerHTML||'')+'</div>';
+ $('#meStats').innerHTML='<div class="kpis">'+kpi(tr('连续学习','Streak'),streak()+tr(' 天',' days'))+kpi(tr('学习天数','Days learned'),Object.keys(D).length)+kpi(tr('已懂课题','Topics understood'),C.filter(c=>S.known[c[0]]).length+' / '+C.length)+kpi(tr('模拟游戏','Games played'),(S.simHist||[]).length)+kpi(tr('实战任务','Hands-on tasks'),appliedN()+' / '+C.length)+'</div><h3 style="margin-top:12px">'+tr('最近 5 周','Last 5 weeks')+'</h3><div class="heat">'+cal+'</div><h3 style="margin-top:12px">'+tr('各部分进度','Progress by section')+'</h3><div class="lrows">'+(($('#lrows')||{}).innerHTML||'')+'</div>';
  $('#mePlan').innerHTML=p?'<p>'+tr('目标：','Goal: ')+L2({basics:['学会投资基础','Learn the basics'],invest:['开始自己投资','Start investing myself'],retire:['规划退休与财务自由','Plan retirement & FI']}[p.goal]||['',''])+' · '+(p.months?tr(p.months+' 个月',p.months+' months'):tr('自己的节奏','My own pace'))+' · '+tr('每周 '+p.dpw+' 天',p.dpw+' days a week')+'</p><p>'+tr('已完成 ','Done ')+p.items.filter(i=>(S.pdone||{})[i.id]).length+' / '+p.items.length+'</p><button class="btn" id="rePlan">'+tr('重新制定计划','Re-plan')+'</button>':'<button class="btn primary" id="rePlan">'+tr('制定学习计划','Create a study plan')+'</button>';
  $('#rePlan').onclick=()=>openOnb();
  const mk=markedIds();$('#meMarks').innerHTML='<h3>'+tr('⭐ 我的重点单元','⭐ My bookmarked topics')+'</h3>'+(mk.length?'<div class="chips">'+mk.map(id=>{const c=byId[id];return '<button class="chip b-'+c[1]+' marked" data-id="'+id+'" data-mk="'+id+'"><span class="e">'+c[2]+'</span>'+esc(cv(c).t)+(S.known[id]?' ✓':'')+'</button>';}).join('')+'</div><div class="seg wrapseg" style="margin-top:10px"><button id="mkCards">🃏 '+tr('用闪卡复习重点','Review bookmarks as flashcards')+'</button></div>':'<p class="note">'+tr('在课程右上角按 ☆ 加入重点。','Tap ☆ in any lesson to star it.')+'</p>');
@@ -3128,7 +3412,9 @@ function mergeRemote(r){if(!r)return;
   if(r.plan2&&(!S.plan2||(r.plan2.created||0)>(S.plan2.created||0))){S.plan2=r.plan2;S.pdone=r.pdone||{};}else if(r.plan2&&S.plan2&&r.plan2.created===S.plan2.created)S.pdone=Object.assign({},r.pdone||{},S.pdone||{});
   if((r.updatedAt||0)>(S.updatedAt||0)&&r.cfg)S.cfg=r.cfg;
   if(r.pqDone)S.pqDone=true;
-  ['marks','relearn','watch','nsave'].forEach(k=>{if(!r[k])return;S[k]=S[k]||{};for(const id in r[k]){const a=S[k][id],b=r[k][id];if(!a||(b.t||0)>(a.t||0))S[k][id]=b;}});
+  if(r.rules&&(!S.rules||(r.rules.t||0)>(S.rules.t||0)))S.rules=r.rules;
+  if(r.guide)S.guide=Object.assign({},r.guide,S.guide||{});
+  ['marks','relearn','watch','nsave','applied','drills','replay'].forEach(k=>{if(!r[k])return;S[k]=S[k]||{};for(const id in r[k]){const a=S[k][id],b=r[k][id];if(!a||(b.t||0)>(a.t||0))S[k][id]=b;}});
   ['known','plan','adv','road'].forEach(k=>{S[k]=Object.assign({},r[k]||{},S[k]||{});});
   const v=r.viewed||{};for(const id in v){S.viewed[id]=Object.assign({},v[id],S.viewed[id]||{});}
   if((r.updatedAt||0)>(S.updatedAt||0)&&r.notes)S.notes=r.notes;
@@ -3236,10 +3522,11 @@ function openCard(id){
   const S2=ex.deep.map((d,k)=>'<div class="deepcard">'+deepVisual(d,c,k)+'<div class="dtext"><span class="dnum">'+(k+1)+'</span>'+deepText(d)+'</div></div>');
   const S3=ex.cases.map(k=>'<div class="case"><span class="ctag '+k.tag+'">'+TAGN[k.tag]+'</span><h3>'+esc(k.t)+'</h3>'+(k.c?'<div class="cbox">'+chartSVG(k.c)+'</div>'+(k.c.src?'<p class="src">'+tr('资料：','Source: ')+esc(k.c.src)+'</p>':''):'')+'<p>'+esc(k.x)+'</p><p class="lesson">👉 '+esc(k.l)+'</p></div>');
   const S4=ex.drills.map((d,j)=>'<div class="drillcard chat"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><div class="cscene">'+sceneEmoji(d[0]+' '+d[1],c,j)+'</div><div class="cmsg me"><span class="cav">🙋</span><p class="cbub">'+esc(d[0])+'</p></div><details class="drill chatd"><summary><span>💭 '+tr('想好了，点开看答案','Tap to see the answer')+'</span></summary><div class="cmsg coach"><span class="cav">🧑‍🏫</span><p class="cbub">'+esc(d[1])+'</p></div></details></div>');
+  const S5=misHTML(id)+drillHTML(id)+'<button class="btn primary dnext">'+tr('完成，下一课 →','Done, next lesson →')+'</button>';
   const NEXT={intro:'deep',deep:'cases',cases:'drills',drills:null};
   const deck=(k,arr)=>'<div class="slides" data-s="'+k+'">'+arr.map((h,n)=>'<section class="slide"><div class="sno">'+(n+1)+' / '+arr.length+'</div>'+h+'</section>').join('')+'</div><div class="snav"><button class="btn sprev" aria-label="'+tr('上一张','Previous')+'">←</button><div class="sdots">'+arr.map((_,n)=>'<i'+(n?'':' class="on"')+'></i>').join('')+'</div><button class="btn primary snext"></button></div>';
-  const P={intro:deck('intro',S1),deep:deck('deep',S2),cases:deck('cases',S3),drills:deck('drills',S4)};
-  const TABS=[['intro',tr('入门','Basics')],['deep',tr('深入','Deeper'),ex.deep.length],['cases',tr('案例','Cases'),ex.cases.length],['drills',tr('练习','Practice'),ex.drills.length]];
+  const P={intro:deck('intro',S1),deep:deck('deep',S2),cases:deck('cases',S3),drills:deck('drills',S4),do:'<div class="dopanel">'+S5+'</div>'};
+  const TABS=[['intro',tr('入门','Basics')],['deep',tr('深入','Deeper'),ex.deep.length],['cases',tr('案例','Cases'),ex.cases.length],['drills',tr('练习','Practice'),ex.drills.length],['do',tr('实战','Do it')+(((S.applied||{})[id]||{}).done?' ✅':'')]];
   $('#dBody').innerHTML='<div class="dtitle"><div class="en">'+esc(v.sub)+'</div><h2 id="dTitle">'+esc(v.t)+'</h2></div>'+
     '<div class="ltabs" role="tablist">'+TABS.map(t=>'<button class="ltab" role="tab" data-t="'+t[0]+'">'+t[1]+(t[2]?'<span class="n">'+t[2]+'</span>':'')+((S.viewed[id]||{})[t[0]]?'<span class="seen">✓</span>':'')+'</button>').join('')+'</div>'+
     Object.keys(P).map(k=>'<div class="lpanel" data-p="'+k+'" hidden>'+P[k]+'</div>').join('');
@@ -3248,11 +3535,12 @@ function openCard(id){
   const nearest=sl=>{let b=0,d=1e9;for(let i=0;i<sl.children.length;i++){const x=Math.abs(posOf(sl,i)-sl.scrollLeft);if(x<d){d=x;b=i;}}return b;};
   const goTo=(sl,i)=>{i=Math.max(0,Math.min(sl.children.length-1,i));sl.dataset.i=i;sl.scrollTo({left:posOf(sl,i),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});upd(sl,i);};
   const upd=(sl,force)=>{const p=sl.closest('.lpanel'),n=sl.children.length,idx=force!=null?force:nearest(sl),k=sl.dataset.s;sl.dataset.i=idx;p.querySelectorAll('.sdots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
-    const nb=p.querySelector('.snext'),pb=p.querySelector('.sprev');pb.disabled=idx===0;nb.textContent=idx<n-1?tr('下一张 →','Next →'):NEXT[k]?({deep:tr('下一步：深入 →','Next: Deeper →'),cases:tr('下一步：案例 →','Next: Cases →'),drills:tr('下一步：练习 →','Next: Practice →')}[NEXT[k]]):tr('完成，下一课 →','Done, next lesson →');nb.dataset.end=idx>=n-1?'1':'';};
+    const nb=p.querySelector('.snext'),pb=p.querySelector('.sprev');pb.disabled=idx===0;nb.textContent=idx<n-1?tr('下一张 →','Next →'):NEXT[k]?({deep:tr('下一步：深入 →','Next: Deeper →'),cases:tr('下一步：案例 →','Next: Cases →'),drills:tr('下一步：练习 →','Next: Practice →')}[NEXT[k]]):k==='drills'?tr('下一步：实战 →','Next: Do it →'):tr('完成，下一课 →','Done, next lesson →');nb.dataset.end=idx>=n-1?'1':'';};
   $('#dBody').querySelectorAll('.ltab').forEach(b=>b.onclick=()=>showT(b.dataset.t));
   $('#dBody').querySelectorAll('.slides').forEach(sl=>{let h;sl.addEventListener('scroll',()=>{clearTimeout(h);h=setTimeout(()=>upd(sl),90);},{passive:true});const p=sl.closest('.lpanel');
     p.querySelector('.sprev').onclick=()=>goTo(sl,(+sl.dataset.i||0)-1);
-    p.querySelector('.snext').onclick=e=>{if(e.currentTarget.dataset.end){markViewed(id,sl.dataset.s);const nx=NEXT[sl.dataset.s];if(nx){showT(nx);$('#dBody').scrollTop=0;}else{if(!S.known[id]){S.known[id]=true;srsLearn(id);save();updateProgress();setKnowBtn();celebrate(tr('学完一课！','Lesson complete!'));}lastTab='intro';step(1);}}else goTo(sl,(+sl.dataset.i||0)+1);};});
+    p.querySelector('.snext').onclick=e=>{if(e.currentTarget.dataset.end){markViewed(id,sl.dataset.s);const nx=NEXT[sl.dataset.s];if(nx){showT(nx);$('#dBody').scrollTop=0;}else{if(!S.known[id]){S.known[id]=true;srsLearn(id);save();updateProgress();setKnowBtn();celebrate(tr('学完一课！','Lesson complete!'));}showT('do');$('#dBody').scrollTop=0;}}else goTo(sl,(+sl.dataset.i||0)+1);};});
+  bindMission($('#dBody'),id);const dn=$('#dBody').querySelector('.dnext');if(dn)dn.onclick=()=>{markViewed(id,'do');lastTab='intro';step(1);};
   showT(lastTab);
   $('#dBody').querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
     const k=+btn.dataset.k, ok=k===q[2];
