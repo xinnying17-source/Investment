@@ -37,7 +37,7 @@ _DOWN = False
 # ---- daily usage record shared by every script and every hourly run (news_meta k='gemini_budget').
 # Google's free quota is PER MODEL, so a model that reports "quota used up" is skipped for the rest of the
 # Malaysian day and the next model is tried (Gemini flash models first, then Gemma, whose free quota is much larger).
-LIMIT = int(os.environ.get('GEMINI_DAILY_LIMIT') or '300')  # safety cap on successful calls per day (repo variable GEMINI_DAILY_LIMIT)
+LIMIT = int(os.environ.get('GEMINI_DAILY_LIMIT') or '200')  # safety cap on successful calls per day (repo variable GEMINI_DAILY_LIMIT)
 _BUDGET = None
 
 def _myt_day():
@@ -56,6 +56,7 @@ def budget():
     return _BUDGET
 
 def _save_budget():
+    _BUDGET['limit'] = LIMIT   # shown in the app's Settings → System status
     try: sb('POST', 'news_meta?on_conflict=k', [{'k': 'gemini_budget', 'v': _BUDGET}], 'resolution=merge-duplicates,return=minimal')
     except Exception: pass
 

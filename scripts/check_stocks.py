@@ -69,5 +69,43 @@ def main():
     except Exception as e:
         print('::warning::stock price upload failed:', str(e)[:200])
 
+def fetch_hist(y):
+    """5 years of weekly closes plus dividends (per share, in the stock's currency)."""
+    url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + urllib.parse.quote(y) + '?range=5y&interval=1wk&events=div'
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        res = json.load(r)['chart']['result'][0]
+    off = res['meta'].get('gmtoffset') or 0
+    pts = [(time.strftime('%Y-%m-%d', time.gmtime(t + off)), round(c, 4)) for t, c in zip(res.get('timestamp') or [], res['indicators']['quote'][0]['close']) if c is not None]
+    div = sorted((time.strftime('%Y-%m-%d', time.gmtime(int(d['date']) + off)), round(d['amount'], 4)) for d in ((res.get('events') or {}).get('dividends') or {}).values())
+    return {'x': [p[0] for p in pts], 'v': [p[1] for p in pts], 'd': [list(d) for d in div]}
+
+def main_hist():
+    """Once per Malaysian day: long history for the stock page ranges, dividend yield and the DCA backtest
+    (news_meta k='h:<symbol>', plus h:USDMYR=X / SGDMYR=X / HKDMYR=X for ringgit conversion)."""
+    if not os.environ.get('INGEST_KEY'): return
+    day = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date().isoformat()
+    try:
+        r = sb('GET', 'news_meta?k=eq.hist_at&select=v')
+        if r and (r[0]['v'] or {}).get('day') == day: print('long history already updated today'); return
+    except Exception as e:
+        print('could not read hist_at:', e)
+    rows, bad = [], []
+    for y in [s['y'] for s in S] + ['USDMYR=X', 'SGDMYR=X', 'HKDMYR=X']:
+        try:
+            h = fetch_hist(y)
+            if len(h['v']) < 10: raise ValueError('no data')
+            rows.append({'k': 'h:' + y, 'v': h})
+        except Exception as e:
+            bad.append(y); print(f'hist skip {y}: {type(e).__name__}')
+        time.sleep(0.4)
+    try:
+        for i in range(0, len(rows), 25):
+            sb('POST', 'news_meta?on_conflict=k', rows[i:i + 25], 'resolution=merge-duplicates,return=minimal')
+        sb('POST', 'news_meta?on_conflict=k', [{'k': 'hist_at', 'v': {'day': day, 'ok': len(rows), 'bad': bad}}], 'resolution=merge-duplicates,return=minimal')
+        print('long history uploaded', len(rows), 'skipped', bad)
+    except Exception as e:
+        print('::warning::long history upload failed:', str(e)[:200])
+
 if __name__ == '__main__':
     main()
+    if '--check' not in sys.argv: main_hist()
