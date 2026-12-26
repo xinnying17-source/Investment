@@ -581,6 +581,17 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .seg.wrapseg button{border:1px solid var(--line);border-radius:12px}
 #setBody textarea{width:100%;font:inherit;font-size:12px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px}
 #setBody section .obrow{width:100%}
+/* more practice */
+.cta.quick{border-style:solid;background:linear-gradient(135deg,var(--surface),var(--b-money-soft,#E6F5EE))}
+.qbar{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:0 0 14px}.qbar i{display:block;height:100%;width:0;background:var(--good,#0E8565);transition:width .4s}
+.qktag{color:var(--muted);font-size:13px;margin:0 0 8px}.qkcard{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:28px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;margin-bottom:12px;text-align:center}
+.qkcard .lem{font-size:44px}.qkcard b{font-size:20px}.qkcard small{color:var(--muted)}.qkcard.open{border-color:var(--good,#0E8565)}.qkcard.news{cursor:default;align-items:flex-start;text-align:left}.qkcard.news b{font-size:17px}
+.qkone{font-size:17px;margin:0 0 12px}.qkq{font-size:17px;font-weight:600;margin:0 0 10px}.qkin{margin:0 0 10px;padding-left:20px}.qkdone{text-align:center;padding:24px 0}.qkdone .lvemo{font-size:64px}
+.hrow{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--line);margin-bottom:8px;background:var(--surface)}.hrow>div{flex:1;display:flex;flex-direction:column}.hrow small{color:var(--muted)}.hrow .he{font-size:24px}
+.hrow.ok{border-left:5px solid #0E8565}.hrow.mid{border-left:5px solid #D9A23A}.hrow.bad{border-left:5px solid #C2413B}#hOut{margin-bottom:12px}
+.life{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--surface)}.life h3{font-family:var(--body);font-weight:700;font-size:17px;margin-bottom:6px}.life>p{margin:0 0 10px}
+.lopts{display:grid;gap:8px}.lopts .opt.on{border-color:var(--accent);background:var(--surface2)}.lres{margin-top:10px;padding:12px;border-radius:12px;background:var(--surface2)}.lres p{margin:0 0 8px}.lles{font-weight:600}
+.wcbtn{width:100%;margin-bottom:10px}.wcimg{width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 /* formulas */
 .fml{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 8px}.fml>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}.fml>summary::-webkit-details-marker{display:none}
 .fml>summary b{flex:1}.fml .fe{font-size:20px}.fml[open]>summary .chev{transform:rotate(90deg)}.fml .chev{transition:transform .2s;color:var(--muted)}
@@ -2569,7 +2580,7 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.fml)return openFormulas(true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else if(e.rules)openRules(true);else if(e.replay)openReplay(true,e.replay);else if(e.guide)openGuide(true);else if(e.miss)openMiss(true);else if(e.wq)openWeekQuiz(true);else if(e.notes)openNotes(true);else openArticle(e.id,true);}
+function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.fml)return openFormulas(true);if(e.quick)return openQuick(true);if(e.health)return openHealth(true);if(e.life)return openLife(true);if(e.wcard)return openWeekCard(true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else if(e.rules)openRules(true);else if(e.replay)openReplay(true,e.replay);else if(e.guide)openGuide(true);else if(e.miss)openMiss(true);else if(e.wq)openWeekQuiz(true);else if(e.notes)openNotes(true);else openArticle(e.id,true);}
 function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);toTop();}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
@@ -3077,8 +3088,8 @@ function practiceHub(){const due=jDue(S.paper).length,ap=appliedN(),mn=missList(
   row('miss','📕',tr('错题本','Mistakes'),mn?mn:'')+row('wq','📝',tr('每周小测','Weekly quiz'),wq)+
   row('rules','📜',tr('投资守则','My rules'),S.rules?'✓':'')+row('replay','⏪',tr('历史回放','Crash replay'),'')+
   row('journal','📓',tr('交易日记','Journal'),due?tr(due+' 待回顾',due+' due'):'')+row('guide','🇲🇾',tr('马来西亚实操','Malaysia how-to'),'')+
-  row('fml','🧮',tr('财务公式','Finance formulas'),FML.length+'')+row('notes','🗒️',tr('我的笔记','My notes'),'')+'</div></div>';}
-function bindHub(root){root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const k=b.dataset.ph;if(k==='miss')openMiss();else if(k==='wq')openWeekQuiz();else if(k==='notes')openNotes();else if(k==='fml')openFormulas();else if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();else{location.hash='paper';show('paper');toTop();}});}
+  row('fml','🧮',tr('财务公式','Finance formulas'),FML.length+'')+row('health','🩺',tr('财务健康','Money check-up'),S.health&&S.health.hist&&S.health.hist.length?'✓':'')+row('life','🧭',tr('人生选择题','Life choices'),Object.keys(S.life||{}).length+' / '+LIFE.length)+row('notes','🗒️',tr('我的笔记','My notes'),'')+'</div></div>';}
+function bindHub(root){root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const k=b.dataset.ph;if(k==='miss')openMiss();else if(k==='wq')openWeekQuiz();else if(k==='notes')openNotes();else if(k==='fml')openFormulas();else if(k==='health')openHealth();else if(k==='life')openLife();else if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();else{location.hash='paper';show('paper');toTop();}});}
 
 // ===== News-driven lessons: details, translations, tasks, drills
 Object.assign(C_EN,{
@@ -3344,6 +3355,107 @@ function openFormulas(fromHist){const v=artEl();
    answerFx(ok,'FT:'+f[0]+':'+Math.round(ans[1]));if(ok)celebrate(tr('算对了！','Nailed it!'));out.hidden=false;draw();};
   const lb=d.querySelector('[data-fl]');if(lb)lb.onclick=()=>{lastTab='intro';openCard(lb.dataset.fl);};});}
 
+// ===== Streak freeze: one missed day per week is forgiven (computed, nothing to maintain) =====
+const wkOf=d=>Math.floor((d+3)/7);
+function streakInfo(){const D=S.days||{};let d=today();if(!D[d])d--;let n=0;const used={};
+ for(let guard=0;guard<4000;guard++){if(D[d]){n++;d--;continue;}const w=wkOf(d);if(n>0&&!used[w]&&D[d-1]){used[w]=d;d--;continue;}break;}
+ return {n,frozenThisWeek:!!used[wkOf(today())]};}
+// ===== 5-minute quick mode =====
+function quickSteps(){const st=[];srsDue().slice(0,3).forEach(id=>st.push({k:'card',id}));
+ const m=missList().find(e=>e.k==='q');if(m)st.push({k:'miss',id:m.id});
+ const known=C.filter(c=>S.known[c[0]]);while(st.length<4){const pool=known.length?known:C.slice(0,8),c=pool[Math.floor(Math.random()*pool.length)];if(!st.some(s=>s.id===c[0]))st.push({k:st.length<3?'card':'miss',id:c[0]});else if(pool.length<5)break;}
+ st.push({k:'fml',f:FML[Math.floor(Math.random()*FML.length)][0]});if(isApp())st.push({k:'news'});return st;}
+function openQuick(fromHist){const v=artEl(),st=quickSteps();let i=0,right=0;
+ artShow(v,{quick:1},fromHist,'<h1>⚡ '+tr('5 分钟快速学','5-minute quick session')+'</h1><div class="qbar"><i id="qkBar"></i></div><div id="qkBody"></div>','⚡ '+tr('快速学','Quick session'));
+ const body=$('#qkBody'),next=()=>{i++;draw();},nextBtn=()=>'<button class="btn primary" id="qkNext">'+(i<st.length-1?tr('下一步 →','Next →'):tr('完成 ✓','Finish ✓'))+'</button>';
+ const draw=()=>{$('#qkBar').style.width=Math.round(i/st.length*100)+'%';
+  if(i>=st.length){gainXP(15,'Q:'+today());Sfx.play('done');celebrate(tr('今天的快速学完成！','Quick session done!'));markActive();
+   body.innerHTML='<div class="qkdone"><div class="lvemo">🎉</div><h2>'+tr('完成了！','All done!')+'</h2><p>'+tr('答对 ','Correct: ')+right+' · +15 XP '+tr('奖励','bonus')+'</p><button class="btn primary" id="qkClose">'+tr('回去','Back')+'</button></div>';$('#qkClose').onclick=()=>navBack('art');renderToday&&renderToday();return;}
+  const s=st[i],tag=n=>'<p class="qktag">'+(i+1)+' / '+st.length+' · '+n+'</p>';
+  if(s.k==='card'){const c=byId[s.id],cc=cv(c);body.innerHTML=tag('🃏 '+tr('闪卡','Flashcard'))+'<button class="qkcard" id="qkFlip"><span class="lem">'+c[2]+'</span><b>'+esc(cc.t)+'</b><small>'+tr('先想想意思，再点开','Think of the meaning, then tap')+'</small></button><div id="qkAns" hidden><p class="qkone">'+esc(cc.one)+'</p><div class="fbtns"><button class="btn" data-g="0">🔁 '+tr('忘了','Forgot')+'</button><button class="btn primary" data-g="1">✓ '+tr('记得','Got it')+'</button></div></div>';
+   $('#qkFlip').onclick=()=>{$('#qkAns').hidden=false;$('#qkFlip').classList.add('open');Sfx.play('tap');};body.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const ok=b.dataset.g==='1';if(S.srs&&S.srs[s.id])srsGrade(s.id,ok);else if(ok)answerFx(true,'QC:'+s.id);if(ok)right++;save();next();});}
+  else if(s.k==='miss'){const q=cv(byId[s.id]).q;body.innerHTML=tag('✏️ '+tr('小测验','Quick quiz'))+'<p class="qkq">'+esc(q[0])+'</p><div class="opts">'+q[1].map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><p class="note" id="qkWhy"></p><div id="qkN" hidden>'+nextBtn()+'</div>';
+   body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(body.dataset.done)return;body.dataset.done=1;const ok=+b.dataset.k===q[2];body.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.k===q[2])o.classList.add('right');});if(ok){right++;missOk(s.id,'q');}else{b.classList.add('wrong');missAdd(s.id,'q');}
+    $('#qkWhy').textContent=q[3];$('#qkN').hidden=false;$('#qkNext').onclick=()=>{delete body.dataset.done;next();};});}
+  else if(s.k==='fml'){const f=FML.find(x=>x[0]===s.f),vals={};const ins=f[6].map(x=>{const def=+x[2];let nv=def*(0.6+Math.random()*0.8);nv=x[3]==='%'?Math.round(nv*2)/2:['y','m','d','x'].includes(x[3])?Math.max(1,Math.round(nv)):def<10?Math.round(nv*100)/100:Math.round(nv/100)*100||Math.round(nv);vals[x[0]]=nv;return '<li>'+esc(L2(x[1]))+'：<b>'+(x[3]==='RM'?'RM ':'')+f2(nv)+(x[3]==='%'?'%':'')+'</b></li>';});
+   const a=f[7](vals)[0];body.innerHTML=tag('🧮 '+tr('算一算','Work it out'))+'<p class="qkq">'+f[2]+' '+esc(L2(f[3]))+'</p><code class="fform">'+esc(f[5])+'</code><ul class="qkin">'+ins.join('')+'</ul><p>'+tr('「','“')+esc(L2(a[0]))+tr('」是多少？','” = ?')+'</p><div class="ftest"><input type="number" inputmode="decimal" step="any" id="qkIn"><button class="btn primary" id="qkChk">'+tr('对答案','Check')+'</button></div><p id="qkRes"></p><div id="qkN" hidden>'+nextBtn()+'</div>';
+   $('#qkChk').onclick=()=>{if(!$('#qkN').hidden)return;const g=+$('#qkIn').value,ok=Math.abs(g-a[1])<=Math.max(Math.abs(a[1])*0.02,0.05);if(ok)right++;answerFx(ok,'QF:'+f[0]+':'+Math.round(a[1]));$('#qkRes').innerHTML=(ok?'<b class="up">✓ '+tr('答对了','Correct')+'</b>':'<b class="down">✗ '+tr('答案是 ','Answer: ')+fmlV(a[1],a[2])+'</b>');$('#qkN').hidden=false;$('#qkNext').onclick=next;};}
+  else if(s.k==='news'){body.innerHTML=tag('📰 '+tr('今天一条新闻','One news story'))+'<p class="note">'+tr('载入中…','Loading…')+'</p>';
+   nGet('news_items?select=id,title_zh,title_en,summary_zh,summary_en,source&order=published_at.desc&limit=1').then(r=>{const n=r&&r[0];if(!n){next();return;}
+    body.innerHTML=tag('📰 '+tr('今天一条新闻','One news story'))+'<div class="qkcard news"><b>'+esc(isEN()?n.title_en:(n.title_zh||n.title_en))+'</b><small>'+esc((isEN()?n.summary_en:n.summary_zh)||'')+'</small></div><div class="fbtns"><button class="btn" id="qkRead">📖 '+tr('读全文','Read it')+'</button>'+nextBtn()+'</div>';
+    $('#qkRead').onclick=()=>openArticle(n.id);$('#qkNext').onclick=next;}).catch(()=>next());}
+  };
+ draw();}
+// ===== Financial health check (stored only in the user's own synced progress) =====
+const HF=[['inc',['每月净收入','Monthly take-home pay'],''],['exp',['每月生活开销','Monthly living costs'],''],['debt',['每月还债','Monthly debt payments'],''],['cash',['现金与存款','Cash & savings'],''],['inv',['投资（含 EPF）','Investments (incl. EPF)'],''],['owe',['欠款总额','Total amount owed'],'']];
+function healthCalc(h){const inc=+h.inc||0,exp=+h.exp||0,debt=+h.debt||0;return {sr:inc?(inc-exp-debt)/inc*100:NaN,em:exp+debt?(+h.cash||0)/(exp+debt):NaN,dsr:inc?debt/inc*100:NaN,nw:(+h.cash||0)+(+h.inv||0)-(+h.owe||0)};}
+function openHealth(fromHist){const v=artEl(),H=S.health=S.health||{cur:{},hist:[]};
+ const html='<h1>🩺 '+tr('我的财务健康','My money check-up')+'</h1><p class="lead">'+tr('填大概的数字就好。资料只存在你自己的账户里。','Rough numbers are fine. This stays in your own account.')+'</p>'+
+  '<div class="fin hin">'+HF.map(f=>'<label><span>'+esc(L2(f[1]))+' (RM)</span><input type="number" inputmode="decimal" step="any" data-h="'+f[0]+'" value="'+esc(H.cur[f[0]]??'')+'"></label>').join('')+'</div><div id="hOut"></div>'+
+  '<button class="btn primary" id="hSave">💾 '+tr('存下这个月','Save this month')+'</button><div id="hHist"></div><p class="note">'+tr('颜色只是学习参考，不是银行或理财顾问的标准。','Colours are a learning guide, not a bank or adviser standard.')+'</p>';
+ artShow(v,{health:1},fromHist,html,'🩺 '+tr('财务健康','Money check-up'));
+ const light=(x,g,a)=>!isFinite(x)?'':x>=g?'ok':x>=a?'mid':'bad';
+ const draw=()=>{v.querySelectorAll('[data-h]').forEach(i=>H.cur[i.dataset.h]=i.value);const r=healthCalc(H.cur);
+  const row=(e,n,val,cls,tip,lid)=>'<div class="hrow '+cls+'"><span class="he">'+e+'</span><div><b>'+n+'：'+val+'</b><small>'+tip+'</small></div>'+(lid&&byId[lid]?'<button class="pill" data-hl="'+lid+'">📖</button>':'')+'</div>';
+  $('#hOut').innerHTML=row('💰',tr('储蓄率','Savings rate'),isFinite(r.sr)?r.sr.toFixed(0)+'%':'—',light(r.sr,20,10),tr('每月收入存下几 %。常见目标是 20% 或以上。','Share of income you keep each month. A common target is 20% or more.'),'budget')+
+   row('🛟',tr('紧急预备金','Emergency fund'),isFinite(r.em)?r.em.toFixed(1)+tr(' 个月',' months'):'—',light(r.em,6,3),tr('现金够你撑几个月。常见建议是 3–6 个月。','How many months your cash would last. 3–6 months is a common guide.'),'emergency')+
+   row('⚖️','DSR',isFinite(r.dsr)?r.dsr.toFixed(0)+'%':'—',!isFinite(r.dsr)?'':r.dsr<=30?'ok':r.dsr<=50?'mid':'bad',tr('收入中拿去还债的比例，越低越轻松。','Share of income going to debt; lower is easier.'),'borrow')+
+   row('🏦',tr('净资产','Net worth'),'RM '+f2(Math.round(r.nw)),r.nw>0?'ok':r.nw===0?'':'bad',tr('现金 + 投资 − 欠款。','Cash + investments − debt.'),'statements');
+  v.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.hl);});};
+ const hist=()=>{const hs=H.hist.slice(-12);$('#hHist').innerHTML=hs.length>=2?'<h3 style="margin-top:16px">'+tr('净资产变化','Net worth over time')+'</h3>'+chartSVG({k:'line',x:hs.map(h=>h.m.slice(2)),s:[[tr('净资产','Net worth'),hs.map(h=>Math.round(h.nw)),'#0E8565']],u:'RM'}):hs.length?'<p class="note">'+tr('已存 1 个月。下个月再存一次，就看得到变化。','1 month saved. Save again next month to see the trend.')+'</p>':'';};
+ v.querySelectorAll('[data-h]').forEach(i=>i.oninput=()=>{draw();save();});
+ $('#hSave').onclick=()=>{const r=healthCalc(H.cur),m=new Date().toISOString().slice(0,7);H.hist=H.hist.filter(x=>x.m!==m);H.hist.push({m,nw:r.nw,sr:r.sr,em:r.em,dsr:r.dsr});H.hist.sort((a,b)=>a.m<b.m?-1:1);H.t=Date.now();save();Sfx.play('done');gainXP(20,'H:'+m);floatXP('+20 XP',true);celebrate(tr('这个月的体检存好了','Saved this month'));hist();};
+ draw();hist();}
+// ===== Life choices: small stories, each option shows the money result =====
+const fvA=(m,r,y)=>{const i=r/1200,n=y*12;return i?m*(Math.pow(1+i,n)-1)/i:m*n;};
+const LIFE=[
+ {id:'bonus',e:'🎁',t:['拿到 RM10,000 花红','A RM10,000 bonus'],s:['年底拿到 RM10,000 花红。你还有 RM8,000 信用卡欠款（年利率 18%）。怎么用？','You get a RM10,000 bonus. You still owe RM8,000 on a credit card at 18% a year. What do you do?'],
+  o:[[['全部拿去旅行','Spend it all on a trip'],()=>[tr('一年后：卡债还在，利息又多了约 RM','A year later: the card debt is still there, plus about RM')+f2(8000*0.18)+tr('。','in interest.')]],
+     [['先还卡债，剩下存起来','Clear the card, save the rest'],()=>[tr('一年省下约 RM','You save about RM')+f2(8000*0.18)+tr(' 利息，还有 RM2,000 当预备金。',' in interest and keep RM2,000 as a buffer.')]],
+     [['全部放定存（3%）','Put it all in a 3% fixed deposit'],()=>[tr('定存一年赚约 RM300，但卡债利息约 RM','The deposit earns about RM300, but the card costs about RM')+f2(8000*0.18)+tr('，等于亏了约 RM',' — a net loss of about RM')+f2(8000*0.18-300)+tr('。','.')]]],
+  l:['先还掉高利息的债，几乎是最稳的「回报」。','Paying off high-interest debt is almost the surest "return".'],lesson:'card'},
+ {id:'car',e:'🚗',t:['新车还是二手车？','New car or used car?'],s:['新车 RM90,000，二手车 RM45,000，都借 9 年，固定年利率 3%。差价每月拿去投资（假设年回报 5%）。','New car RM90,000 or used RM45,000, both on a 9-year loan at a 3% flat rate. The monthly difference is invested at an assumed 5% a year.'],
+  o:[[['买新车','Buy new'],()=>{const m=(90000*(1+0.03*9))/108;return [tr('每月供 RM','Monthly payment RM')+f2(Math.round(m))+tr('。车子开几年后价值会跌很多。','. The car loses much of its value over the years.')];}],
+     [['买二手车，差价去投资','Buy used, invest the difference'],()=>{const d=(45000*(1+0.03*9))/108;return [tr('每月少供约 RM','You pay about RM')+f2(Math.round(d))+tr('；拿去投资 9 年，大约变成 RM',' less each month; invested for 9 years it grows to about RM')+f2(Math.round(fvA(d,5,9)))+tr('（假设）。',' (assumed).')];}]],
+  l:['车是会贬值的东西。买车前先算月供占收入多少。','Cars lose value. Check what share of income the payment takes first.'],lesson:'borrow'},
+ {id:'start',e:'⏰',t:['25 岁还是 35 岁开始存？','Start saving at 25 or 35?'],s:['每月存 RM300，一直存到 60 岁，假设年回报 5%。','Save RM300 a month until 60, at an assumed 5% a year.'],
+  o:[[['25 岁开始','Start at 25'],()=>[tr('60 岁时约 RM','At 60: about RM')+f2(Math.round(fvA(300,5,35)))+tr('（自己存了 RM',' (you put in RM')+f2(300*12*35)+'）']],
+     [['35 岁再开始','Start at 35'],()=>[tr('60 岁时约 RM','At 60: about RM')+f2(Math.round(fvA(300,5,25)))+tr('（自己存了 RM',' (you put in RM')+f2(300*12*25)+'）']]],
+  l:['早开始 10 年，最后差的远不止多存的 RM36,000，这就是复利。','Starting 10 years earlier gives far more than the extra RM36,000 you saved: that is compounding.'],lesson:'compound'},
+ {id:'rent',e:'🏠',t:['租房还是买房？','Rent or buy?'],s:['房子 RM400,000，首期 10%，贷款 35 年、年利率 4%。同区租金每月 RM1,500。','A RM400,000 home with 10% down, a 35-year loan at 4%. Renting nearby costs RM1,500 a month.'],
+  o:[[['买房','Buy'],()=>{const m=pmt(360000,4,35);return [tr('首期 RM40,000，每月供约 RM','RM40,000 down, about RM')+f2(Math.round(m))+tr('，还要加上律师费、印花税、维修和管理费。',' a month, plus legal fees, stamp duty, repairs and maintenance.')];}],
+     [['继续租，首期拿去投资','Keep renting, invest the down payment'],()=>[tr('每月租金 RM1,500；RM40,000 投资 10 年（假设 5%）约变成 RM','Rent RM1,500 a month; RM40,000 invested for 10 years at an assumed 5% grows to about RM')+f2(Math.round(40000*Math.pow(1.05,10)))+tr('。但租金可能会涨，也没有自己的房子。','. But rent may rise and you own no home.')]]],
+  l:['不能只比月供和租金：首期、各种费用、搬家的自由和房价都要算。','Do not compare only the payment and the rent: the down payment, fees, flexibility and prices all count.'],lesson:'buyrent'},
+ {id:'scam',e:'📱',t:['朋友说「保证每月 10%」','"Guaranteed 10% a month"'],s:['朋友在 WhatsApp 说有个投资「保证每月回报 10%」，叫你先转 RM5,000 到某个人的户口。','A friend on WhatsApp offers an investment with a "guaranteed 10% a month" and asks you to transfer RM5,000 to a personal account.'],
+  o:[[['先转一点试试','Send a little to try'],()=>[tr('很多骗局一开始会先付你一点「回报」，让你放心投更多，最后连本带利都拿不回来。','Many scams pay a small "return" first so you invest more, then everything disappears.')]],
+     [['先查 SC 和 BNM 的名单','Check the SC and BNM lists first'],()=>[tr('✓ 对！先查证券委员会（SC）的执照名单和投资者警示名单，以及国家银行（BNM）的金融消费者警示名单。','✓ Right. Check the Securities Commission licence register and Investor Alert List, and Bank Negara\u2019s Financial Consumer Alert List.')]],
+     [['直接拒绝','Just say no'],()=>[tr('✓ 也对。「保证高回报」加上「转到个人户口」，就是很典型的骗局信号。','✓ Also right. "Guaranteed high returns" plus "transfer to a personal account" is a classic scam sign.')]]],
+  l:['正规投资不会保证高回报，也不会叫你转钱到个人户口。','Real investments never guarantee high returns or ask for transfers to personal accounts.'],lesson:'scam'},
+];
+function openLife(fromHist){const v=artEl(),done=S.life=S.life||{};
+ const html='<h1>🧭 '+tr('人生选择题','Life choices')+'</h1><p class="lead">'+tr('选一个做法，看看几年后的钱会怎样。数字是简化的例子。','Pick an option and see what happens to the money. Numbers are simplified examples.')+'</p>'+
+  LIFE.map(x=>'<div class="life" data-life="'+x.id+'"><h3>'+x.e+' '+esc(L2(x.t))+(done[x.id]?' <small class="note">✓</small>':'')+'</h3><p>'+esc(L2(x.s))+'</p><div class="lopts">'+x.o.map((o,k)=>'<button class="opt" data-lo="'+k+'">'+esc(L2(o[0]))+'</button>').join('')+'</div><div class="lres" hidden></div></div>').join('');
+ artShow(v,{life:1},fromHist,html,'🧭 '+tr('人生选择题','Life choices'));
+ v.querySelectorAll('.life').forEach(box=>{const x=LIFE.find(l=>l.id===box.dataset.life);box.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-lo]').forEach(o=>o.classList.toggle('on',o===b));const o=x.o[+b.dataset.lo],r=box.querySelector('.lres');
+  r.hidden=false;r.innerHTML='<p>'+o[1]().map(esc).join('<br>')+'</p><p class="lles">💡 '+esc(L2(x.l))+'</p>'+(byId[x.lesson]?'<button class="btn" data-ll="'+x.lesson+'">📖 '+esc(cv(byId[x.lesson]).t)+'</button>':'');
+  r.querySelector('[data-ll]')&&(r.querySelector('[data-ll]').onclick=()=>{lastTab='intro';openCard(x.lesson);});
+  if(!done[x.id]){done[x.id]=Date.now();save();gainXP(10,'LF:'+x.id);floatXP('+10 XP',true);Sfx.play('ok');}else Sfx.play('tap');});});}
+// ===== Weekly learning card (an image to save or share) =====
+function weekStats(){const x=xpS(),d=today(),w0=d-((new Date().getDay()+6)%7);let xp=0,days=0;for(let k=w0;k<=d;k++){xp+=x.d[k]||0;if((S.days||{})[k])days++;}
+ return {w0,xp,days,lv:lvInfo(),st:streakInfo().n,known:C.filter(c=>S.known[c[0]]).length,badges:Object.keys(S.badges||{}).length,best:x.best||0};}
+function weekCanvas(){const w=weekStats(),W=1080,H=1350,cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;const g=cv2.getContext('2d');
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#15392F');bg.addColorStop(1,'#0A211A');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const gold=g.createLinearGradient(0,0,W,0);gold.addColorStop(0,'#F0DBA2');gold.addColorStop(1,'#B8914A');const F='"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+ const day=n=>new Date(n*864e5).toISOString().slice(5,10).replace('-','/');
+ g.fillStyle=gold;g.font='700 54px '+F;g.fillText(tr('小树理财 · 本周学习','Sapling · my week'),80,140);g.fillStyle='rgba(255,255,255,.6)';g.font='36px '+F;g.fillText(day(w.w0)+' – '+day(today()),80,200);
+ g.font='190px '+F;g.fillText(w.lv.e,80,450);g.fillStyle='#fff';g.font='700 64px '+F;g.fillText('Lv '+w.lv.l+' · '+w.lv.n,320,360);g.fillStyle='rgba(255,255,255,.15)';g.fillRect(320,400,660,22);g.fillStyle=gold;g.fillRect(320,400,660*w.lv.pct/100,22);
+ const k=[[tr('本周 XP','XP this week'),w.xp],[tr('本周学习天数','Days this week'),w.days+' / 7'],[tr('连续学习','Streak'),w.st+tr(' 天',' days')],[tr('最高连对','Best streak'),w.best],[tr('已懂课题','Lessons understood'),w.known+' / '+C.length],[tr('徽章','Badges'),w.badges+' / '+BADGES.length]];
+ k.forEach((r,i)=>{const x=80+(i%2)*470,y=560+Math.floor(i/2)*220;g.fillStyle='rgba(255,255,255,.07)';g.beginPath();g.roundRect?g.roundRect(x,y,450,190,28):g.rect(x,y,450,190);g.fill();g.fillStyle='rgba(255,255,255,.6)';g.font='36px '+F;g.fillText(r[0],x+36,y+66);g.fillStyle='#fff';g.font='700 72px '+F;g.fillText(String(r[1]),x+36,y+154);});
+ g.fillStyle='rgba(255,255,255,.45)';g.font='32px '+F;g.fillText(tr('仅供学习，不是投资建议','For learning only, not investment advice'),80,H-80);return cv2;}
+function openWeekCard(fromHist){const v=artEl(),c=weekCanvas(),url=c.toDataURL('image/png');
+ artShow(v,{wcard:1},fromHist,'<h1>📸 '+tr('本周学习卡','My week card')+'</h1><img class="wcimg" src="'+url+'" alt=""><div class="fbtns"><a class="btn primary" download="sapling-week.png" href="'+url+'">⬇️ '+tr('存图片','Save image')+'</a>'+(navigator.canShare?'<button class="btn" id="wcShare">📤 '+tr('分享','Share')+'</button>':'')+'</div><p class="note">'+tr('iPhone 可以长按图片 → 存到相册。','On iPhone, press and hold the image to save it.')+'</p>','📸 '+tr('本周学习卡','Week card'));
+ const sb=$('#wcShare');if(sb)sb.onclick=()=>c.toBlob(b=>{const f=new File([b],'sapling-week.png',{type:'image/png'});if(navigator.canShare({files:[f]}))navigator.share({files:[f],title:tr('小树理财 · 本周学习','Sapling · my week')}).catch(()=>{});});}
+
 // ===== Learn: unit cards -> lesson list (replaces the concept map view)
 function unitStats(b){const cs=inBranch(b),k=cs.filter(c=>S.known[c[0]]).length,p=cs.filter(c=>!S.known[c[0]]&&stateOf(c[0])!=='unseen').length,m=cs.filter(c=>isMarked(c[0])).length;return {n:cs.length,k,p,m};}
 function renderUnits(){const el=$('#units');if(!el)return;const tot=C.length,kn=C.filter(c=>S.known[c[0]]).length;
@@ -3555,8 +3667,8 @@ function checkBadges(){const got=S.badges=S.badges||null,now=BADGES.filter(b=>{t
  if(curView==='me')renderMe();}
 function gameHTML(){const i=lvInfo(),x=xpS(),td=x.d[today()]||0,got=S.badges||{};
  return '<div class="lvcard"><div class="lvbig">'+i.e+'</div><div class="lvtx"><b>Lv '+i.l+' · '+esc(i.n)+'</b><div class="lvtrack"><i style="width:'+i.pct+'%"></i></div><small>'+i.t+' XP · '+tr('还差 '+i.need+' XP 升级','Next level in '+i.need+' XP')+'</small>'+
-  '<small>'+tr('今日 ','Today ')+Math.min(td,XP_GOAL)+' / '+XP_GOAL+' XP'+(td>=XP_GOAL?' ✅':'')+' · '+tr('最高连对 ','Best streak ')+(x.best||0)+'</small></div></div>'+
-  '<details class="bdgs"><summary>🏅 '+tr('徽章 ','Badges ')+BADGES.filter(b=>got[b[0]]).length+' / '+BADGES.length+' <span>'+BADGES.filter(b=>got[b[0]]).map(b=>b[1]).join('')+'</span></summary><div class="badges">'+BADGES.map(b=>'<span class="bdg'+(got[b[0]]?' on':'')+'" title="'+esc(L2(b[2]))+'"><i>'+b[1]+'</i>'+esc(L2(b[2]))+'</span>').join('')+'</div></details>';}
+  '<small>'+tr('今日 ','Today ')+Math.min(td,XP_GOAL)+' / '+XP_GOAL+' XP'+(td>=XP_GOAL?' ✅':'')+' · '+tr('最高连对 ','Best streak ')+(x.best||0)+'</small><small>🧊 '+(streakInfo().frozenThisWeek?tr('本周的连胜保护已用掉','This week\u2019s streak freeze is used'):tr('本周有 1 次连胜保护：漏一天不会断','1 streak freeze this week: miss a day and keep your streak'))+'</small></div></div>'+
+  '<button class="btn wcbtn" id="wcGo">📸 '+tr('本周学习卡','My week card')+'</button><details class="bdgs"><summary>🏅 '+tr('徽章 ','Badges ')+BADGES.filter(b=>got[b[0]]).length+' / '+BADGES.length+' <span>'+BADGES.filter(b=>got[b[0]]).map(b=>b[1]).join('')+'</span></summary><div class="badges">'+BADGES.map(b=>'<span class="bdg'+(got[b[0]]?' on':'')+'" title="'+esc(L2(b[2]))+'"><i>'+b[1]+'</i>'+esc(L2(b[2]))+'</span>').join('')+'</div></details>';}
 
 // ---------- celebration ----------
 let celLast=0;
@@ -3569,7 +3681,7 @@ function celebrate(msg){const now=Date.now();if(now-celLast<1200)return;celLast=
 
 // ---------- streak ----------
 function markActive(){S.days=S.days||{};const d=today();if(!S.days[d]){S.days[d]=1;save();}}
-function streak(){const D=S.days||{};let d=today();if(!D[d])d--;let n=0;while(D[d]){n++;d--;}return n;}
+function streak(){return streakInfo().n;}
 
 // ---------- study plan ----------
 const ORDER_GOAL={basics:['money','base','tools','talk','chart','analyze','safe'],invest:['base','tools','chart','analyze','talk','safe','money'],retire:['money','base','tools','safe','analyze','talk','chart']};
@@ -3632,12 +3744,12 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;setTimeout(todayAl
   items.slice().sort((a,b)=>(pd[a.id]?1:0)-(pd[b.id]?1:0)).forEach(it=>{const v=itemView(it),done=!!pd[it.id],late=!done&&it.day<d;rows.push('<li class="ci'+(done?' done':'')+'"><button class="cgo" data-it="'+it.id+'"><span class="cic">'+v[0]+'</span><span class="ct"><b>'+esc(v[1])+'</b><small>'+(late?'<em>'+tr('补课','Catch-up')+'</em> · ':'')+esc(v[2])+'</small></span><span class="cchk">'+(done?'✓':'')+'</span></button>'+(done?'':'<button class="cmark" data-mk="'+it.id+'" aria-label="'+tr('标记完成','Mark done')+'">✓</button>')+'</li>');});
   if(!rows.length)rows.push('<li class="cempty">'+tr('今天没有新任务。可以复习闪卡、看看新闻，或提前学下一课。','No new tasks today. Review flashcards, read the news, or get ahead on the next lesson.')+'</li>');
   h+=rows.join('')+'</ul></div>';}
- h+='<div id="todayLesson"></div>';
+ h+='<button class="cta quick" id="quickGo"><span>⚡</span><span><b>'+tr('5 分钟快速学','5-minute quick session')+'</b><small>'+tr('闪卡 · 小测验 · 算一题 · 一条新闻','Flashcards · quiz · one sum · one story')+'</small></span><span>→</span></button>'+'<div id="todayLesson"></div>';
  {const jd=jDue(S.paper).length;if(jd)h+='<button class="cta" id="jDueGo"><span>📓</span><span><b>'+tr(jd+' 笔模拟交易满 4 周，该回顾了',jd+' paper trades are 4 weeks old: time to review')+'</b><small>'+tr('看看当初的买入理由还成不成立','See whether your reasons still hold')+'</small></span><span>→</span></button>';}
  h+='<div class="qcard" id="qcard"><div class="qq">“'+esc(L2(q))+'”</div><div class="qa">— '+(isEN()?q[3]:q[2])+'</div><button class="pill" id="qnext">'+tr('换一句','Another quote')+'</button></div>';
  h+='<div class="tgrid"><button class="tile" data-go="map"><span>📚</span><b>'+tr('课程','Lessons')+'</b><small>'+tr('按单元学习','Learn by unit')+'</small></button><button class="tile" data-go="cards"><span>🃏</span><b>'+tr('闪卡','Flashcards')+'</b><small>'+tr('3 分钟复习','3-minute review')+'</small></button><button class="tile" data-go="sim"><span>🎮</span><b>'+tr('模拟投资','Simulator')+'</b><small>'+tr('边玩边练','Learn by playing')+'</small></button><button class="tile" data-go="news"><span>📰</span><b>'+tr('财经新闻','News')+'</b><small id="newsTease">'+tr('今天发生什么','What happened today')+'</small></button></div>';
  el.innerHTML=h;
- const sp=$('#startPlan');if(sp)sp.onclick=()=>openOnb();
+ const sp=$('#startPlan');if(sp)sp.onclick=()=>openOnb();{const qg=$('#quickGo');if(qg)qg.onclick=()=>openQuick();}
  const jg=$('#jDueGo');if(jg)jg.onclick=()=>{location.hash='paper';show('paper');toTop();};
  el.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const it=S.plan2.items.find(x=>x.id===b.dataset.it);if(it)goItem(it);});
  el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.pdone[b.dataset.mk]=today();markActive();save();celebrate();renderToday();renderNav(curView);});
@@ -3650,7 +3762,7 @@ function renderToday(){const el=$('#todayRoot');if(!el)return;setTimeout(todayAl
 // ---------- Me ----------
 function renderMe(){if(!$('#meStats'))return;const D=S.days||{},d=today(),p=S.plan2;
  let cal='';for(let i=34;i>=0;i--){const x=d-i;cal+='<i class="'+(D[x]?'on':'')+(x===d?' t':'')+'" title="'+new Date(x*864e5).toISOString().slice(0,10)+'"></i>';}
- $('#meStats').innerHTML=gameHTML()+'<div class="kpis">'+kpi(tr('连续学习','Streak'),streak()+tr(' 天',' days'))+kpi(tr('学习天数','Days learned'),Object.keys(D).length)+kpi(tr('已懂课题','Topics understood'),C.filter(c=>S.known[c[0]]).length+' / '+C.length)+kpi(tr('模拟游戏','Games played'),(S.simHist||[]).length)+kpi(tr('实战任务','Hands-on tasks'),appliedN()+' / '+C.length)+'</div><h3 style="margin-top:12px">'+tr('最近 5 周','Last 5 weeks')+'</h3><div class="heat">'+cal+'</div><h3 style="margin-top:12px">'+tr('各部分进度','Progress by section')+'</h3><div class="lrows">'+(($('#lrows')||{}).innerHTML||'')+'</div>';
+ {const _t=setTimeout(()=>{const b=$('#wcGo');if(b)b.onclick=()=>openWeekCard();},0);}$('#meStats').innerHTML=gameHTML()+'<div class="kpis">'+kpi(tr('连续学习','Streak'),streak()+tr(' 天',' days'))+kpi(tr('学习天数','Days learned'),Object.keys(D).length)+kpi(tr('已懂课题','Topics understood'),C.filter(c=>S.known[c[0]]).length+' / '+C.length)+kpi(tr('模拟游戏','Games played'),(S.simHist||[]).length)+kpi(tr('实战任务','Hands-on tasks'),appliedN()+' / '+C.length)+'</div><h3 style="margin-top:12px">'+tr('最近 5 周','Last 5 weeks')+'</h3><div class="heat">'+cal+'</div><h3 style="margin-top:12px">'+tr('各部分进度','Progress by section')+'</h3><div class="lrows">'+(($('#lrows')||{}).innerHTML||'')+'</div>';
  $('#mePlan').innerHTML=p?'<p>'+tr('目标：','Goal: ')+L2({basics:['学会投资基础','Learn the basics'],invest:['开始自己投资','Start investing myself'],retire:['规划退休与财务自由','Plan retirement & FI']}[p.goal]||['',''])+' · '+(p.months?tr(p.months+' 个月',p.months+' months'):tr('自己的节奏','My own pace'))+' · '+tr('每周 '+p.dpw+' 天',p.dpw+' days a week')+'</p><p>'+tr('已完成 ','Done ')+p.items.filter(i=>(S.pdone||{})[i.id]).length+' / '+p.items.length+'</p><button class="btn" id="rePlan">'+tr('重新制定计划','Re-plan')+'</button>':'<button class="btn primary" id="rePlan">'+tr('制定学习计划','Create a study plan')+'</button>';
  $('#rePlan').onclick=()=>openOnb();
  const mk=markedIds();$('#meMarks').innerHTML='<h3>'+tr('⭐ 我的重点单元','⭐ My bookmarked topics')+'</h3>'+(mk.length?'<div class="chips">'+mk.map(id=>{const c=byId[id];return '<button class="chip b-'+c[1]+' marked" data-id="'+id+'" data-mk="'+id+'"><span class="e">'+c[2]+'</span>'+esc(cv(c).t)+(S.known[id]?' ✓':'')+'</button>';}).join('')+'</div><div class="seg wrapseg" style="margin-top:10px"><button id="mkCards">🃏 '+tr('用闪卡复习重点','Review bookmarks as flashcards')+'</button></div>':'<p class="note">'+tr('在课程右上角按 ☆ 加入重点。','Tap ☆ in any lesson to star it.')+'</p>');
@@ -3851,6 +3963,8 @@ function mergeRemote(r){if(!r)return;
   if(r.days)S.days=Object.assign({},r.days,S.days||{});
   if(r.xp){const a=xpS(),b=r.xp;if((b.t||0)>a.t){a.t=b.t;}a.best=Math.max(a.best||0,b.best||0);for(const k in b.d||{})a.d[k]=Math.max(a.d[k]||0,b.d[k]);}
   if(r.badges)S.badges=Object.assign({},r.badges,S.badges||{});
+  if(r.life)S.life=Object.assign({},r.life,S.life||{});
+  if(r.health&&(!S.health||(r.health.t||0)>(S.health.t||0)))S.health=r.health;
   if(r.plan2&&(!S.plan2||(r.plan2.created||0)>(S.plan2.created||0))){S.plan2=r.plan2;S.pdone=r.pdone||{};}else if(r.plan2&&S.plan2&&r.plan2.created===S.plan2.created)S.pdone=Object.assign({},r.pdone||{},S.pdone||{});
   if((r.updatedAt||0)>(S.updatedAt||0)&&r.cfg)S.cfg=r.cfg;
   if(r.pqDone)S.pqDone=true;
@@ -4185,7 +4299,7 @@ try{const q=new URLSearchParams(location.search).get('stk');if(q){history.replac
 </script>
 
 <script>
-window.APP_V='ig-v25';
+window.APP_V='ig-v26';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
