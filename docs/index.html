@@ -450,7 +450,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;min-width:0}
 .brand b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0D7A63,#17302A);display:grid;place-items:center;font-size:18px;flex:none}
+.brand .logo{width:34px;height:34px;border-radius:10px;overflow:hidden;display:block;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.18)}.brand .logo svg{display:block}
 .abtns{display:flex;align-items:center;gap:8px}
 .abtns .iconbtn{margin:0;width:40px;height:40px;border-radius:999px;background:var(--surface);font-size:18px}
 .chip{font-size:13px;font-weight:700;background:var(--b-money-soft);color:var(--ink);border-radius:999px;padding:6px 11px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -843,7 +843,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 
 <div class="wrap">
 <header class="appbar">
-<div class="brand"><span class="logo">🌱</span><b data-i18n="t1">小树理财</b></div>
+<div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 512 512" width="100%" height="100%"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15392F"/><stop offset="1" stop-color="#0A211A"/></linearGradient><linearGradient id="lgA" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="380" y2="410"><stop offset="0" stop-color="#F0DBA2"/><stop offset=".55" stop-color="#D4AF66"/><stop offset="1" stop-color="#A9813E"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgG)"/><g transform="translate(256 270) scale(1.3) translate(-256 -270)" fill="none" stroke="url(#lgA)" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="16" d="M254 384C254 340 250 300 260 256C280 190 324 156 374 148C370 206 324 248 260 256C226 250 190 234 150 206C192 194 238 216 256 290"/><path stroke-width="13" stroke-opacity=".6" d="M186 392C230 380 280 380 326 392"/></g></svg></span><b data-i18n="t1">小树理财</b></div>
 <div class="abtns"><span class="chip" id="streakChip">🔥 0</span><button class="iconbtn" id="musicBtn" aria-label="音乐">🎵</button><button class="iconbtn gear" id="gearBtn" aria-label="设置">⚙️</button></div>
 </header>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
@@ -4185,7 +4185,7 @@ try{const q=new URLSearchParams(location.search).get('stk');if(q){history.replac
 </script>
 
 <script>
-window.APP_V='ig-v24';
+window.APP_V='ig-v25';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
