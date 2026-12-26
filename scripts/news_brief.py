@@ -42,6 +42,13 @@ INPUT = today's news summaries and market closing prices below. They are your ON
 Rules:
 - Use only facts and numbers from the input; never add outside facts, names, numbers or dates. Every number you write must appear in the input.
 - Keep company, people and organisation names in English (e.g. Bank Negara Malaysia, Nvidia, OPR); Chinese must be natural Simplified Chinese.
+- PLAIN LANGUAGE (very important): the reader is a beginner who gets bored by news-speak. Write the way you would explain it to a friend over teh tarik.
+- Short sentences: about 25 Chinese characters or fewer each. One idea per sentence.
+- Use everyday words instead of market jargon. If a jargon word must stay, explain it once in brackets. Examples: 权重股（市值大、最能带动大盘的股票）, 获利回吐（赚了钱的人先卖出）, 买盘（买的人）, 鹰派（倾向加息）, 收益率（投资每年大约赚多少 %）.
+- Say who did what and why it matters in plain words. Avoid stiff phrases such as 由于…的情况下, 方面, 进行, 予以, 呈现…态势.
+- Never write a sentence that cannot be understood without the article (e.g. "相关概率达到 86%"): say what the number is about, or leave it out.
+- Bad: 由于金融权重股持续获得买盘支撑，马股在午盘时段上升。 Good: 银行股有人买进，带动马股中午走高。
+- English: short, plain sentences too; explain jargon the same way.
 - 'points': the 4-6 most important things today for a Malaysian investor, each one sentence, citing the news ids it comes from.
 - 'markets': one short sentence each for KLCI, US stocks (S&P 500), USD/MYR (ringgit), gold and Brent oil, using the given prices/changes and, where the news explains it, why.
 - 'trend': 2-4 sentences of YOUR analysis of the trend this week and what to watch next. Label it clearly as analysis; no buy/sell advice, no price targets.

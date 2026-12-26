@@ -197,7 +197,14 @@ RULES = """STRICT ACCURACY RULES (most important):
 - You MAY explain a jargon word with a short textbook definition in brackets, e.g. 周期股（业绩跟着经济起伏的股票）.
 - impact: one sentence of GENERAL investing education about this KIND of news, starting like "这类消息通常…" / "News like this usually…". It must not state anything new about this specific event and never give buy/sell advice.
 - tags: "up" or "down" only if the headline itself clearly says something rose/fell or is clearly good/bad news for the sector; otherwise "watch".
-STYLE: Simplified Chinese must be natural everyday Malaysian-Chinese language, short sentences, no copied English sentences. English plain and simple.
+STYLE: Simplified Chinese must be natural everyday Malaysian-Chinese language, no copied English sentences.
+PLAIN LANGUAGE (very important): the reader is a beginner who gets bored by news-speak. Write the way you would explain it to a friend over teh tarik.
+- Short sentences: about 25 Chinese characters or fewer each. One idea per sentence.
+- Use everyday words instead of market jargon. If a jargon word must stay, explain it once in brackets. Examples: 权重股（市值大、最能带动大盘的股票）, 获利回吐（赚了钱的人先卖出）, 买盘（买的人）, 鹰派（倾向加息）, 收益率（投资每年大约赚多少 %）.
+- Say who did what and why it matters in plain words. Avoid stiff phrases such as 由于…的情况下, 方面, 进行, 予以, 呈现…态势.
+- Never write a sentence that cannot be understood without the article (e.g. "相关概率达到 86%"): say what the number is about, or leave it out.
+- Bad: 由于金融权重股持续获得买盘支撑，马股在午盘时段上升。 Good: 银行股有人买进，带动马股中午走高。
+- English: short, plain sentences too; explain jargon the same way.
 NAMES: keep company names, people, organisations, products and tickers in ENGLISH exactly as in the headline (e.g. Kenanga Investment Bank, Gamuda, Huatai Securities, Bank Negara Malaysia); never transliterate or translate names into Chinese. Common terms may add Chinese in brackets, e.g. 隔夜政策利率（OPR）."""
 
 def write(items, feedback=None):
@@ -206,7 +213,7 @@ def write(items, feedback=None):
     prompt = f"""You are writing headline summaries for a bilingual (Chinese/English) investing-education app for beginners in Malaysia.
 {RULES}{fb}
 For EVERY item below return:
-{{"items":[{{"id":"...","title_zh":"plain Chinese headline","title_en":"repeat the original headline exactly","summary_zh":"1-2 short sentences restating the headline plainly","summary_en":"same in English","impact_zh":"这类消息通常…","impact_en":"News like this usually…","tags":[{{"k":"up|down|watch","zh":"2-6 Chinese characters naming who is affected","en":"short"}}],"chart_sym":"klci|usdmyr|spx|aapl|gold|brent or omit"}}],
+{{"items":[{{"id":"...","title_zh":"plain Chinese headline","title_en":"repeat the original headline exactly","summary_zh":"1-2 short sentences restating the headline plainly","summary_en":"same in English","impact_zh":"这类消息通常…（一句白话，说清楚对普通投资者的意思）","impact_en":"News like this usually… (one plain sentence on what it means for ordinary investors)","tags":[{{"k":"up|down|watch","zh":"2-6 Chinese characters naming who is affected","en":"short"}}],"chart_sym":"klci|usdmyr|spx|aapl|gold|brent or omit"}}],
 "irrelevant":["ids of headlines clearly NOT about business, markets, companies or the economy (sports, crime, festivals, accidents, celebrity, adverts)"]}}
 Items:
 """ + '\n'.join(json.dumps(s, ensure_ascii=False) for s in items)

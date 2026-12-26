@@ -113,8 +113,15 @@ STRICT RULES:
 - Every sentence you write must list the ids of the source sentences that support it in "c". A sentence with no support must not be written.
 - Never add facts, names, numbers, dates, quotes, causes or outcomes that are not in the cited sentences. Keep forecasts/claims/plans as forecasts/claims/plans and say who said them.
 - Chinese: natural Simplified Chinese, short paragraphs. Keep company names, people (do not transliterate names, e.g. write Rob Bonta, not 罗伯·邦塔), organisations, products, tickers and technical terms in ENGLISH (e.g. Nvidia, Bank Negara Malaysia, OPR, Bursa Malaysia, Jensen Huang); for common terms you may add Chinese in brackets the first time, e.g. 隔夜政策利率（OPR）. Do not force-translate proper names.
-- Cover the whole story: what happened, who, numbers, why (as reported), reactions, what comes next (as reported). Do not shorten into a summary; 4-8 paragraphs.
-- 'meaning' is YOUR analysis for a beginner: what this means for markets, sectors and ordinary investors in Malaysia. It may use general economic knowledge but no new facts about this event; write it as analysis.
+- Cover the main story: what happened, who, the key numbers, why (as reported), and what comes next (as reported). 3-5 SHORT paragraphs of 2-3 sentences each; leave out minor details so a beginner reads it to the end.
+PLAIN LANGUAGE (very important): the reader is a beginner who gets bored by news-speak. Write the way you would explain it to a friend over teh tarik.
+- Short sentences: about 25 Chinese characters or fewer each. One idea per sentence.
+- Use everyday words instead of market jargon. If a jargon word must stay, explain it once in brackets. Examples: 权重股（市值大、最能带动大盘的股票）, 获利回吐（赚了钱的人先卖出）, 买盘（买的人）, 鹰派（倾向加息）, 收益率（投资每年大约赚多少 %）.
+- Say who did what and why it matters in plain words. Avoid stiff phrases such as 由于…的情况下, 方面, 进行, 予以, 呈现…态势.
+- Never write a sentence that cannot be understood without the article (e.g. "相关概率达到 86%"): say what the number is about, or leave it out.
+- Bad: 由于金融权重股持续获得买盘支撑，马股在午盘时段上升。 Good: 银行股有人买进，带动马股中午走高。
+- English: short, plain sentences too; explain jargon the same way.
+- 'meaning' is YOUR analysis for a beginner, in 3 short plain sentences: first what this means for an ordinary investor in Malaysia, then which sectors or markets it touches. It may use general economic knowledge but no new facts about this event; write it as analysis.
 - 'stocks': only symbols from the ALLOWED STOCKS list, only when the story clearly concerns that company or its sector; effect is up/down/mixed/watch, with a one-sentence reason. Empty list if none fit.
 - 'keywords': 4-8 lowercase English names/topics for linking related news over time. Use plain canonical names: countries ("japan"), companies ("nvidia"), people ("jensen huang"), institutions ("bank of japan"), themes ("gdp", "opr", "palm oil", "data centre")."""
 
@@ -127,10 +134,10 @@ ALLOWED STOCKS:
 EVENT HEADLINES: {json.dumps([i['title'] for i in event['items']][:5], ensure_ascii=False)}
 Return JSON:
 {{"title_zh":"...","title_en":"...",
-"lead_zh":[{{"t":"sentence","c":[ids]}}],"lead_en":[...],            // 2 sentences: the core of the story
+"lead_zh":[{{"t":"sentence","c":[ids]}}],"lead_en":[...],            // 1-2 short plain sentences: the core of the story, readable on its own
 "article_zh":[[{{"t":"sentence","c":[ids]}}, ...], ...],"article_en":[[...]],   // paragraphs of sentences
 "points":[{{"zh":"key fact or number","en":"...","c":[ids]}}],          // 3-6
-"meaning_zh":"3-5 sentences","meaning_en":"...",
+"meaning_zh":"3 short plain sentences","meaning_en":"...",
 "stocks":[{{"y":"symbol from list","effect":"up|down|mixed|watch","zh":"reason","en":"reason"}}],
 "keywords":["..."],"country":"my if the story is mainly about Malaysia, otherwise global","industry":"one of {industries}","irrelevant":false}}   // irrelevant=true if this is not about business/markets/economy
 SOURCE SENTENCES:
