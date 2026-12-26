@@ -396,7 +396,7 @@ svg.chart .ctext{fill:var(--bg);font-size:12.5px;font-weight:700}
 
 #settings .sethead h2{display:flex;align-items:center;gap:10px;font-size:22px}
 .setback{border:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;min-height:40px}
-.setver{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0}
+.setver{text-align:center;font-size:12px;color:var(--muted);margin:16px 0 8px}
 .setmenu{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .setmenu[hidden]{display:none!important}
 .setmenu button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;min-height:54px}
@@ -3677,13 +3677,14 @@ function renderSettings(){renderSettingsBody();setTimeout(fillSys,0);const B=$('
  const secs=[...B.querySelectorAll(':scope>section')];
  const titles=secs.map(x=>{const h=x.querySelector('h3');return h?h.textContent.trim():'';});
  const menu=document.createElement('div');menu.className='setmenu';
- menu.innerHTML=titles.map((t,i)=>'<button data-sec="'+i+'"><span>'+esc(t)+'</span><span class="chev">›</span></button>').join('')+'<p class="setver">'+tr('版本','Version')+' '+esc(window.APP_V||'web')+'</p>';
+ menu.innerHTML=titles.map((t,i)=>'<button data-sec="'+i+'"><span>'+esc(t)+'</span><span class="chev">›</span></button>').join('');
  B.querySelector('.sethead').after(menu);
+ {const v=document.createElement('p');v.id='setVer';v.className='setver';v.textContent=tr('版本 ','Version ')+(window.APP_V||'web');menu.after(v);}
  menu.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{setSec=+b.dataset.sec;navPush({k:'set',sub:setSec});showSet();});
  showSet();}
 function showSet(){const B=$('#setBody');if(!B)return;const secs=[...B.querySelectorAll(':scope>section')],menu=B.querySelector('.setmenu'),h=B.querySelector('.sethead h2');
  if(setSec!=null&&!secs[setSec])setSec=null;
- secs.forEach((x,i)=>{x.hidden=i!==setSec;});if(menu)menu.hidden=setSec!=null;
+ secs.forEach((x,i)=>{x.hidden=i!==setSec;});if(menu)menu.hidden=setSec!=null;{const v=$('#setVer');if(v)v.hidden=setSec!=null;}
  const t=setSec!=null?secs[setSec].querySelector('h3').textContent.trim():tr('设置','Settings');
  h.innerHTML=setSec!=null?'<button class="setback" id="setBack">‹ '+tr('设置','Settings')+'</button><span>'+esc(t)+'</span>':esc(t);
  const bk=$('#setBack');if(bk)bk.onclick=()=>navBack('set');$('#settings').scrollTop=0;}
@@ -4073,7 +4074,7 @@ try{const q=new URLSearchParams(location.search).get('stk');if(q){history.replac
 </script>
 
 <script>
-window.APP_V='ig-v22';
+window.APP_V='ig-v23';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
