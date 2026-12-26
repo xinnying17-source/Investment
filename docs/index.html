@@ -161,7 +161,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rrow .rin{flex:1 1 120px;min-width:0;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink)}
 .rres{margin:0}
 .rdrill .rnew{align-self:flex-start}
-.phub{margin-top:18px}
+.phub{margin:18px 0 20px}
+.trow>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:821px){.trow>:last-child:nth-child(odd){grid-column:auto}.trow>:last-child:nth-child(4n+3){grid-column:span 2}}
+h1 small,h2 small,h3 small{font-family:var(--body);letter-spacing:0}
 .tracks{margin-top:18px}.track.done{border-color:var(--good,#0E8565)}.track.done small{color:var(--good,#0E8565);font-weight:700}
 .phub h3 small{font-weight:400;margin-left:6px}
 .lsearch{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);margin:4px 0 10px}
@@ -3294,7 +3297,9 @@ function openArticle(id,fromHist){const v=artEl();
    el.querySelectorAll('[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openArticle(a.dataset.rel);});}).catch(()=>{});};
  const hit=window._nItems&&window._nItems[id];if(hit&&hit.article_zh)return show(hit);
  nGet('news_items?select=*&id=eq.'+id).then(r=>{if(r[0])show(r[0]);});}
-function renderNews(){const root=$('#newsRoot');if(!root)return;
+// Keep a horizontal chip bar where it was after a re-render, and the selected chip in view
+function keepChip(bar,x){if(!bar)return;bar.scrollLeft=x;const on=bar.querySelector('.on');if(!on)return;const b=bar.getBoundingClientRect(),r=on.getBoundingClientRect();if(r.left<b.left)bar.scrollLeft+=r.left-b.left-12;else if(r.right>b.right)bar.scrollLeft+=r.right-b.right+12;}
+function renderNews(){const root=$('#newsRoot');if(!root)return;const _sx=($('#nInd')||{}).scrollLeft||0;
  const c=window.APP_CONFIG;if(!c||!c.SUPABASE_URL||/YOUR-PROJECT/.test(c.SUPABASE_URL)){root.innerHTML='<div class="panel"><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p>'+tr('财经新闻需要每天连接外部资料，只在 App 版提供。','Financial news needs a daily connection to outside data, so it is only available in the App version.')+'</p><p><a href="https://xinnying17-source.github.io/Investment/#news" target="_blank" rel="noopener">'+tr('打开 App 版的财经新闻 ↗','Open financial news in the App ↗')+'</a></p></div>';return;}
  const inds=NEWS_I[newsC],from=dayStr(new Date(Date.now()-(newsRange==='today'?1:7)*864e5)),oneDay=/^\d{4}-\d{2}-\d{2}$/.test(newsRange),wk=dayStr(new Date(Date.now()-7*864e5));
  root.innerHTML='<div class="section"><div class="nhead"><div><h2>'+tr('📰 财经新闻','📰 Financial news')+'</h2><p class="lead" id="nMeta">'+tr('载入中…','Loading…')+'</p></div><div class="nbtns"><button class="btn" id="nStocks">📈 '+tr('股票','Stocks')+'</button><button class="btn nrefresh" id="nRefresh">🔄 '+tr('刷新','Refresh')+'</button></div></div>'+'<div class="ntools"><button class="nchip" id="nSearch">🔍 '+tr('搜索新闻','Search news')+'</button><button class="nchip" id="nWeek">🗓️ '+tr('本周回顾','This week')+'</button></div><div id="nBrief"></div><div class="wstrip" id="wStrip"></div>'+
@@ -3315,6 +3320,7 @@ function renderNews(){const root=$('#newsRoot');if(!root)return;
  $('#nSearch').onclick=()=>openNewsSearch();$('#nWeek').onclick=()=>openWeek();
  $('#nRefresh').onclick=()=>{const before=window._nTop||'';newsCache={};window._nRefreshFrom=before;renderNews();const b=$('#nRefresh');b.disabled=true;b.textContent='⏳ '+tr('刷新中…','Refreshing…');};
  root.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{newsRange=b.dataset.nr;renderNews();});{const ds=$('#nDate');if(ds)ds.onchange=()=>{if(ds.value){newsRange=ds.value;renderNews();}};}
+ keepChip($('#nInd'),_sx);
  root.querySelectorAll('[data-ni]').forEach(b=>b.onclick=()=>{newsI=b.dataset.ni;renderNews();});
  const L=(o,f)=>o[f+'_'+(isEN()?'en':'zh')]||o[f+'_zh']||o[f+'_en']||'';
  Promise.all([nGet('news_meta?k=eq.last_run&select=v'),nGet('market_snap?select=*'),nGet('news_items?select=industry,day&country=eq.'+newsC+'&day=gte.'+wk)]).then(([meta,mk,cnt])=>{
@@ -3999,7 +4005,7 @@ try{const q=new URLSearchParams(location.search).get('stk');if(q){history.replac
 </script>
 
 <script>
-window.APP_V='ig-v20';
+window.APP_V='ig-v21';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
