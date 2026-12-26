@@ -561,6 +561,13 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .seg.wrapseg button{border:1px solid var(--line);border-radius:12px}
 #setBody textarea{width:100%;font:inherit;font-size:12px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px}
 #setBody section .obrow{width:100%}
+/* formulas */
+.fml{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 8px}.fml>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}.fml>summary::-webkit-details-marker{display:none}
+.fml>summary b{flex:1}.fml .fe{font-size:20px}.fml[open]>summary .chev{transform:rotate(90deg)}.fml .chev{transition:transform .2s;color:var(--muted)}
+.fbody{padding:0 14px 14px}.fbody>p{margin:0 0 10px}.fform{display:block;background:var(--surface2);border-radius:10px;padding:8px 10px;font-size:13.5px;margin-bottom:10px;white-space:normal;line-height:1.6}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}.fin label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}.fin input,.ftest input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.fout{display:grid;gap:6px;margin-bottom:10px}.fout div{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:var(--surface2);font-size:14px}.fout .main{background:var(--b-money-soft,#E6F5EE);font-size:15.5px}.fout b{font-variant-numeric:tabular-nums}
+.ftest{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ftest input{flex:1 1 140px}.ftest .fres{flex-basis:100%;margin:0}.fbtns{display:flex;flex-wrap:wrap;gap:8px}
 /* fun layer */
 .xpfloat{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-50%);font-weight:800;font-size:15px;color:#fff;background:var(--good,#0E8565);padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18);animation:xpup 1.1s ease-out forwards}
 @keyframes xpup{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-80%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
@@ -2542,7 +2549,7 @@ function closeArt(){const v=$('#artView');if(v){v.hidden=true;v.style.transform=
 let skipPop=0;
 function navDrop(kind){// close right away (synchronously) and drop our history entry; the resulting popstate is ignored
  if(NAV.length&&NAV[NAV.length-1].k===kind){NAV.pop();skipPop++;try{history.back();}catch(e){skipPop--;}}}
-function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else if(e.rules)openRules(true);else if(e.replay)openReplay(true,e.replay);else if(e.guide)openGuide(true);else if(e.miss)openMiss(true);else if(e.wq)openWeekQuiz(true);else if(e.notes)openNotes(true);else openArticle(e.id,true);}
+function reopen(e){if(e.k==='pg'){pgSec[e.v]=null;return pager(e.v);}if(e.unit)return openUnit(e.unit,true);if(e.fml)return openFormulas(true);if(e.brief)openBrief(e.brief,true);else if(e.stock)openStock(e.stock,true);else if(e.list)openStockList(true);else if(e.dca)openDca(e.dca,true);else if(e.etfcmp)openEtfCmp(true);else if(e.week)openWeek(true);else if(e.nsearch)openNewsSearch(true);else if(e.rules)openRules(true);else if(e.replay)openReplay(true,e.replay);else if(e.guide)openGuide(true);else if(e.miss)openMiss(true);else if(e.wq)openWeekQuiz(true);else if(e.notes)openNotes(true);else openArticle(e.id,true);}
 function navBack(kind){if(kind==='pg'){const top=NAV[NAV.length-1];navDrop('pg');if(top&&top.k==='pg'){pgSec[top.v]=null;pager(top.v);toTop();}else Object.keys(pgSec).forEach(k=>{pgSec[k]=null;pager(k);});return;}if(kind==='set'){const top=NAV[NAV.length-1];if(top&&top.k==='set'&&top.sub!=null){navDrop('set');setSec=null;showSet();}else closeSettings();return;}if(kind==='art'){const wasTop=NAV.length&&NAV[NAV.length-1].k==='art';navDrop('art');const prev=NAV[NAV.length-1];if(wasTop&&prev&&prev.k==='art')reopen(prev);else closeArt();}else closeCard();}
 window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return;}const top=NAV.pop();if(!top)return;const prev=NAV[NAV.length-1];
  if(top.k==='art'){if(prev&&prev.k==='art')reopen(prev);else closeArt();}
@@ -3050,8 +3057,8 @@ function practiceHub(){const due=jDue(S.paper).length,ap=appliedN(),mn=missList(
   row('miss','📕',tr('错题本','Mistakes'),mn?mn:'')+row('wq','📝',tr('每周小测','Weekly quiz'),wq)+
   row('rules','📜',tr('投资守则','My rules'),S.rules?'✓':'')+row('replay','⏪',tr('历史回放','Crash replay'),'')+
   row('journal','📓',tr('交易日记','Journal'),due?tr(due+' 待回顾',due+' due'):'')+row('guide','🇲🇾',tr('马来西亚实操','Malaysia how-to'),'')+
-  row('notes','🗒️',tr('我的笔记','My notes'),'')+'</div></div>';}
-function bindHub(root){root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const k=b.dataset.ph;if(k==='miss')openMiss();else if(k==='wq')openWeekQuiz();else if(k==='notes')openNotes();else if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();else{location.hash='paper';show('paper');toTop();}});}
+  row('fml','🧮',tr('财务公式','Finance formulas'),FML.length+'')+row('notes','🗒️',tr('我的笔记','My notes'),'')+'</div></div>';}
+function bindHub(root){root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const k=b.dataset.ph;if(k==='miss')openMiss();else if(k==='wq')openWeekQuiz();else if(k==='notes')openNotes();else if(k==='fml')openFormulas();else if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();else{location.hash='paper';show('paper');toTop();}});}
 
 // ===== News-driven lessons: details, translations, tasks, drills
 Object.assign(C_EN,{
@@ -3203,7 +3210,8 @@ function openNotes(fromHist){const v=artEl(),A=S.applied||{},P=S.paper||{},J=(P.
 function lessonText(c){const v=cv(c),x=xv(c[0]),t=(TERMS.find(z=>z[0]===c[0])||[0,[]])[1];return [v.t,v.sub,v.one,v.ex,v.trap].concat(x.deep,t).join(' ').toLowerCase();}
 function searchLessons(q){q=q.trim().toLowerCase();if(!q)return [];const hits=[];for(const c of C){const v=cv(c),tt=(v.t+' '+v.sub).toLowerCase();const s=tt.includes(q)?2:lessonText(c).includes(q)?1:0;if(s)hits.push([s,c]);}return hits.sort((a,b)=>b[0]-a[0]).slice(0,12).map(h=>h[1]);}
 function bindSearch(root){const i=root.querySelector('#lSearch'),o=root.querySelector('#lHits');if(!i)return;
- i.oninput=()=>{const r=searchLessons(i.value);o.innerHTML=i.value.trim()?(r.length?r.map(c=>{const v=cv(c);return '<button class="lrow2'+(S.known[c[0]]?' done':'')+'" data-open="'+c[0]+'"><span class="lem">'+c[2]+'</span><span class="ltx"><b>'+esc(v.t)+'</b><small>'+esc(v.one)+'</small></span></button>';}).join(''):'<p class="note">'+tr('找不到相关的课。','No matching lessons.')+'</p>'):'';
+ i.oninput=()=>{const r=searchLessons(i.value),q=i.value.trim().toLowerCase(),fm=q?FML.filter(f=>(f[3].join(' ')+' '+f[4].join(' ')).toLowerCase().includes(q)).slice(0,3):[];o.innerHTML=fm.map(f=>'<button class="lrow2" data-fml="'+f[0]+'"><span class="lem">'+f[2]+'</span><span class="ltx"><b>🧮 '+esc(L2(f[3]))+'</b><small>'+esc(L2(f[4]))+'</small></span></button>').join('')+(i.value.trim()?(r.length||fm.length?r.map(c=>{const v=cv(c);return '<button class="lrow2'+(S.known[c[0]]?' done':'')+'" data-open="'+c[0]+'"><span class="lem">'+c[2]+'</span><span class="ltx"><b>'+esc(v.t)+'</b><small>'+esc(v.one)+'</small></span></button>';}).join(''):'<p class="note">'+tr('找不到相关的课。','No matching lessons.')+'</p>'):'');
+  o.querySelectorAll('[data-fml]').forEach(b=>b.onclick=()=>{openFormulas();const d=document.querySelector('.fml[data-f="'+b.dataset.fml+'"]');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50);}});
   o.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.open);});};}
 // ===== Today: the lesson behind today's news
 function pickNewsLesson(rows){let best=null;
@@ -3213,6 +3221,109 @@ function todayLesson(){const box=$('#todayLesson');if(!box||!isApp())return;cons
  nGet('news_items?select=title_zh,title_en&day=gte.'+dd+'&order=published_at.desc&limit=30').then(rows=>{const b=$('#todayLesson');if(!b||!rows)return;const best=pickNewsLesson(rows);
   if(!best)return;const v=cv(byId[best.id]);b.innerHTML='<button class="cta soft" id="tlGo"><span>📰</span><span><b>'+tr('今天新闻提到「'+esc(best.w)+'」','Today’s news mentions “'+esc(best.w)+'”')+'</b><small>'+tr('看这一课：','Learn: ')+byId[best.id][2]+' '+esc(v.t)+'</small></span><span>→</span></button>';
   $('#tlGo').onclick=()=>{lastTab='intro';openCard(best.id);};}).catch(()=>{});}
+// ===== Finance formulas: plain meaning + formula + live calculator + "test me" (no AI, no network) =====
+const FCAT=[['loan','💳',['借贷','Borrowing']],['grow','🌱',['储蓄与增长','Saving & growth']],['biz','🏢',['看懂公司','Company numbers']],['val','🏷️',['估值','Valuation']]];
+const pmt=(P,ra,y)=>{const r=ra/1200,n=y*12;return r?P*r/(1-Math.pow(1+r,-n)):P/n;};
+const flatEIR=(P,ra,y)=>{const n=y*12,m=(P+P*ra/100*y)/n;let lo=0,hi=1;for(let i=0;i<80;i++){const mid=(lo+hi)/2;(mid?P*mid/(1-Math.pow(1+mid,-n)):P/n)>m?hi=mid:lo=mid;}return lo*1200;};
+// [id, cat, emoji, [zh,en], [meaning zh,en], formula, inputs [[key,[zh,en],default,unit]], fn(v)=>[[label[zh,en],value,unit]] (first = main answer), [tip zh,en], lesson]
+const FML=[
+ ['loanpay','loan','🏠',['贷款月供','Loan monthly payment'],['房贷、大部分银行贷款都是「余额递减」：每月还一样多，但前期大多是利息，后期大多是本金。','Home loans and most bank loans are "reducing balance": the same payment each month, mostly interest early on and mostly principal later.'],
+  'M = P × r ÷ (1 − (1 + r)^−n)　r = 年利率÷12，n = 月数',[['P',['借款','Loan amount'],300000,'RM'],['ra',['年利率','Interest rate'],4,'%'],['y',['年数','Years'],35,'y']],
+  v=>{const m=pmt(v.P,v.ra,v.y),tot=m*v.y*12;return [[['每月还','Monthly payment'],m,'RM'],[['总共还','Total paid'],tot,'RM'],[['其中利息','Of which interest'],tot-v.P,'RM'],[['第一个月利息','First month interest'],v.P*v.ra/1200,'RM']];},
+  ['年数拉长，月供变少，但总利息多很多。试试把 35 年改成 25 年。','A longer loan means a smaller payment but much more interest. Try 25 years instead of 35.'],'borrow'],
+ ['flat','loan','🚗',['固定利率（车贷）','Flat rate (car loan)'],['车贷、个人贷款常用「固定利率」：利息按原本借的全额算，就算你已经还了一半也一样。所以真实利率比看起来高。','Car and personal loans often use a flat rate: interest is charged on the full original amount even after you have repaid half, so the real rate is higher than it looks.'],
+  '总利息 = P × 利率 × 年数　月供 = (P + 总利息) ÷ 月数',[['P',['借款','Loan amount'],80000,'RM'],['ra',['固定年利率','Flat rate'],3,'%'],['y',['年数','Years'],9,'y']],
+  v=>{const I=v.P*v.ra/100*v.y;return [[['真实年利率（约）','Effective rate (approx.)'],flatEIR(v.P,v.ra,v.y),'%'],[['每月还','Monthly payment'],(v.P+I)/(v.y*12),'RM'],[['总利息','Total interest'],I,'RM']];},
+  ['比较贷款时，看「真实年利率」（EIR），不要只看固定利率。','When comparing loans, look at the effective rate (EIR), not just the flat rate.'],'borrow'],
+ ['card','loan','💳',['信用卡利息','Credit card interest'],['没有全额还清，没还的部分每天都在算利息。','If you do not pay in full, the unpaid part is charged interest every day.'],
+  '利息 ≈ 欠款 × 年利率 ÷ 365 × 天数',[['B',['欠款','Unpaid balance'],5000,'RM'],['ra',['年利率','Interest rate'],18,'%'],['d',['天数','Days'],30,'d']],
+  v=>[[['利息','Interest'],v.B*v.ra/100/365*v.d,'RM'],[['一年下来（不还）','Over a year (unpaid)'],v.B*v.ra/100,'RM']],
+  ['只还最低还款额，欠款会很久都还不完。最好每个月全额还清。','Paying only the minimum keeps you in debt for a long time. Pay in full every month if you can.'],'card'],
+ ['dsr','loan','⚖️',['债务收入比（DSR）','Debt service ratio (DSR)'],['每个月收入中有多少拿去还债。银行批贷款时会看这个。','How much of your monthly income goes to debt payments. Banks look at this when approving a loan.'],
+  'DSR = 每月还债总额 ÷ 每月净收入 × 100%',[['D',['每月还债','Monthly debt payments'],1800,'RM'],['I',['每月净收入','Monthly net income'],4500,'RM']],
+  v=>[[['DSR','DSR'],v.D/v.I*100,'%'],[['剩下可用','Left to spend'],v.I-v.D,'RM']],
+  ['比例越高，生活越紧，也越难再借钱。每家银行的标准不一样。','The higher it is, the tighter your budget and the harder it is to borrow more. Each bank has its own limit.'],'budget'],
+ ['emerg','grow','🛟',['紧急预备金','Emergency fund'],['突然没工作或要看病时，可以撑几个月的钱。','Money to live on for a few months if you lose your job or fall sick.'],
+  '预备金 = 每月必要开销 × 月数',[['E',['每月必要开销','Monthly essentials'],2500,'RM'],['m',['要撑几个月','Months to cover'],6,'m']],
+  v=>[[['目标金额','Target'],v.E*v.m,'RM']],['常见建议是 3–6 个月，放在随时拿得到的地方，例如储蓄户口或定存。','A common guide is 3–6 months, kept somewhere easy to reach such as savings or fixed deposits.'],'emergency'],
+ ['fv','grow','📈',['未来值（复利）','Future value (compound)'],['今天的钱，用固定回报滚几年后会变多少。','What money today grows to after some years at a fixed return.'],
+  'FV = PV × (1 + r)^n',[['PV',['现在的钱','Money today'],10000,'RM'],['r',['每年回报','Yearly return'],5,'%'],['n',['年数','Years'],20,'y']],
+  v=>{const f=v.PV*Math.pow(1+v.r/100,v.n);return [[['未来值','Future value'],f,'RM'],[['赚到','Gain'],f-v.PV,'RM']];},['时间越长，复利效果越明显。','The longer the time, the bigger the compounding effect.'],'compound'],
+ ['pv','grow','⏪',['现值（折现）','Present value (discounting)'],['未来的一笔钱，等于今天的多少钱。因为今天的钱可以先拿去赚利息。','What a future sum is worth today, because money today can earn interest first.'],
+  'PV = FV ÷ (1 + r)^n',[['FV',['未来的钱','Future amount'],10000,'RM'],['r',['折现率','Discount rate'],5,'%'],['n',['几年后','Years away'],10,'y']],
+  v=>[[['今天值','Worth today'],v.FV/Math.pow(1+v.r/100,v.n),'RM']],['「10 年后给你 RM10,000」不等于今天的 RM10,000。','"RM10,000 in 10 years" is not the same as RM10,000 today.'],'compound'],
+ ['r72','grow','✌️',['72 法则','Rule of 72'],['快速估算钱翻一倍要几年。','A quick way to estimate how long money takes to double.'],
+  '翻倍年数 ≈ 72 ÷ 年回报 %',[['r',['每年回报','Yearly return'],6,'%']],
+  v=>[[['大约翻倍年数','Years to double (approx.)'],72/v.r,'y'],[['精确年数','Exact years'],Math.log(2)/Math.log(1+v.r/100),'y']],['反过来也能用：通胀 3%，钱的购买力大约 24 年减半。','It works in reverse too: at 3% inflation, buying power halves in about 24 years.'],'compound'],
+ ['real','grow','🍜',['实际回报（扣通胀）','Real return (after inflation)'],['回报扣掉通胀，才是你真正多买到的东西。','Return minus inflation is what you can really buy more of.'],
+  '实际回报 = (1 + 回报) ÷ (1 + 通胀) − 1',[['n',['名义回报','Nominal return'],3.5,'%'],['i',['通胀率','Inflation'],2.5,'%']],
+  v=>[[['实际回报','Real return'],((1+v.n/100)/(1+v.i/100)-1)*100,'%']],['定存利息低过通胀，钱其实在变小。','If deposit interest is below inflation, your money is really shrinking.'],'inflation'],
+ ['ear','grow','🔁',['有效年利率','Effective annual rate'],['一年算几次利息，会让真实回报比写的年利率高一点。','Compounding several times a year makes the real yearly rate a bit higher than the quoted one.'],
+  'EAR = (1 + 年利率 ÷ m)^m − 1　m = 一年算几次',[['r',['写的年利率','Quoted rate'],12,'%'],['m',['一年算几次','Times per year'],12,'x']],
+  v=>[[['有效年利率','Effective rate'],(Math.pow(1+v.r/100/v.m,v.m)-1)*100,'%']],['比较两个产品时，用同一个算法比。','Compare two products on the same basis.'],'fd'],
+ ['cagr','grow','📊',['年化回报（CAGR）','Annual growth rate (CAGR)'],['几年总共涨了多少，平均下来等于每年涨多少。','Spreads a multi-year gain into an average yearly rate.'],
+  'CAGR = (期末 ÷ 期初)^(1 ÷ 年数) − 1',[['a',['期初','Start value'],10000,'RM'],['b',['期末','End value'],16000,'RM'],['n',['年数','Years'],5,'y']],
+  v=>[[['年化回报','CAGR'],(Math.pow(v.b/v.a,1/v.n)-1)*100,'%'],[['总回报','Total return'],(v.b/v.a-1)*100,'%']],['5 年涨 60% 不等于每年 12%。','Up 60% in 5 years is not 12% a year.'],'compound'],
+ ['roi','grow','💰',['投资回报率（ROI）','Return on investment (ROI)'],['赚到的钱占你投入多少。','How much you made compared with what you put in.'],
+  'ROI = (最后价值 − 成本) ÷ 成本 × 100%',[['c',['成本（含手续费）','Cost (incl. fees)'],5000,'RM'],['v',['最后价值（含股息）','Final value (incl. dividends)'],5600,'RM']],
+  v=>[[['ROI','ROI'],(v.v-v.c)/v.c*100,'%'],[['赚到','Gain'],v.v-v.c,'RM']],['记得把手续费和股息算进去，也要看用了几年。','Include fees and dividends, and remember how many years it took.'],'fees'],
+ ['margin','biz','🧾',['毛利率与净利率','Gross & net margin'],['每卖 RM100，扣掉成本后剩多少；再扣掉所有开销和税后又剩多少。','Out of every RM100 of sales, how much is left after direct costs, and after all expenses and tax.'],
+  '毛利率 = (营业额 − 成本) ÷ 营业额　净利率 = 净利 ÷ 营业额',[['R',['营业额','Revenue'],1000000,'RM'],['C',['直接成本','Cost of sales'],600000,'RM'],['N',['净利','Net profit'],120000,'RM']],
+  v=>[[['毛利率','Gross margin'],(v.R-v.C)/v.R*100,'%'],[['净利率','Net margin'],v.N/v.R*100,'%']],['和同行业的公司比，才看得出高还是低。','Compare with companies in the same industry to judge high or low.'],'statements'],
+ ['current','biz','🚰',['流动比率','Current ratio'],['一年内要还的钱，公司手上的短期资产够不够还。','Whether a company\u2019s short-term assets cover the bills due within a year.'],
+  '流动比率 = 流动资产 ÷ 流动负债',[['A',['流动资产','Current assets'],500000,'RM'],['L',['流动负债','Current liabilities'],400000,'RM']],
+  v=>[[['流动比率','Current ratio'],v.A/v.L,'x']],['低于 1 表示短期的钱可能不够付账单。','Below 1 means short-term money may not cover the bills.'],'statements'],
+ ['de','biz','🏋️',['负债权益比','Debt-to-equity'],['公司用了多少借来的钱，和股东自己的钱比。','How much borrowed money a company uses compared with shareholders\u2019 money.'],
+  '负债权益比 = 总借贷 ÷ 股东权益',[['D',['总借贷','Total borrowings'],300000,'RM'],['E',['股东权益','Equity'],600000,'RM']],
+  v=>[[['负债权益比','Debt-to-equity'],v.D/v.E,'x']],['借得越多，好的时候赚更多，坏的时候也更危险。','More debt boosts gains in good times and raises risk in bad times.'],'statements'],
+ ['roe','biz','🎯',['股东权益回报率（ROE）','Return on equity (ROE)'],['股东每投入 RM100，公司一年赚回多少。','How much profit the company makes each year for every RM100 of shareholders\u2019 money.'],
+  'ROE = 净利 ÷ 股东权益 × 100%',[['N',['净利','Net profit'],90000,'RM'],['E',['股东权益','Equity'],600000,'RM']],
+  v=>[[['ROE','ROE'],v.N/v.E*100,'%']],['ROE 高可能是赚钱能力好，也可能是借很多钱，要一起看负债。','A high ROE can mean a strong business, or lots of debt; check debt too.'],'fundamental'],
+ ['be','biz','⚖️',['盈亏平衡点','Break-even point'],['要卖多少件，才刚好不亏钱。','How many units you must sell just to stop losing money.'],
+  '平衡点 = 固定成本 ÷ (售价 − 每件变动成本)',[['F',['每月固定成本','Monthly fixed costs'],6000,'RM'],['p',['售价','Price'],8,'RM'],['c',['每件成本','Cost per unit'],3,'RM']],
+  v=>[[['每月要卖','Units to sell'],v.F/(v.p-v.c),'u'],[['每天约','Per day (30 days)'],v.F/(v.p-v.c)/30,'u']],['阿明面包店：租金和工资是固定成本，面粉是变动成本。','Ah Ming\u2019s bakery: rent and wages are fixed; flour is variable.'],'statements'],
+ ['dep','biz','🔧',['直线折旧','Straight-line depreciation'],['机器、车子会慢慢变旧，每年把一部分价值算成开销。','Machines and vehicles wear out, so part of their value counts as a cost each year.'],
+  '每年折旧 = (买价 − 残值) ÷ 使用年数',[['c',['买价','Cost'],50000,'RM'],['s',['残值','Salvage value'],5000,'RM'],['n',['使用年数','Useful life'],5,'y']],
+  v=>[[['每年折旧','Yearly depreciation'],(v.c-v.s)/v.n,'RM']],['折旧会降低账面利润，但不是真的付出现金。','Depreciation lowers reported profit but is not cash going out.'],'statements'],
+ ['fcf','biz','💧',['自由现金流','Free cash flow'],['公司做生意收到的现金，扣掉买机器厂房后，真正剩下可以自由用的钱。','Cash from the business minus spending on equipment and buildings: the money truly free to use.'],
+  '自由现金流 = 营运现金流 − 资本开支',[['o',['营运现金流','Operating cash flow'],200000,'RM'],['x',['资本开支','Capital spending'],80000,'RM']],
+  v=>[[['自由现金流','Free cash flow'],v.o-v.x,'RM']],['利润好看但自由现金流一直是负的，要小心。','Be careful if profit looks good but free cash flow is always negative.'],'statements'],
+ ['pe','val','🏷️',['每股盈利与本益比','EPS & P/E'],['每股赚多少，和股价是盈利的几倍。','How much profit each share earns, and how many times that the price is.'],
+  'EPS = 净利 ÷ 股数　P/E = 股价 ÷ EPS',[['N',['净利','Net profit'],50000000,'RM'],['s',['股数','Shares'],400000000,'u'],['p',['股价','Share price'],1.8,'RM']],
+  v=>{const e=v.N/v.s;return [[['P/E','P/E'],v.p/e,'x'],[['EPS','EPS'],e,'RM']];},['P/E 低不一定便宜，可能是公司前景不好。','A low P/E is not always cheap; the outlook may be poor.'],'pe'],
+ ['dy','val','🍰',['股息率','Dividend yield'],['用现在的股价买入，每年股息大约是几 %。','The yearly dividend as a percentage of the share price you pay.'],
+  '股息率 = 每股股息 ÷ 股价 × 100%',[['d',['每股股息（一年）','Dividend per share (year)'],0.09,'RM'],['p',['股价','Share price'],1.8,'RM']],
+  v=>[[['股息率','Dividend yield'],v.d/v.p*100,'%']],['股价跌，股息率会变高，但不代表公司变好。','When the price falls the yield rises, which does not mean the company got better.'],'dividend'],
+ ['npv','val','🧮',['净现值（NPV）','Net present value (NPV)'],['一个投资未来每年带来的钱，折回今天后，减掉一开始投入的钱。大于 0 才划算。','Future yearly cash from an investment, discounted to today, minus what you put in. Worth it only if above 0.'],
+  'NPV = −投入 + Σ 每年现金 ÷ (1 + r)^t',[['c',['一开始投入','Upfront cost'],20000,'RM'],['f',['每年带来','Cash per year'],5000,'RM'],['n',['年数','Years'],5,'y'],['r',['折现率','Discount rate'],8,'%']],
+  v=>{let s=-v.c;for(let t=1;t<=Math.round(v.n);t++)s+=v.f/Math.pow(1+v.r/100,t);return [[['NPV','NPV'],s,'RM'],[['不折现的总收入','Undiscounted total'],v.f*Math.round(v.n),'RM']];},['公司决定开新店、买机器时常用这个算法。','Companies use this to decide on a new shop or machine.'],'value'],
+];
+const fmlV=(x,u)=>!isFinite(x)?'—':u==='RM'?'RM '+f2(Math.round(x*100)/100):u==='%'?(Math.round(x*100)/100)+'%':u==='x'?(Math.round(x*100)/100)+'×':u==='y'?f2(Math.round(x*10)/10)+tr(' 年',' yrs'):u==='m'?f2(x)+tr(' 个月',' months'):u==='d'?f2(x)+tr(' 天',' days'):f2(Math.round(x*10)/10);
+let fmlCat='all';
+function openFormulas(fromHist){const v=artEl();
+ const card=f=>{const L=a=>isEN()?a[1]:a[0];return '<details class="fml" data-f="'+f[0]+'"><summary><span class="fe">'+f[2]+'</span><b>'+esc(L(f[3]))+'</b><span class="chev">›</span></summary><div class="fbody"><p>'+esc(L(f[4]))+'</p><code class="fform">'+esc(f[5])+'</code>'+
+  '<div class="fin">'+f[6].map(i=>'<label><span>'+esc(L(i[1]))+(i[3]==='RM'?' (RM)':i[3]==='%'?' (%)':'')+'</span><input type="number" inputmode="decimal" step="any" data-k="'+i[0]+'" value="'+i[2]+'"></label>').join('')+'</div>'+
+  '<div class="fout"></div><div class="ftest" hidden><input type="number" inputmode="decimal" step="any" placeholder="'+tr('你的答案','Your answer')+'"><button class="btn primary">'+tr('对答案','Check')+'</button><p class="fres"></p></div>'+
+  '<p class="note">💡 '+esc(L(f[8]))+'</p><div class="fbtns"><button class="btn" data-ft>🎲 '+tr('考考你','Test me')+'</button>'+(byId[f[9]]?'<button class="btn" data-fl="'+f[9]+'">📖 '+esc(cv(byId[f[9]]).t)+'</button>':'')+'</div></div></details>';};
+ const html='<h1>🧮 '+tr('财务公式','Finance formulas')+'</h1><p class="lead">'+tr('每个名词：白话意思、公式、自己算一次。','Each term: plain meaning, the formula, and a calculator.')+'</p>'+
+  '<input class="stksearch" id="fmlQ" type="search" placeholder="'+tr('搜索：月供、ROE、通胀…','Search: loan, ROE, inflation…')+'">'+
+  '<div class="stkfil" id="fmlCat">'+[['all','📚',['全部','All']]].concat(FCAT).map(c=>'<button class="nchip'+(fmlCat===c[0]?' on':'')+'" data-fc="'+c[0]+'">'+c[1]+' '+L2(c[2])+'</button>').join('')+'</div>'+
+  '<div id="fmlList">'+FML.map(card).join('')+'</div>';
+ artShow(v,{fml:1},fromHist,html,'🧮 '+tr('财务公式','Finance formulas'));
+ const filt=()=>{const q=$('#fmlQ').value.trim().toLowerCase();v.querySelectorAll('.fml').forEach(d=>{const f=FML.find(x=>x[0]===d.dataset.f);d.hidden=!((fmlCat==='all'||f[1]===fmlCat)&&(!q||(f[3].join(' ')+' '+f[4].join(' ')+' '+f[5]).toLowerCase().includes(q)));});};
+ v.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{fmlCat=b.dataset.fc;v.querySelectorAll('[data-fc]').forEach(c=>c.classList.toggle('on',c===b));filt();});$('#fmlQ').oninput=filt;filt();
+ v.querySelectorAll('.fml').forEach(d=>{const f=FML.find(x=>x[0]===d.dataset.f),ins=[...d.querySelectorAll('.fin input')],out=d.querySelector('.fout'),T=d.querySelector('.ftest');let ans=null;
+  const vals=()=>{const o={};ins.forEach(i=>o[i.dataset.k]=+i.value||0);return o;};
+  const draw=()=>{const r=f[7](vals());out.innerHTML=r.map((x,i)=>'<div class="'+(i?'':'main')+'"><span>'+esc(L2(x[0]))+'</span><b>'+fmlV(x[1],x[2])+'</b></div>').join('');out.hidden=ans!=null;};
+  ins.forEach(i=>i.oninput=()=>{ans=null;T.hidden=true;draw();gainXP(3,'C:'+f[0]);});
+  d.addEventListener('toggle',()=>{if(d.open)draw();});
+  d.querySelector('[data-ft]').onclick=()=>{ins.forEach(i=>{const def=+f[6].find(x=>x[0]===i.dataset.k)[2],u=f[6].find(x=>x[0]===i.dataset.k)[3];let nv=def*(0.6+Math.random()*0.8);nv=u==='%'?Math.round(nv*2)/2:u==='y'||u==='m'||u==='d'||u==='x'?Math.max(1,Math.round(nv)):def<10?Math.round(nv*100)/100:Math.round(nv/100)*100||Math.round(nv);i.value=nv;});
+   const r=f[7](vals())[0];ans=r;out.hidden=true;T.hidden=false;T.querySelector('input').value='';T.querySelector('.fres').innerHTML=tr('算一算「','Work out “')+esc(L2(r[0]))+tr('」是多少？','”.');T.querySelector('input').focus();};
+  T.querySelector('button').onclick=()=>{if(!ans)return;const g=+T.querySelector('input').value,ok=Math.abs(g-ans[1])<=Math.max(Math.abs(ans[1])*0.02,0.05);
+   T.querySelector('.fres').innerHTML=(ok?'<b class="up">✓ '+tr('答对了','Correct')+'</b> ':'<b class="down">✗ '+tr('答案是 ','Answer: ')+fmlV(ans[1],ans[2])+'</b> ')+'<small>'+tr('（误差 2% 内都算对）','(within 2% counts)')+'</small>';
+   answerFx(ok,'FT:'+f[0]+':'+Math.round(ans[1]));if(ok)celebrate(tr('算对了！','Nailed it!'));out.hidden=false;draw();};
+  const lb=d.querySelector('[data-fl]');if(lb)lb.onclick=()=>{lastTab='intro';openCard(lb.dataset.fl);};});}
+
 // ===== Learn: unit cards -> lesson list (replaces the concept map view)
 function unitStats(b){const cs=inBranch(b),k=cs.filter(c=>S.known[c[0]]).length,p=cs.filter(c=>!S.known[c[0]]&&stateOf(c[0])!=='unseen').length,m=cs.filter(c=>isMarked(c[0])).length;return {n:cs.length,k,p,m};}
 function renderUnits(){const el=$('#units');if(!el)return;const tot=C.length,kn=C.filter(c=>S.known[c[0]]).length;
