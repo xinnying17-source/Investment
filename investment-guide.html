@@ -593,6 +593,7 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:0;font-w
 .aven{color:var(--muted);font-size:13.5px;margin-top:-8px}
 .avlead{font-size:17px;font-weight:500;background:var(--b-tools-soft);border-radius:14px;padding:12px 14px}
 .avart p{font-size:16.5px;line-height:1.85;margin:0 0 14px}
+.avfull{margin:0 0 14px}.avfull>summary{cursor:pointer;font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);list-style:none}.avfull>summary::-webkit-details-marker{display:none}.avfull[open]>summary{margin-bottom:12px}
 .avart sup{color:var(--accent);font-size:10px;margin-left:1px}
 .avbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .avbox h3{font-family:var(--body);font-weight:700;font-size:16px}
@@ -3257,14 +3258,14 @@ function openArticle(id,fromHist){const v=artEl();
   artShow(v,{id:it.id},fromHist,
    '<h1>'+esc(L('title'))+'</h1>'+(isEN()||!it.title_en?'':'<p class="aven">'+esc(it.title_en)+'</p>')+
    (lead?'<p class="avlead">'+lead+'</p>':'')+
-   ((it.points||[]).length?'<div class="avbox"><h3>🔢 '+tr('关键事实与数字','Key facts & numbers')+'</h3><ul>'+it.points.map(p=>'<li>'+esc(isEN()?p.en:p.zh)+'</li>').join('')+'</ul></div>':'')+
-   '<div class="avart">'+paras+'</div>'+
-   (meaning?'<div class="avbox mean"><h3>💡 '+tr('这代表什么（AI 分析）','What it means (AI analysis)')+'</h3><p>'+meaning+'</p></div>':'')+
+   (meaning?'<div class="avbox mean"><h3>💡 '+tr('对你的意思（AI 分析）','What it means for you (AI analysis)')+'</h3><p>'+meaning+'</p></div>':'')+
+   ((it.points||[]).length?'<div class="avbox"><h3>🔢 '+tr('重点数字','Key numbers')+'</h3><ul>'+it.points.map(p=>'<li>'+esc(isEN()?p.en:p.zh)+'</li>').join('')+'</ul></div>':'')+
+   (paras?((paras.match(/<p>/g)||[]).length>2&&(lead||meaning)?'<details class="avfull"><summary>📄 '+tr('读全文','Read the full story')+'</summary><div class="avart">'+paras+'</div></details>':'<div class="avart">'+paras+'</div>'):'')+
    (used.size?'<p class="note">📚 '+tr('点虚线词看相关课程。','Tap dotted words to open the lesson.')+'</p>':'')+
    ((it.stocks||[]).length?'<div class="avbox"><h3>📈 '+tr('可能受影响的股票','Stocks that may be affected')+'</h3>'+it.stocks.map(x=>'<div class="avstk"><button class="stk '+x.effect+'" data-stk="'+esc(x.y||'')+'">'+(SEFF[x.effect]||'•')+' '+esc(x.name)+' <small>'+esc(x.code)+'</small> ›</button><span>'+esc(isEN()?x.en:x.zh)+'</span></div>').join('')+'<p class="note">'+tr('点股票看走势与新闻。','Tap a stock for its chart and news.')+'</p></div>':'')+newsQuiz(it)+
    '<div id="avRel"></div>'+
    '<div class="avbox"><h3>🔗 '+tr('来源','Sources')+'</h3><ol class="avsrc">'+(srcs.length?srcs:[{outlet:it.source,title:it.title_en,url:it.url}]).map(x=>'<li>'+esc(x.outlet||'')+' — <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||'')+' ↗</a></li>').join('')+'</ol></div>'+
-   '<p class="note">'+tr('AI 读原文后撰写，每句有出处，数字经程序核对。「这代表什么」是 AI 分析，非投资建议。','Written by AI from the original; every sentence is sourced and numbers are checked. “What it means” is AI analysis, not advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''),'<button class="avsave'+(isSaved(it.id)?' on':'')+'" id="avSave" aria-label="'+tr('收藏','Save')+'">'+(isSaved(it.id)?'⭐':'☆')+'</button>');
+   '<p class="note">'+tr('AI 读原文后撰写，每句有出处，数字经程序核对。「对你的意思」是 AI 分析，非投资建议。','Written by AI from the original; every sentence is sourced and numbers are checked. “What it means for you” is AI analysis, not advice.')+'</p>',ind[1]+' '+(isEN()?ind[3]:ind[2])+' · '+esc(it.day||''),'<button class="avsave'+(isSaved(it.id)?' on':'')+'" id="avSave" aria-label="'+tr('收藏','Save')+'">'+(isSaved(it.id)?'⭐':'☆')+'</button>');
   markRead(it.id);const sv=$('#avSave');sv.onclick=()=>{toggleSave(it.id);const on=isSaved(it.id);sv.textContent=on?'⭐':'☆';sv.classList.toggle('on',on);const t=$('#toast');if(t){t.textContent=on?tr('已收藏 ⭐ 在新闻页「🔖 收藏」可以找到','Saved ⭐ Find it under “🔖 Saved” on the News page'):tr('已取消收藏','Removed from saved');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}};
   bindStk(v);bindQuiz(v);v.querySelectorAll('a.term').forEach(a=>a.onclick=e=>{e.preventDefault();lastTab='intro';openCard(a.dataset.lesson);});
   const rel=(it.related||[]).filter(Boolean);
