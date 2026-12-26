@@ -162,6 +162,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rres{margin:0}
 .rdrill .rnew{align-self:flex-start}
 .phub{margin-top:18px}
+.tracks{margin-top:18px}.tracks h3{margin:0 0 8px}
+.trow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:821px){.trow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.track{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;min-width:0;cursor:pointer}
+.track span{font-size:20px;flex:none}.track b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track small{flex:none;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.relbox,.relnews{display:flex;flex-direction:column;gap:8px}
+.relbox h4,.relnews h4{margin:0;font-size:14px;letter-spacing:.04em;color:var(--c)}
+.relrow{display:flex;flex-wrap:wrap;gap:6px}
+.relrow .pill{font:inherit;font-size:13.5px;padding:6px 12px;color:var(--ink);cursor:pointer}
+.relrow .pill.done{opacity:.6}
+.nrel{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.nrel small{color:var(--muted);font-size:12px}
+.relnews:empty{display:none}
 .phub h3{margin:0 0 2px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
 @media (min-width:821px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -189,7 +202,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ctag{align-self:flex-start;font-size:12px;border-radius:999px;padding:2px 10px;font-weight:700}
 .ctag.R{background:var(--b-base-soft);color:var(--b-base)}.ctag.K{background:var(--b-tools-soft);color:var(--b-tools)}.ctag.S{background:var(--b-analyze-soft);color:var(--b-analyze)}
 .cbox{background:var(--surface2);border-radius:12px;padding:8px 6px 6px;overflow-x:auto}
-svg.chart{width:100%;min-width:420px;max-width:760px;margin:0 auto;height:auto;display:block;font-family:var(--body)}
+svg.chart{width:100%;min-width:0;max-width:760px;margin:0 auto;height:auto;display:block;font-family:var(--body)}
 svg.chart.fit{min-width:0;max-width:520px}
 svg.chart .grid{stroke:var(--line);stroke-width:1}
 svg.chart .axis0{stroke:var(--muted);stroke-width:1.5}
@@ -815,7 +828,7 @@ a.term{color:inherit;text-decoration:underline dotted var(--accent);text-decorat
 <!-- MAP -->
 <section class="view" hidden="" id="v-map">
 <div class="units" id="units"></div>
-<div class="hint"><span class="big">🥐</span><p data-i18n="t13">每课 4 部分：入门 · 深入 · 案例 · 练习。例子都用虚构的「阿明面包店」。</p></div>
+<div class="hint"><span class="big">🥐</span><p data-i18n="t13">每课 5 步：入门 · 深入 · 案例 · 练习 · 实战。例子里的「阿明面包店」是虚构的。</p></div>
 <div class="learn" id="learn">
 <div><h3 data-i18n="t14">我的学习进度</h3><div class="lrows" id="lrows"></div>
 <div class="lkey" data-i18n="t15" style="margin-top:8px"><span>┄ 未看</span><span>◐ 看了一部分</span><span>✓ 已懂</span></div></div>
@@ -1385,6 +1398,48 @@ C.push(
  ['谁可以投资伊斯兰基金？',['只限穆斯林','任何人','只限公务员'],1,'任何人都可以，选择它的原因可以是信仰，也可以是它的筛选规则。']]
 );
 
+// ---- News-driven lessons (added from a review of the app's news history, Nov–Dec 2026)
+(function(){const add=(after,rows)=>{let i=C.findIndex(c=>c[0]===after);rows.forEach(r=>{C.splice(++i,0,r);});};
+add('macro',[
+['rates','analyze','🏦','利率与央行（OPR / Fed）','Interest rates & central banks','利率是钱的价格。央行加息，借钱变贵、存钱变香；降息则相反——几乎所有资产都会跟着动。',
+ [['🏦','央行定利率'],['⬆️','加息：存款和新债利率升'],['📉','旧债券、高估值股受压']],
+ '国家银行（BNM）把 OPR 从 3.00% 降到 2.75%：几周后定存利率跟着降，房贷每月供款少一点，REIT 和高股息股变得更吸引人，因为定存这个「对手」变弱了。',
+ '新闻说「市场预期加息」时，价格往往已经提前反应。真正宣布那天，股价可能不动甚至反向。重点是结果比预期高还是低。',
+ ['利率上升时，你已经持有的旧债券，价格通常会？',['上升','下降','不变'],1,'新债券利息更高，旧债券要降价才有人买。']],
+['fx','analyze','💱','汇率与令吉','The ringgit & exchange rates','买美股，你赚的是两样东西：股价涨跌 + 美元兑令吉的涨跌。汇率能放大回报，也能吃掉回报。',
+ [['💵','令吉换美元'],['📈','股价 +10%'],['💱','令吉变强，回报被吃掉']],
+ '阿明用 RM4,500 换了 US$1,000（汇率 4.50）买 VOO。一年后 VOO 涨 10%，变 US$1,100；但令吉走强到 4.10，换回只剩 RM4,510——股价赚了 10%，换回令吉几乎没赚。',
+ '别因为「令吉跌了」就急着把钱全部换成美元，也别因为「令吉强了」就全部换回来。汇率很难预测，长期投资者通常分批换、接受波动。',
+ ['你持有美股，令吉兑美元走强（例如 4.50 → 4.10），对你的令吉回报是？',['加分','减分','没有影响'],1,'同样的美元，换回更少的令吉。']],
+['commodity','analyze','🛢️','油价与棕油','Oil & palm oil','马来西亚产油、也是棕油出口大国。油价和棕油价（CPO）会影响政府收入、令吉和一大批上市公司。',
+ [['🛢️','原油'],['🌴','棕油 CPO'],['🔀','卖的人赚，买的人亏']],
+ '中东局势紧张，布伦特原油一周涨 8%。油气上游公司股价跟着涨；航空公司燃油成本上升，股价反而跌。同一条新闻，不同公司方向相反。',
+ '种植股不等于 CPO 价格。成本、树龄、产量和汇率都会影响盈利；CPO 涨了，个别公司未必赚更多。',
+ ['油价大涨，下面哪一类公司通常最受压？',['油气上游公司','航空公司','产油国政府'],1,'燃油是航空公司最大的成本之一。']],
+['shock','analyze','⚡','突发冲击（关税、战争）','Shocks: tariffs & wars','关税、战争、疫情会让市场一天大跌。重要的不是预测它，而是事先准备好：仓位、应急金和你的规则。',
+ [['⚡','突发新闻'],['📉','市场急跌'],['🧭','按计划，不按情绪']],
+ '2026 年 11 月，美国提出对欧盟、中国、马来西亚等多国征关税；12 月初令吉跌到一年低点。12 月底传出中美贸易休战，股市又回升。只看一天新闻做决定的人，很容易两边挨打。',
+ '冲击当天看到「暴跌」就全部卖掉，等到「安全」才买回来——这时价格常常已经回升。',
+ ['突发利空让大盘一天跌 3%，你的长期 ETF 定投计划应该？',['马上全部卖掉','照原计划继续','借钱加倍买入'],1,'冲击无法预测，计划就是为这种时候写的。']]]);
+add('statements',[
+['earnings','analyze','📋','业绩季与分析师评级','Results season & analyst ratings','公司每季公布业绩。股价看的不是「赚多少」，而是「比市场预期好还是差」。目标价只是一个估计。',
+ [['📋','季度业绩'],['🎯','对比预期'],['🧑‍💼','评级与目标价']],
+ '阿明面包店这季净利增长 20%，但分析师原本预期 30%，股价当天跌 6%。另一家公司亏损收窄、比预期好，股价反而涨 10%。',
+ '「目标价 RM5.00，比现价高 40%」不等于会涨到 RM5。目标价常跟着股价调整，券商也有自己的立场。',
+ ['公司盈利增长 15%，但市场预期 25%，股价最可能？',['大涨','下跌','不受影响'],1,'价格已经反映了预期，不如预期就会失望。']]]);
+add('chase',[
+['theme','talk','🤖','热门主题（AI、数据中心）','Hot themes: AI & chips','一个故事越热门，相关股票涨得越快，也跌得越狠。好主题不等于好价格。',
+ [['🔥','热门故事'],['🚀','概念股齐涨'],['🎢','预期太高就大跌']],
+ 'AI 热潮下，「数据中心概念股」一年翻倍：建筑、电力、电缆公司都被贴上这个标签。后来市场开始怀疑 AI 投资能否赚回来，概念股一周跌 15%，而公司生意其实还没改变。',
+ '公司宣布「进军 AI / 数据中心」就涨停，不代表它真的能赚钱。先看这部分生意占收入多少。',
+ ['一家建筑公司说要「参与数据中心项目」，股价一天涨 25%。你应该先查？',['这个项目占公司收入多少','明天还会不会涨','朋友有没有买'],0,'贴概念容易，真的赚到钱难。']]]);
+add('ipo',[
+['takeover','talk','🤝','收购、私有化与企业行动','Takeovers & corporate actions','收购、私有化、配售新股、红股和拆股，都会改变你手上股票的价值。看懂公告，才知道该卖、该等还是该接受。',
+ [['🤝','收购 / 私有化'],['➕','配售：股数变多'],['✂️','拆股：蛋糕切更细']],
+ '某公司宣布以每股 RM2.40 私有化，比前一天收盘 RM1.90 高约 26%。股价马上跳到 RM2.30 附近，比收购价低一点——因为交易可能失败，而且要等几个月才拿到钱。',
+ '拆股和红股让你的股数变多，但每股价格同比例下降，总价值不变；它本身不是「送钱」。',
+ ['公司 1 拆 2，你原本有 1,000 股、每股 RM4。拆股后大约是？',['1,000 股 × RM4','2,000 股 × RM2','2,000 股 × RM4'],1,'股数翻倍，每股价格减半，总值不变。']]]);
+})();
 const byId = Object.fromEntries(C.map(c=>[c[0],c]));
 const inBranch = b => C.filter(c=>c[1]===b);
 
@@ -1608,12 +1663,19 @@ function deepVisual(d,c,k){
   // 3) otherwise a big emoji picked from the keywords
   return '<div class="dvis hero"><span>'+pickEmoji(d,c,k)+'</span></div>';}
 function sceneEmoji(t,c,j){return '<span>'+pickEmoji(t,c,j+1)+'</span>';}
+// x-axis label that wraps onto two lines when it is wider than its slot
+function txtW(t){let w=0;for(const ch of String(t))w+=/[\u2e80-\uffff]/.test(ch)?13:7.2;return w;}
+function xLab(x,cx,y,slot){const t=String(x);if(txtW(t)<=slot||t.length<4)return '<text x="'+cx+'" y="'+y+'" class="tick" text-anchor="middle">'+esc(t)+'</text>';
+ let a,b;const sp=[...t.matchAll(/[ ，、（(]/g)].map(m=>m.index);
+ if(sp.length){const mid=t.length/2;const k=sp.reduce((p,q)=>Math.abs(q-mid)<Math.abs(p-mid)?q:p);a=t.slice(0,t[k]==='（'||t[k]==='('?k:k+1).trim();b=t.slice(t[k]==='（'||t[k]==='('?k:k+1).trim();}
+ else{const m=Math.ceil(t.length/2);a=t.slice(0,m);b=t.slice(m);}
+ return '<text x="'+cx+'" y="'+(y-3)+'" class="tick" text-anchor="middle"><tspan x="'+cx+'">'+esc(a)+'</tspan><tspan x="'+cx+'" dy="14">'+esc(b)+'</tspan></text>';}
 function chartSVG(c){
   if(c.k==='table') return '<div class="ctable"><table><thead><tr>'+c.h.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+c.r.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?'':' class="rh"')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   if(c.k==='anatomy') return anatomy();
   if(c.k==='candle') return candles();
   if(c.k==='ohlc') return ohlcChart(c);
-  const W=640,H=c.k==='range'?40+c.x.length*44:280,L=58,R=18,T=18,Bm=c.k==='range'?24:40;
+  let W=window.CHART_W||(matchMedia('(max-width:560px)').matches?520:640),H=c.k==='range'?40+c.x.length*44:280,L=58,R=18,T=18,Bm=c.k==='range'?24:40;
   let out='<svg viewBox="0 0 '+W+' '+H+'" class="chart" role="img">';
   if(c.k==='range'){
     const lo=Math.min(...c.lo),hi=Math.max(...c.hi),tk=niceTicks(lo,hi,5),y0=tk[0],y1=tk[tk.length-1],X=v=>140+(v-y0)/(y1-y0)*(W-140-R);
@@ -1625,11 +1687,13 @@ function chartSVG(c){
   const all=[].concat(...c.s.map(s=>s[1])).concat(c.k==='bar'?[0]:[]);
   let lo=Math.min(...all),hi=Math.max(...all); if(c.k==='stack'){lo=0;hi=100;}
   if(c.k==='line'){const pad=(hi-lo)*0.12||1;lo-=pad;hi+=pad*1.6; if(lo<0&&Math.min(...all)>=0)lo=0;}
-  else hi+= (hi-lo)*0.14;
+  else{const sp=hi-lo;hi+=sp*0.14;if(c.k==='bar'&&lo<0)lo-=sp*0.12;}
+  {const t0=niceTicks(lo,hi,4);L=Math.max(L,Math.max(...t0.map(t=>txtW(fmtV(t,c.k==='stack'?'%':c.u))))+10);}
   const tk=niceTicks(lo,hi,4),y0=tk[0],y1=tk[tk.length-1],Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-Bm),n=c.x.length,cw=(W-L-R)/n,Xc=i=>L+cw*(i+0.5);
   tk.forEach(t=>{out+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" class="'+(t===0?'axis0':'grid')+'"/><text x="'+(L-6)+'" y="'+(Y(t)+4)+'" class="tick" text-anchor="end">'+fmtV(t,c.k==='stack'?'%':c.u)+'</text>';});
   const every=Math.ceil(n/(c.k==='line'?10:14));
-  c.x.forEach((x,i)=>{if(i%every===0||i===n-1)out+='<text x="'+Xc(i)+'" y="'+(H-Bm+18)+'" class="tick" text-anchor="middle">'+esc(x)+'</text>';});
+  const slot=(W-L-R)/n*every-4;
+  c.x.forEach((x,i)=>{if(i%every===0||i===n-1)out+=xLab(x,Xc(i),H-Bm+18,slot);});
   if(c.k==='bar'){const g=c.s.length,bw=Math.min(46,cw*0.72/g);
     c.s.forEach((s,si)=>s[1].forEach((v,i)=>{const x=Xc(i)-bw*g/2+si*bw,y=Math.min(Y(v),Y(0)),h=Math.abs(Y(v)-Y(0));out+='<rect x="'+(x+1)+'" y="'+y+'" width="'+(bw-2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(v<0&&g===1?'var(--b-safe)':s[2])+'"/>';if(n*g<=16)out+='<text x="'+(x+bw/2)+'" y="'+(v<0?Y(v)+13:Y(v)-5)+'" class="val" text-anchor="middle">'+fmtV(v,c.u)+'</text>';}));}
   if(c.k==='stack'){const bw=Math.min(90,cw*0.6);c.x.forEach((x,i)=>{let acc=0;c.s.forEach(s=>{const v=s[1][i];out+='<rect x="'+(Xc(i)-bw/2)+'" y="'+Y(acc+v)+'" width="'+bw+'" height="'+(Y(acc)-Y(acc+v))+'" fill="'+s[2]+'"/><text x="'+Xc(i)+'" y="'+((Y(acc)+Y(acc+v))/2+4)+'" class="val inv" text-anchor="middle">'+v+'%</text>';acc+=v;});});}
@@ -1681,7 +1745,7 @@ t1:'Sapling',
 t2:'Tap a bubble to learn one idea: start with plain words and the bakery example, then real market charts, then practice. 10–15 minutes at a time is enough.',
 t3:'Understood',t4:'Saving progress…',
 t5:'① Concept map',t6:'② Flashcards',t7:'③ Analyse & research',t8:'④ Compounding',t9:'⑤ 4-week start',t10:'⑥ Portfolio types',t11:'⑦ Simulator',t12:'⑧ Advanced',
-t13:'Each lesson has 4 parts: Basics · Deeper · Cases · Practice. Examples use the fictional Ah Meng Bakery.',
+t13:'Each lesson has 5 steps: Basics · Deeper · Cases · Practice · Do it. “Ah Meng Bakery” in the examples is made up.',
 t14:'My learning progress',
 t15:'<span>┄ Not opened</span><span>◐ Partly seen</span><span>✓ Understood</span>',
 t16:'Continue learning',t17:'Unfinished only',
@@ -2338,7 +2402,7 @@ function renderAdv(){const done=S.adv||{};
  $('#roadFill').style.width=(lvl/ROAD.length*100)+'%';
  $('#advRoad').innerHTML=ROAD.map(r=>'<label class="rstep'+(road[r[0]]?' done':'')+'" for="rd'+r[0]+'"><span class="rn">'+r[0]+'</span><span class="re">'+r[1]+'</span><span class="rt"><b>'+L(r[2])+'</b><span>'+L(r[3])+'</span><small>✔ '+tr('完成标准：','Done when: ')+L(r[4])+'</small></span><input type="checkbox" id="rd'+r[0]+'"'+(road[r[0]]?' checked':'')+'></label>').join('');
  $('#advRoad').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{S.road=S.road||{};S.road[cb.id.slice(2)]=cb.checked;save();renderAdv();});
- document.querySelectorAll('[data-advdone]').forEach(b=>{const k=b.dataset.advdone;b.textContent=done[k]?tr('✓ 已完成这个模块（再点取消）','✓ Module finished (tap to undo)'):tr('我看完这个模块了','I finished this module');b.classList.toggle('done',!!done[k]);b.onclick=()=>{S.adv=S.adv||{};S.adv[k]=!S.adv[k];save();renderAdv();updateProgress();};});
+ document.querySelectorAll('[data-advdone]').forEach(b=>{const k=b.dataset.advdone;b.textContent=done[k]?tr('✓ 已完成','✓ Done'):tr('完成 ✓','Done ✓');b.classList.toggle('done',!!done[k]);b.onclick=()=>{S.adv=S.adv||{};S.adv[k]=!S.adv[k];save();renderAdv();updateProgress();};});
  fiCalc();}
 function fiCalc(){const ex=+$('#fi-ex').value||0,cur=+$('#fi-cur').value||0,mo=+$('#fi-mo').value||0,inf=+(($('#fi-inf')||{}).value||0)/100,r=(1+$('#fi-r').value/100)/(1+inf)-1,wr=+$('#fi-wr').value/100;
  const target=ex*12/wr;let bal=cur;const pts=[],inc=[];const rm=r/12;
@@ -2664,7 +2728,7 @@ function openStockList(fromHist){const v=artEl();loadStocks().then(all=>{const x
   $('#stkO').onchange=e=>{stkF.o=e.target.value;draw();};q.oninput=draw;draw();
  }).catch(e=>{artShow(v,{list:1},fromHist,'<p class="note">'+esc(e.message)+'</p>','📈');});}
 // ===== Words in news that link to lessons (no AI): first mention of each term in an article becomes tappable
-const TERMS=[['inflation',['通货膨胀','通胀','CPI','inflation']],['macro',['OPR','隔夜政策利率','GDP','国内生产总值','汇率','令吉','ringgit','interest rate','central bank','央行']],['dividend',['股息率','股息','dividend']],
+const TERMS=[['inflation',['通货膨胀','通胀','CPI','inflation']],['rates',['OPR','隔夜政策利率','加息','降息','利率','interest rate','rate hike','rate cut','central bank','央行','Federal Reserve','美联储']],['fx',['令吉','汇率','ringgit','exchange rate']],['commodity',['原油','油价','棕油','棕榈油','crude','Brent','palm oil','CPO']],['shock',['关税','贸易战','tariff','trade war','地缘政治','geopolitical']],['theme',['数据中心','半导体','人工智能','data centre','data center','semiconductor','chip']],['earnings',['目标价','业绩','季度业绩','target price','quarterly','earnings']],['takeover',['私有化','收购','takeover','privatisation','privatization','acquisition','merger']],['macro',['GDP','国内生产总值','经济增长','economic growth','宏观']],['dividend',['股息率','股息','dividend']],
  ['pe',['市盈率','P/E','price-to-earnings']],['marketcap',['市值','market cap']],['bond',['伊斯兰债券','债券','国债','sukuk','bond']],['etf',['ETF']],['reit',['REIT','房地产信托','产业信托']],
  ['epf',['EPF','公积金']],['gold',['黄金','gold']],['crypto',['比特币','加密货币','Bitcoin','crypto']],['bullbear',['牛市','熊市','bull market','bear market']],['bluechip',['蓝筹股','蓝筹','blue chip']],['ipo',['IPO','首次公开募股']],
  ['correction',['回调','崩盘','sell-off','correction']],['volatility',['波动性','volatility']],['short',['做空','short selling']],['statements',['财报','季报','earnings report','balance sheet']],['fundamental',['基本面','fundamentals']],
@@ -2830,7 +2894,7 @@ DRILL.volatility=DRILL.pctchg;DRILL.chase=DRILL.pctchg;DRILL.horizon=DRILL.compo
 DRILL.diversify=DRILL.position;DRILL.risk=DRILL.correction;DRILL.bullbear=DRILL.correction;DRILL.quote=DRILL.pctchg;DRILL.bluechip=DRILL.dividend;DRILL.sspn=DRILL.compound;DRILL.buyrent=DRILL.compound;DRILL.fomo=DRILL.pctchg;DRILL.crypto=DRILL.pctchg;DRILL.gold=DRILL.pctchg;DRILL.timeframe=DRILL.ma;
 function drillHTML(id){const g=DRILL[id];if(!g)return '';return '<div class="rdrill" data-dr="'+id+'"></div>';}
 function bindDrill(box){const id=box.dataset.dr,g=DRILL[id];if(!g)return;const q=g(),ans=q[1],u=q[2];
- box.innerHTML='<h4>🎲 '+tr('随机计算题（每次数字都不同）','Random drill (new numbers every time)')+'</h4><p class="rq">'+esc(q[0])+'</p><div class="rrow">'+(u==='RM'?'<span>RM</span>':'')+'<input type="number" inputmode="decimal" step="any" class="rin" aria-label="'+tr('你的答案','Your answer')+'">'+(u&&u!=='RM'?'<span>'+esc(u)+'</span>':'')+'<button class="btn primary rchk">'+tr('对答案','Check')+'</button></div><p class="rres" aria-live="polite"></p><button class="pill rnew">🔄 '+tr('换一题','New numbers')+'</button>';
+ box.innerHTML='<h4>🎲 '+tr('随机计算','Random drill')+'</h4><p class="rq">'+esc(q[0])+'</p><div class="rrow">'+(u==='RM'?'<span>RM</span>':'')+'<input type="number" inputmode="decimal" step="any" class="rin" aria-label="'+tr('你的答案','Your answer')+'">'+(u&&u!=='RM'?'<span>'+esc(u)+'</span>':'')+'<button class="btn primary rchk">'+tr('对答案','Check')+'</button></div><p class="rres" aria-live="polite"></p><button class="pill rnew">🔄 '+tr('换一题','New numbers')+'</button>';
  const inp=box.querySelector('.rin'),res=box.querySelector('.rres');
  box.querySelector('.rchk').onclick=()=>{const v=parseFloat(String(inp.value).replace(/,/g,''));if(isNaN(v)){res.textContent=tr('先填一个数字。','Type a number first.');return;}
   const ok=Math.abs(v-ans)<=Math.max(Math.abs(ans)*q[4],.011);const st=S.drills=S.drills||{};const s=st[id]=st[id]||{n:0,ok:0,t:0};s.n++;if(ok)s.ok++;s.t=Date.now();save();
@@ -2845,8 +2909,8 @@ function misAct(a){const [k,arg]=a.split(':');return [k,arg];}
 function misHTML(id){const m=MIS[id];if(!m)return '';const ap=(S.applied||{})[id];
  const btns=m[2].map(a=>{const [k,arg]=misAct(a);const b=(MIS_BTN[k]||(()=>['➡️',k]))(arg);if(k==='calc')return '';if(!isApp()&&['stk','dca','etfcmp','list','paper','news'].includes(k))return '';return '<button class="pill" data-ma="'+esc(a)+'">'+b[0]+' '+esc(b[1])+'</button>';}).join('');
  return '<div class="mission"><h4>🎯 '+tr('实战任务','Hands-on task')+'</h4><p>'+esc(isEN()?m[1]:m[0])+'</p>'+(btns?'<div class="mbtns">'+btns+'</div>':'')+
-  '<label class="mnote"><span>'+tr('📝 我的发现（会保存）','📝 What I found (saved)')+'</span><textarea rows="3" data-mn="'+id+'" placeholder="'+tr('写下数字和你的想法…','Write the numbers and your thoughts…')+'">'+esc(ap&&ap.a||'')+'</textarea></label>'+
-  '<button class="btn '+(ap&&ap.done?'done':'primary')+'" data-mdone="'+id+'">'+(ap&&ap.done?'✅ '+tr('已完成实战（点一下取消）','Done (tap to undo)'):tr('我做完了 ✓','I did it ✓'))+'</button></div>';}
+  '<label class="mnote"><span>'+tr('📝 笔记','📝 Notes')+'</span><textarea rows="3" data-mn="'+id+'" placeholder="'+tr('写下数字和你的想法…','Write the numbers and your thoughts…')+'">'+esc(ap&&ap.a||'')+'</textarea></label>'+
+  '<button class="btn '+(ap&&ap.done?'done':'primary')+'" data-mdone="'+id+'">'+(ap&&ap.done?'✅ '+tr('已完成','Done'):tr('完成 ✓','Done ✓'))+'</button></div>';}
 function misGo(a){const [k,arg]=misAct(a);
  const after=()=>{if(k==='view'){location.hash=arg;show(arg);toTop();}else if(k==='news'){location.hash='news';show('news');toTop();}else if(k==='paper'){location.hash='paper';show('paper');toTop();}
   else if(k==='stk')openStock(arg);else if(k==='dca')openDca(arg);else if(k==='etfcmp')openEtfCmp();else if(k==='list')openStockList();else if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();};
@@ -2980,12 +3044,127 @@ function practiceHub(){const due=jDue(S.paper).length,ap=appliedN();
   '<button class="tile" data-ph="guide"><span>🇲🇾</span><b>'+tr('马来西亚实操','Malaysia how-to')+'</b><small>'+tr('开户、费用、税、EPF','Accounts, fees, tax, EPF')+'</small></button></div></div>';}
 function bindHub(root){root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const k=b.dataset.ph;if(k==='rules')openRules();else if(k==='replay')openReplay();else if(k==='guide')openGuide();else{location.hash='paper';show('paper');toTop();}});}
 
+// ===== News-driven lessons: details, translations, tasks, drills
+Object.assign(C_EN,{
+rates:['Interest rates & central banks','Interest is the price of money. When the central bank raises rates, borrowing costs more and saving pays more; cuts do the opposite. Almost every asset reacts.',['The central bank sets rates','Hikes: deposits and new bonds pay more','Old bonds and pricey stocks feel it'],'Bank Negara (BNM) cuts the OPR from 3.00% to 2.75%. Within weeks fixed deposit rates fall, home loan instalments drop a little, and REITs and high-dividend stocks look better because their rival, the FD, got weaker.','When the news says “markets expect a hike”, prices have usually moved already. On the day it is announced, stocks may not move or may go the other way. What matters is the result versus expectations.',['When rates rise, the price of a bond you already hold usually…',['rises','falls','stays the same'],'New bonds pay more, so old ones must get cheaper to find buyers.']],
+fx:['The ringgit & exchange rates','With US shares you earn two things: the share price move plus the US dollar’s move against the ringgit. The currency can boost your return or eat it.',['Ringgit into dollars','Share price +10%','A stronger ringgit eats the gain'],'Ah Meng changes RM4,500 into US$1,000 (at 4.50) and buys VOO. A year later VOO is up 10% to US$1,100, but the ringgit has strengthened to 4.10, so it converts back to only RM4,510. The shares made 10%; in ringgit he made almost nothing.','Don’t rush to move everything into dollars because “the ringgit fell”, or back because “the ringgit is strong”. Currencies are hard to predict; long-term investors usually convert in stages and accept the swings.',['You hold US shares and the ringgit strengthens (say 4.50 → 4.10). For your ringgit return this is…',['a plus','a minus','no effect'],'The same dollars convert into fewer ringgit.']],
+commodity:['Oil & palm oil','Malaysia produces oil and is a major palm oil exporter. Oil and crude palm oil (CPO) prices move government revenue, the ringgit and many listed companies.',['Crude oil','Palm oil (CPO)','Sellers gain, buyers pay'],'Middle East tension lifts Brent crude 8% in a week. Upstream oil and gas shares rise with it; airlines face higher fuel costs and fall. The same headline sends companies in opposite directions.','A plantation stock is not the CPO price. Costs, tree age, output and the currency all affect profit; when CPO rises, a given company may not earn more.',['Oil prices jump. Which kind of company usually suffers most?',['Upstream oil and gas','Airlines','Oil-producing governments'],'Fuel is one of an airline’s biggest costs.']],
+shock:['Shocks: tariffs & wars','Tariffs, wars and pandemics can knock markets down in a day. What matters is not predicting them but being ready: position sizes, an emergency fund and your rules.',['Breaking news','Markets drop fast','Follow the plan, not the fear'],'In November 2026 the US proposed tariffs on the EU, China, Malaysia and others; in early December the ringgit fell to a one-year low. In late December news of a US–China trade truce lifted stocks again. Anyone trading on a single day’s headline could have been hit both ways.','Selling everything on the day of a “crash” headline and buying back once it feels “safe” — by then prices have often recovered.',['Bad news knocks the market down 3% in a day. Your long-term ETF plan should…',['sell everything now','carry on as planned','borrow to buy double'],'Shocks can’t be predicted; the plan exists for days like this.']],
+earnings:['Results season & analyst ratings','Companies report every quarter. The share price reacts not to how much they earned but to whether it beat or missed expectations. A target price is only an estimate.',['Quarterly results','Versus expectations','Ratings & target prices'],'Ah Meng Bakery grows net profit 20% this quarter, but analysts expected 30%, so the shares fall 6% that day. Another company’s loss narrows by more than expected and its shares rise 10%.','“Target price RM5.00, 40% above today” does not mean it will reach RM5. Target prices often follow the share price, and brokers have their own interests.',['Profit grew 15% but the market expected 25%. The share price most likely…',['jumps','falls','does not react'],'The price already reflected expectations; a miss disappoints.']],
+theme:['Hot themes: AI & chips','The hotter the story, the faster the related shares rise — and the harder they fall. A good theme is not the same as a good price.',['A hot story','Theme stocks rally together','Too-high hopes, then a drop'],'In the AI boom, “data centre stocks” doubled in a year: builders, power and cable makers all got the label. Then doubts grew about whether AI spending would pay off, and the group fell 15% in a week, though the businesses had not changed.','A company announcing it is “entering AI / data centres” and hitting limit-up does not mean it will make money. First check what share of revenue that business is.',['A builder says it will “take part in data centre projects” and jumps 25% in a day. What should you check first?',['What share of revenue the project is','Whether it rises again tomorrow','Whether friends bought it'],'A label is easy; real profit is hard.']],
+takeover:['Takeovers & corporate actions','Takeovers, privatisations, share placements, bonus issues and splits all change what your shares are worth. Reading the announcement tells you whether to sell, wait or accept.',['Takeover / privatisation','Placement: more shares','Split: smaller slices'],'A company announces a privatisation at RM2.40 a share, about 26% above the previous close of RM1.90. The shares jump to around RM2.30, a little below the offer, because the deal could fail and the cash takes months to arrive.','Splits and bonus issues give you more shares, but the price per share falls in proportion, so the total value is unchanged. They are not free money.',['A 1-for-2 split: you had 1,000 shares at RM4. After the split you have about…',['1,000 shares × RM4','2,000 shares × RM2','2,000 shares × RM4'],'Twice the shares at half the price; the total is unchanged.']]});
+Object.assign(EXTRA,{
+rates:{deep:['OPR（隔夜政策利率）：国家银行每年开 6 次货币政策会议（MPC）决定。它影响定存、房贷和企业贷款利率。','美联储（Fed）为什么影响大马：美元利率高 → 资金流向美国 → 令吉常走弱、外资卖出新兴市场股票。新闻里「Fed 加息预期」常和「令吉走低」「黄金下跌」一起出现。','谁受益、谁受压：加息时，银行息差通常扩大，定存和货币基金收益提高；REIT、高负债公司、高估值科技股和长期债券受压。降息大致相反。','看意外，不看预期：市场已经把预期算进价格。真正移动价格的是结果和预期的差距，例如预期降 0.25%，结果降了 0.5%。'],
+ cases:[{tag:'R',t:'美联储 2022–2023 加息：利率上限从 0.25% 升到 5.50%',c:{k:'bar',x:['2021 年底','2022 年底','2023 年 7 月'],s:[['联邦基金利率上限',[0.25,4.5,5.5],'var(--b-analyze)']],u:'%',src:'Federal Reserve；TLT 2022 年回报约数'},x:'美联储一年多加息 11 次。同期美国长期国债 ETF（TLT）在 2022 年跌了约 31%，比很多股票还惨——「最安全」的国债也会因利率上升大跌。',l:'债券不是零风险：利率风险就是它最主要的风险。'},
+ {tag:'K',t:'利率升 1%，债券价格大约跌多少（按久期估算）',c:{k:'bar',x:['2 年期','5 年期','10 年期','20 年期'],s:[['价格约变化',[-1.9,-4.5,-8.1,-14],'var(--b-analyze)']],u:'%'},x:'久期（duration）大约等于「利率每变 1%，价格变多少 %」。年期越长，对利率越敏感。',l:'想要稳定，选短年期；长债在降息时涨得多，加息时也跌得多。'}],
+ drills:[['新闻：「BNM 维持 OPR 不变」，你持有的 REIT 当天跌了 2%。要卖吗？','先看市场原本预期什么。若市场本来押注降息，「不变」就比预期差；但 REIT 的租金和派息没有因此改变，长期持有者不必因一天的反应卖出。'],['你的定存下个月到期，听说可能降息。','可以把一部分转去较长期的定存，或分几个到期日（阶梯式），不要把全部押在一个猜测上。']]},
+fx:{deep:['看懂报价：「USD/MYR 4.15」= 1 美元换 4.15 令吉。数字变大 = 令吉变弱；数字变小 = 令吉变强。','什么在推动令吉：美国利率、油价和棕油价、外资流入流出、经济数据。新闻里最常见的组合是「Fed 加息预期 → 美元强 → 令吉弱」。','谁喜欢弱令吉：出口商（手套、半导体、棕油）收美元、成本用令吉，通常受惠；进口商、有美元债的公司、出国读书旅行的人受压。','换汇也是成本：券商的换汇差价可能从 0.1% 到 1% 以上，买进卖出各一次。小额频繁换汇会被吃掉不少，先比较平台的汇率。'],
+ cases:[{tag:'R',t:'令吉兑美元的几个关键时刻（1 美元换多少令吉，约数）',c:{k:'bar',x:['1997 年中','1998 年初','2024 年初','2026 年底'],s:[['USD/MYR',[2.5,4.88,4.8,4.16],'var(--b-analyze)']],u:'',src:'BNM 历史汇率约数；2026 年来自 app 新闻'},x:'亚洲金融风暴时，令吉半年内贬值近一半，之后固定在 3.80（2005 年取消）。2024 年初跌到约 4.80；2026 年 12 月新闻显示在 4.11–4.16 之间。',l:'汇率可以在短时间内大幅移动，投资海外要接受这层额外的波动。'},
+ {tag:'K',t:'同样 +10% 的美股，换回令吉的结果',c:{k:'bar',x:['令吉变弱 4.50→4.80','汇率不变','令吉变强 4.50→4.10'],s:[['令吉回报',[17.3,10,0.2],'var(--b-analyze)']],u:'%'},x:'令吉回报 ≈ (1 + 股价回报) × (1 + 汇率变化) − 1。例如 1.10 × 4.80 ÷ 4.50 − 1 ≈ 17.3%。',l:'海外资产的回报 = 资产本身 + 汇率，两样都要看。'}],
+ drills:[['新闻：「令吉跌到一年低点」，朋友叫你把存款全部换成美元。','汇率短期难以预测。如果你本来就计划长期投资海外，按计划分批换；不要因为一条新闻一次换完。'],['你每月定投 US$200 买美股 ETF，这个月令吉很弱。','照计划继续。定投会把换汇成本平均化：令吉弱时换得少，强时换得多。']]},
+commodity:{deep:['分清上中下游：上游（勘探、开采）跟油价最直接；中游（运输、储存）多看长期合约；下游（炼油、加油站、化工）有时油价涨反而利润被压缩。','布伦特（Brent）和 WTI：新闻最常见的两个国际油价基准。马来西亚原油价格比较贴近布伦特。','棕油看什么：CPO 期货价格（令吉计价）、库存、出口数据、印尼政策、豆油价格和天气（例如厄尔尼诺）。','商品有周期：价格高 → 增产、需求减少 → 价格回落；价格低 → 减产 → 回升。在价格最高、新闻最热时追入，常常买在周期顶部。'],
+ cases:[{tag:'R',t:'布伦特原油的大起大落（每桶美元，约数）',c:{k:'bar',x:['2014 年中','2020 年 4 月','2022 年 3 月','2026 年 12 月'],s:[['US$/桶',[115,20,128,91],'var(--b-analyze)']],u:'',src:'EIA 历史价格约数；2026 年来自 app 新闻'},x:'油价在一年半内从 115 美元跌到 28 美元；2020 年疫情时一度跌到 20 美元左右（美国 WTI 甚至跌成负数）。2026 年 12 月中东局势让布伦特回到 90 美元附近。',l:'油气股不是「稳定收息股」，它跟着一个大起大落的价格走。'},
+ {tag:'S',t:'同一条「油价涨 20%」新闻，对三类公司的影响（示意）',c:{k:'bar',x:['油气上游','炼油 / 加油站','航空'],s:[['盈利变化（示意）',[35,-5,-25],'var(--b-analyze)']],u:'%'},x:'上游公司卖油，收入直接增加；下游要先买油，成本先上升，售价未必能马上调高；航空公司燃油成本大增。',l:'读商品新闻先问：这家公司是「卖」这个商品，还是「买」这个商品？'}],
+ drills:[['CPO 创新高，朋友说「现在买种植股稳赚」。','先查公司的成本和产量，也看价格是否已在周期高位。商品价格最高时，往往也是供应开始增加、价格准备回落的时候。'],['油价大跌 30%，你持有的油气股跌了 40%。','先看公司负债和现金流能否撑过低油价，再决定。周期股在最低迷时卖出，也常常卖在底部。']]},
+shock:{deep:['冲击分三种：政策（关税、税、管制）、地缘（战争、制裁）、意外（疫情、网络攻击、天灾）。共同点：来得快，第一天反应最大。','分清直接和间接：关税直接打击出口到那个国家的公司；间接影响是汇率、全球需求和市场情绪。很多「受影响」的公司其实只是被情绪拖累。','历史告诉我们：多数冲击造成的急跌，在几个月到两年内被指数收复；但个别公司可能永久受伤。分散的指数比单一股票更容易撑过去。','准备在平时做：应急金够、单一股票仓位不太大、不借钱投资、写好「跌多少我做什么」。冲击来时只需要执行。'],
+ cases:[{tag:'R',t:'几次大冲击：标普 500 从高点到低点的跌幅（约数）',c:{k:'bar',x:['2018 年贸易战','2020 年疫情','2022 年加息与战争'],s:[['最大跌幅',[-20,-34,-25],'var(--b-analyze)']],u:'%',src:'S&P 500 历史数据约数'},x:'2018 年底贸易战跌近 20%，从低点约 4 个月回到前高；2020 年疫情一个月跌 34%，约 5 个月回到前高；2022 年跌约 25%，大约花了两年。',l:'冲击的深度和恢复时间都不同；能撑过去的前提是你不需要在底部卖。'},
+ {tag:'S',t:'关税冲击：直接 vs 间接受影响（示意）',c:{k:'bar',x:['主要卖去美国的出口商','本地消费公司','分散的指数 ETF'],s:[['冲击当周跌幅（示意）',[-15,-5,-6],'var(--b-analyze)']],u:'%'},x:'直接受影响的出口商跌最多；本地消费公司生意没变，也被情绪拖累；分散的指数跌幅在中间。',l:'冲击时先问：这家公司的生意真的变了吗，还是只是被一起卖？'}],
+ drills:[['新闻：「美国宣布对马来西亚征收新关税」，你持有一家半导体出口公司。','查它多少收入来自美国、关税涵盖哪些产品、公司能否转嫁成本。真的受影响就按规则调整仓位；只是情绪就不必恐慌。'],['中东战事升级、油价大涨，你的组合一天跌了 4%。','先确认应急金还在、没有借钱投资。组合本来就分散的话，照计划执行，看看有没有触发你写好的再平衡规则。']]},
+earnings:{deep:['大马的节奏：Bursa 上市公司要在每季结束后 2 个月内公布季报。所以 2 月、5 月、8 月、11 月底是业绩最集中的时候。','先看哪几行：营收、归属股东的净利、和去年同季比（YoY）、和上一季比（QoQ），以及有没有一次性收益或亏损。','「超预期 / 不如预期」：新闻里的 beat / miss，是和分析师的共识预期（consensus）比较。看业绩前，先知道市场在等什么数字。','读评级：买入（Buy / Outperform）、持有（Hold / Neutral）、卖出（Sell / Underperform）。把它当一种观点，看理由和假设，而不是指令。'],
+ cases:[{tag:'S',t:'业绩增长，股价却跌（示意）',c:{k:'bar',x:['市场预期增长','实际增长','当天股价'],s:[['变化',[30,20,-6],'var(--b-analyze)']],u:'%'},x:'公司赚得比去年多，但比市场想的少，失望的投资者先卖。',l:'股价是给未来打分，不是给过去颁奖。'},
+ {tag:'K',t:'三位分析师，三个目标价',c:{k:'bar',x:['现价','分析师 A','分析师 B','分析师 C'],s:[['RM',[3.5,4.9,4.2,3.2],'var(--b-analyze)']],u:'RM'},x:'同一只股票，最高和最低目标价相差 50% 以上。上涨空间 = 目标价 ÷ 现价 − 1：A 是 +40%，C 反而是 −9%。',l:'看目标价的范围和理由，不要只记住最高那个。'}],
+ drills:[['新闻标题：「某公司季度净利暴增 300%」。','先看原因：是不是卖地、汇兑收益这类一次性收入？去掉一次性项目后的核心盈利，才代表生意本身。'],['券商把你的股票从「买入」降到「持有」，股价跌 5%。','读降级理由：是生意变差，还是只是股价已到目标价？如果你的买入理由还成立，不必因评级变动就卖。']]},
+theme:{deep:['主题周期：新技术 → 少数真受益的公司大涨 → 越来越多公司贴标签 → 估值远超盈利 → 一点坏消息就大跌 → 少数赢家活下来。','「卖铲子」思维：淘金热里，卖铲子的往往比淘金的人稳。AI 里的芯片、电力、冷却、封装测试（大马半导体后段）是「铲子」，但它们也会被热潮推高。','看三个数字：这项生意占收入多少？利润有没有真的增长？市盈率比过去和同行高多少？只有故事、没有数字，就是投机。','想参与主题又不想押单一公司：用小部分资金（例如组合的 5%–10%）买相关的分散 ETF，主要资金仍放在宽基指数。'],
+ cases:[{tag:'R',t:'热潮之后：从高点到低点（约数）',c:{k:'bar',x:['纳斯达克 2000–2002','Nvidia 2021–2022','比特币 2021–2022'],s:[['最大跌幅',[-78,-66,-77],'var(--b-talk)']],u:'%',src:'Nasdaq、NVDA、BTC 历史价格约数'},x:'互联网泡沫时纳斯达克跌了约 78%，花了约 15 年才回到高点。Nvidia 在 2022 年跌了约 66%，之后才因 AI 大涨——好公司也会先跌一大段。',l:'就算主题是对的，买在热潮顶端也可能要等很多年。'},
+ {tag:'K',t:'同样每年赚 RM1 亿，市场愿意付的价格',c:{k:'bar',x:['普通 P/E 15','热门 P/E 40','泡沫 P/E 80'],s:[['市值（RM 百万）',[1500,4000,8000],'var(--b-talk)']],u:''},x:'盈利一样，热门标签让市值从 15 亿变 80 亿。只要情绪回到 P/E 15，股价就要跌约 81%。',l:'高估值本身就是风险：公司不用出事，只要热度降温就会大跌。'}],
+ drills:[['朋友说：「AI 是未来，所有 AI 股都会涨。」','主题可能是对的，但赢家很少。与其买一堆概念股，不如用小部分资金买分散的相关 ETF，并接受它可能大起大落。'],['你的数据中心概念股一个月涨了 60%，现在占组合 35%。','检查你的仓位规则。单一热门股占比太高时，卖一部分回到目标比例，先锁住一部分利润。']]},
+takeover:{deep:['收购溢价 = 收购价 ÷ 公告前股价 − 1。溢价高通常对小股东有利，但也要和公司的长期价值比较；有时溢价只是把股价拉回几年前的水平。','强制全面收购：在马来西亚，一方持股达到 33% 以上，一般要向其他股东提出全面收购；收购方取得九成以上时，可强制收购剩下的股份。细节以证监会（SC）规则为准。','配售（private placement）和附加股（rights issue）：公司发新股筹钱，股数变多，每股盈利被稀释。关键是钱拿去做什么：还债、扩张，还是填亏损？','股份回购（buyback）：公司用现金买回自己的股票，常被看作管理层认为股价偏低；但借钱回购、或因此没钱投资生意，就未必是好事。'],
+ cases:[{tag:'K',t:'私有化：收购价和股价之间的差距（示意）',c:{k:'bar',x:['公告前','收购价','公告后股价'],s:[['RM',[1.9,2.4,2.3],'var(--b-talk)']],u:'RM'},x:'公告后股价 RM2.30，离收购价 RM2.40 还有约 4.3% 的空间，这是市场为「等待时间」和「交易失败风险」要求的补偿。',l:'差价越大，通常代表市场越担心交易会失败。'},
+ {tag:'K',t:'配售 10% 新股的稀释效果',c:{k:'bar',x:['配售前','配售后'],s:[['每股盈利（仙）',[10,9.1],'var(--b-talk)']],u:''},x:'净利 RM1,000 万、股数 1 亿，每股盈利 10 仙。配售 10% 新股后股数 1.1 亿，如果盈利没增加，每股盈利变 9.1 仙。',l:'看到配售就问：新钱能不能赚回比稀释更多的盈利？'}],
+ drills:[['你的股票收到私有化建议，收购价比市价高 15%，但比你的买入价低。','你的买入价不影响公司现在值多少。看独立顾问的意见，把收购价和公司前景比较再决定；如果大多数人接受，你最后可能被强制收购。'],['公司宣布 1 送 1 红股，朋友说「股票翻倍了」。','红股后每股价格大约减半，你的总值不变。真正的价值仍取决于公司盈利。']]}});
+Object.assign(EXTRA_EN,{
+rates:{deep:['OPR (overnight policy rate): Bank Negara’s Monetary Policy Committee decides it at six meetings a year. It feeds into deposit, home loan and business loan rates.','Why the US Fed matters here: high US rates → money flows to the US → the ringgit often weakens and foreigners sell emerging-market shares. In the news, “Fed hike bets” often appear with “ringgit lower” and “gold falls”.','Who gains, who is squeezed: with hikes, bank margins usually widen and FDs and money-market funds pay more; REITs, indebted companies, expensive tech stocks and long bonds suffer. Cuts roughly reverse this.','Watch the surprise, not the expectation: prices already include what markets expect. What moves them is the gap — for example a 0.5% cut when 0.25% was expected.'],
+ cases:[{t:'The Fed’s 2022–2023 hikes: the upper bound went from 0.25% to 5.50%',c:{x:['End 2021','End 2022','Jul 2023'],s:['Fed funds upper bound']},x:'The Fed hiked 11 times in just over a year. Over 2022 the long US Treasury ETF (TLT) fell about 31%, worse than many stocks: even the “safest” bonds can drop hard when rates rise.',l:'Bonds are not risk-free; interest-rate risk is their main risk.'},
+ {t:'Rates up 1%: roughly how far bond prices fall (by duration)',c:{x:['2-year','5-year','10-year','20-year'],s:['Approx. price change']},x:'Duration roughly equals “the % price change for each 1% move in rates”. The longer the bond, the more sensitive it is.',l:'For stability choose short maturities; long bonds rise more on cuts and fall more on hikes.'}],
+ drills:[['News: “BNM holds the OPR.” Your REIT falls 2% that day. Sell?','First check what was expected. If markets were betting on a cut, “no change” is worse than expected — but the REIT’s rents and payouts haven’t changed, so a long-term holder needn’t sell on one day’s reaction.'],['Your FD matures next month and a rate cut is rumoured.','Move part of it into a longer FD, or split it across several maturities (a ladder). Don’t bet it all on one guess.']]},
+fx:{deep:['Reading the quote: “USD/MYR 4.15” means 1 US dollar buys 4.15 ringgit. A bigger number = a weaker ringgit; smaller = stronger.','What moves the ringgit: US rates, oil and palm oil prices, foreign money flowing in or out, and economic data. The most common news chain is “Fed hike bets → strong dollar → weak ringgit”.','Who likes a weak ringgit: exporters (gloves, chips, palm oil) earn dollars and pay costs in ringgit, so they usually gain; importers, firms with dollar debt and people studying or travelling abroad lose.','Converting is a cost too: broker FX spreads can run from 0.1% to over 1%, once in and once out. Small, frequent conversions add up, so compare platforms’ rates.'],
+ cases:[{t:'Key moments for the ringgit (ringgit per US dollar, approx.)',c:{x:['Mid 1997','Early 1998','Early 2024','Late 2026'],s:['USD/MYR']},x:'In the Asian financial crisis the ringgit lost nearly half its value in six months, then was pegged at 3.80 (lifted in 2005). It fell to about 4.80 in early 2024; December 2026 news put it between 4.11 and 4.16.',l:'Currencies can move a lot in a short time; investing abroad adds this extra swing.'},
+ {t:'The same +10% on US shares, converted back to ringgit',c:{x:['Ringgit weaker 4.50→4.80','No change','Ringgit stronger 4.50→4.10'],s:['Return in ringgit']},x:'Ringgit return ≈ (1 + share return) × (1 + currency change) − 1. For example 1.10 × 4.80 ÷ 4.50 − 1 ≈ 17.3%.',l:'A foreign asset’s return = the asset + the currency. Watch both.'}],
+ drills:[['News: “Ringgit hits a one-year low.” A friend says move all your savings into dollars.','Currencies are hard to call short term. If you already plan to invest abroad long term, convert in stages as planned — not all at once because of one headline.'],['You invest US$200 a month in a US ETF and the ringgit is weak this month.','Carry on. Regular investing averages your conversion cost: you convert fewer dollars when the ringgit is weak and more when it is strong.']]},
+commodity:{deep:['Upstream, midstream, downstream: upstream (exploration, production) tracks oil prices most directly; midstream (transport, storage) depends more on long contracts; downstream (refining, petrol stations, chemicals) can see margins squeezed when oil rises.','Brent and WTI: the two international oil benchmarks you see most in the news. Malaysian crude prices track Brent more closely.','What drives palm oil: CPO futures (priced in ringgit), stockpiles, export data, Indonesian policy, soybean oil prices and weather such as El Niño.','Commodities run in cycles: high prices → more supply, less demand → prices fall; low prices → less supply → recovery. Chasing in when prices and headlines are hottest often means buying the top.'],
+ cases:[{t:'Brent crude’s big swings (US$ a barrel, approx.)',c:{x:['Mid 2014','Apr 2020','Mar 2022','Dec 2026'],s:['US$/barrel']},x:'Oil fell from $115 to $28 in about a year and a half; in the 2020 pandemic it briefly fell to around $20 (US WTI even went negative). Middle East tension in December 2026 took Brent back near $90.',l:'Oil and gas stocks are not “steady income stocks”; they follow a price that swings wildly.'},
+ {t:'One “oil up 20%” headline, three kinds of company (illustration)',c:{x:['Upstream oil & gas','Refining / fuel retail','Airlines'],s:['Profit change (illustration)']},x:'Upstream firms sell oil, so revenue rises directly; downstream firms buy oil first, so costs rise before prices can; airlines see fuel costs jump.',l:'Reading commodity news, ask: does this company sell the commodity, or buy it?'}],
+ drills:[['CPO hits a record and a friend says plantation stocks are a sure thing.','Check the company’s costs and output, and whether prices are already at a cyclical high. Peak prices are often when supply starts rising and prices are about to fall.'],['Oil falls 30% and your oil and gas stock falls 40%.','First check whether its debt and cash flow can survive low oil. Selling cyclicals at their gloomiest often means selling the bottom.']]},
+shock:{deep:['Three kinds of shock: policy (tariffs, taxes, controls), geopolitics (wars, sanctions) and accidents (pandemics, cyberattacks, disasters). They arrive fast and the first day’s reaction is the biggest.','Direct versus indirect: tariffs hit companies exporting to that country directly; the indirect effects are the currency, global demand and mood. Many “affected” companies are just dragged down by sentiment.','History: most shock-driven falls were recovered by the index within months to two years, but individual companies can be hurt for good. A diversified index survives more easily than a single stock.','Prepare in calm times: a full emergency fund, no oversized single positions, no borrowing to invest, and written rules for “if it falls X%, I do Y”. When the shock comes, you just follow them.'],
+ cases:[{t:'Big shocks: S&P 500 fall from peak to trough (approx.)',c:{x:['2018 trade war','2020 pandemic','2022 hikes & war'],s:['Largest fall']},x:'The late-2018 trade war took it down nearly 20%, back to the old high about 4 months after the low; the 2020 pandemic took 34% off in a month and recovered in about 5 months; 2022 fell about 25% and took around two years.',l:'Shocks differ in depth and recovery time; surviving them depends on not having to sell at the bottom.'},
+ {t:'A tariff shock: directly vs indirectly hit (illustration)',c:{x:['Exporters selling mainly to the US','Local consumer firms','A diversified index ETF'],s:['Fall in the week (illustration)']},x:'Directly hit exporters fall most; local consumer firms’ business hasn’t changed but they get dragged down by sentiment; the diversified index falls somewhere in between.',l:'In a shock, ask: has this company’s business really changed, or is it just being sold with everything else?'}],
+ drills:[['News: “US announces new tariffs on Malaysia.” You hold a chip exporter.','Check how much revenue comes from the US, which products the tariffs cover and whether the company can pass on costs. If it is really hit, adjust by your rules; if it is just sentiment, don’t panic.'],['War escalates in the Middle East, oil jumps and your portfolio is down 4% in a day.','First confirm your emergency fund is intact and you haven’t borrowed to invest. If the portfolio is diversified, follow the plan and check whether a rebalancing rule has been triggered.']]},
+earnings:{deep:['Malaysia’s rhythm: Bursa-listed companies must publish quarterly results within two months of each quarter’s end, so late February, May, August and November are the busiest results periods.','Read these lines first: revenue, net profit attributable to shareholders, the change versus the same quarter last year (YoY) and versus the last quarter (QoQ), and any one-off gains or losses.','“Beat” and “miss”: these compare results with analysts’ consensus forecast. Before reading results, know what number the market was waiting for.','Reading ratings: Buy / Outperform, Hold / Neutral, Sell / Underperform. Treat them as opinions — read the reasons and assumptions — not instructions.'],
+ cases:[{t:'Profit grew, the shares fell (illustration)',c:{x:['Expected growth','Actual growth','Share price that day'],s:['Change']},x:'The company earned more than last year but less than the market hoped, so disappointed investors sold first.',l:'The share price grades the future, not the past.'},
+ {t:'Three analysts, three target prices',c:{x:['Price now','Analyst A','Analyst B','Analyst C'],s:['RM']},x:'For the same stock, the highest and lowest targets differ by over 50%. Upside = target ÷ price − 1: A is +40%, C is actually −9%.',l:'Look at the range of targets and the reasons, not just the highest one.'}],
+ drills:[['Headline: “Company’s quarterly profit soars 300%.”','Check why. Is it a one-off such as a land sale or FX gain? Core profit without one-offs is what reflects the business.'],['A broker cuts your stock from Buy to Hold and it falls 5%.','Read the reason: is the business worse, or has the price simply reached the target? If your reason for owning it still holds, a rating change alone is no reason to sell.']]},
+theme:{deep:['The theme cycle: new technology → the few real winners soar → more and more companies take the label → valuations race past profits → a little bad news brings a big fall → a few winners survive.','Sell the shovels: in a gold rush, shovel sellers are often steadier than miners. In AI the chips, power, cooling and chip testing and packaging (Malaysia’s back-end semiconductor firms) are shovels — but the boom can push their prices too high as well.','Check three numbers: what share of revenue is this business? Are profits really growing? How much higher is the P/E than its past and its peers? A story with no numbers is speculation.','To join a theme without betting on one company, put a small slice (say 5–10% of the portfolio) into a diversified theme ETF and keep the core in broad index funds.'],
+ cases:[{t:'After the boom: peak to trough (approx.)',c:{x:['Nasdaq 2000–2002','Nvidia 2021–2022','Bitcoin 2021–2022'],s:['Largest fall']},x:'In the dot-com bust the Nasdaq fell about 78% and took about 15 years to regain its peak. Nvidia fell about 66% in 2022 before the AI surge — even great companies can drop a long way first.',l:'Even if the theme is right, buying at the peak of the hype can mean waiting years.'},
+ {t:'The same RM100 million a year in profit: what the market will pay',c:{x:['Normal P/E 15','Hot P/E 40','Bubble P/E 80'],s:['Market value (RM million)']},x:'Same profit, but the hot label lifts the value from RM1.5 billion to RM8 billion. If the mood returns to a P/E of 15, the shares must fall about 81%.',l:'A high valuation is a risk in itself: the company needn’t fail, the hype just has to cool.'}],
+ drills:[['A friend says: “AI is the future, so every AI stock will rise.”','The theme may be right, but winners are few. Instead of buying a pile of theme stocks, put a small amount into a diversified related ETF and accept big swings.'],['Your data centre stock rose 60% in a month and is now 35% of your portfolio.','Check your position rule. When one hot stock is too big a share, sell some back to your target and lock in part of the gain.']]},
+takeover:{deep:['Takeover premium = offer price ÷ price before the announcement − 1. A high premium usually helps minority shareholders, but compare it with the company’s long-term value; sometimes it only takes the price back to where it was years ago.','Mandatory offers: in Malaysia, a party that reaches more than 33% generally has to offer to buy all the other shares, and a buyer with 90% or more can compulsorily acquire the rest. The Securities Commission’s rules have the details.','Placements and rights issues: the company sells new shares to raise money, so there are more shares and earnings per share are diluted. What matters is the use: paying debt, expanding, or covering losses?','Share buybacks: the company uses cash to buy back its own shares, often read as management thinking the price is low; but buying back with borrowed money, or at the cost of investing in the business, may not be good.'],
+ cases:[{t:'Privatisation: the gap between the offer and the share price (illustration)',c:{x:['Before','Offer price','Price after'],s:['RM']},x:'After the announcement the shares trade at RM2.30, about 4.3% below the RM2.40 offer: the market’s compensation for waiting and for the risk the deal fails.',l:'The wider the gap, the more the market worries the deal will fail.'},
+ {t:'The dilution from a 10% placement',c:{x:['Before','After'],s:['Earnings per share (sen)']},x:'Net profit RM10 million on 100 million shares is 10 sen a share. After placing 10% new shares there are 110 million; if profit doesn’t grow, EPS drops to 9.1 sen.',l:'When you see a placement, ask: can the new money earn back more than the dilution?'}],
+ drills:[['Your stock gets a privatisation offer 15% above the market price but below what you paid.','Your purchase price doesn’t change what the company is worth now. Read the independent adviser’s view and compare the offer with the company’s prospects; if most holders accept, you may be compulsorily bought out anyway.'],['The company announces a 1-for-1 bonus issue and a friend says “the shares doubled”.','After a bonus issue the price per share roughly halves, so your total value is unchanged. Real value still depends on profits.']]}});
+Object.assign(MIS,{
+ rates:['在新闻里搜索「OPR」或「Fed」，找一条利率新闻，写下：市场原本预期什么？结果是什么？哪些板块会受影响？','Search the news for “OPR” or “Fed”. Note what was expected, what happened, and which sectors it could affect.',['news','stk:TLT']],
+ fx:['打开 VOO，看它过去一年的美元涨幅；再查 USD/MYR 一年前和现在的汇率，算出令吉回报。','Open VOO and note its one-year return in dollars; then check USD/MYR a year ago and now, and work out the ringgit return.',['stk:VOO','calc']],
+ commodity:['找一条油价或棕油的新闻，判断它对一家「卖」这个商品的公司和一家「买」这个商品的公司分别是好是坏。','Find an oil or palm oil story and decide whether it is good or bad for a company that sells it and one that buys it.',['news','stk:5285.KL','stk:5183.KL']],
+ shock:['打开「历史回放」，在一次真实大跌里按你的守则做决定；再写下：明天如果有关税或战争新闻，你会做什么、不做什么。','Open Crash replay and decide inside a real fall using your rules. Then write what you would and would not do if tariff or war news broke tomorrow.',['replay','rules']],
+ earnings:['在新闻里搜索「quarterly」或「季报」，找一家公司的业绩，写下营收、净利、同比变化和股价当天的反应。','Search the news for “quarterly” or results. For one company, note revenue, net profit, the YoY change and how the shares reacted.',['news','calc']],
+ theme:['挑一只 AI 或半导体股（例如 Nvidia 或 Inari），查它的市盈率和过去一年的最大跌幅，写下你最多愿意放组合的几 %。','Pick an AI or chip stock (such as Nvidia or Inari). Check its P/E and largest fall over the past year, and write the most you would put in it as a % of your portfolio.',['stk:NVDA','stk:0166.KL','calc']],
+ takeover:['在新闻里搜索「takeover」或「收购」，找一宗交易，算出收购溢价（收购价 ÷ 公告前股价 − 1）。','Search the news for “takeover”. For one deal, work out the premium (offer ÷ price before the announcement − 1).',['news','calc']]});
+Object.assign(DRILL,{
+ rates:()=>{const d=rnd(2,15),y=rnd(.25,1.5,.25),c=-d*y;return [tr('一只债券基金的久期是 '+d+' 年，利率上升 '+y+'%。价格大约变化多少 %？（跌填负数）','A bond fund has a duration of '+d+' years and rates rise '+y+'%. Roughly what % does its price change? (negative if down)'),c,'%','−'+d+' × '+y+'% = '+f2(c)+'%',.02];},
+ fx:()=>{const p=rnd(-10,25),a=rnd(4,4.8,.05),b=+(a*(1+(Math.random()<.5?-1:1)*rnd(1,8)/100)).toFixed(2),r=((1+p/100)*b/a-1)*100;return [tr('美股回报 '+p+'%，同期 USD/MYR 从 '+a.toFixed(2)+' 变成 '+b.toFixed(2)+'。你的令吉回报是多少 %？','A US stock returned '+p+'% while USD/MYR went from '+a.toFixed(2)+' to '+b.toFixed(2)+'. What is your return in ringgit, in %?'),r,'%','(1 + '+p+'%) × '+b.toFixed(2)+' ÷ '+a.toFixed(2)+' − 1 = '+f2(r)+'%',.02];},
+ theme:()=>{const a=rnd(30,90,5),b=rnd(10,25),c=-(1-b/a)*100;return [tr('一只热门股市盈率 '+a+' 倍。盈利不变，如果市场只愿意给 '+b+' 倍，股价要变化多少 %？（跌填负数）','A hot stock trades on a P/E of '+a+'. If profit is unchanged and the market will only pay '+b+'×, what % does the price change? (negative if down)'),c,'%',b+' ÷ '+a+' − 1 = '+f2(c)+'%',.02];},
+ earnings:()=>{const px=rnd(1,10,.05),tp=+(px*(1+rnd(-20,50)/100)).toFixed(2),u=(tp/px-1)*100;return [tr('股价 RM'+f2(px)+'，分析师目标价 RM'+f2(tp)+'。隐含的上涨空间是多少 %？（下跌填负数）','Price RM'+f2(px)+', analyst target RM'+f2(tp)+'. What upside does that imply, in %? (negative if below)'),u,'%',f2(tp)+' ÷ '+f2(px)+' − 1 = '+f2(u)+'%',.02];},
+ takeover:()=>{const px=rnd(.5,5,.05),o=+(px*(1+rnd(5,50)/100)).toFixed(2),pr=(o/px-1)*100;return [tr('公告前股价 RM'+f2(px)+'，收购价 RM'+f2(o)+'。收购溢价是多少 %？','The price before the announcement was RM'+f2(px)+' and the offer is RM'+f2(o)+'. What is the takeover premium, in %?'),pr,'%',f2(o)+' ÷ '+f2(px)+' − 1 = '+f2(pr)+'%',.02];}});
+DRILL.commodity=DRILL.pctchg;DRILL.shock=DRILL.correction;
+// News-based additions to existing lessons (checked Dec 2026)
+[['scam','人头户口（mule account）：骗集团会花钱「租」你的银行户口，新闻报道每月出价 RM200–RM300。出租或出借户口是刑事罪，会被起诉。','Mule accounts: scam syndicates pay to “rent” bank accounts — the news reported offers of RM200–RM300 a month. Renting or lending your account is a crime and you can be prosecuted.'],
+ ['fd','存款保障：PIDM 保障每位存款人在每家成员银行最多 RM250,000（本金加利息），伊斯兰和传统存款分开计算。但 PIDM 不赔被骗走的钱。','Deposit insurance: PIDM protects up to RM250,000 per depositor per member bank (principal plus interest), with Islamic and conventional deposits counted separately. It does not cover money lost to scams.'],
+ ['gold','黄金不付利息：利率上升、美元走强时，持有黄金的「机会成本」变高，金价常常受压。2026 年 12 月新闻多次出现「加息预期 → 金价跌到近一个月低点」。','Gold pays no interest: when rates rise and the dollar strengthens, holding gold costs more in missed interest, so prices often fall. December 2026 news repeatedly linked rate-hike bets to gold near a one-month low.'],
+ ['crypto','2026 年的提醒：新闻报道比特币在 2026 年失去近一半价值，期间还出现大规模强制平仓。加密货币的波动比股票大得多，只用亏得起的钱。','A 2026 reminder: news reported Bitcoin lost nearly half its value in 2026, with waves of forced liquidations. Crypto swings far more than shares; use only money you can afford to lose.'],
+ ['macro','把宏观拆开学：利率（OPR、Fed）、汇率（令吉）、商品（油、棕油）和突发冲击（关税、战争），是新闻里最常出现的四条线，各有一课。','Break macro into parts: interest rates (OPR, Fed), the ringgit, commodities (oil, palm oil) and shocks (tariffs, wars) are the four threads that appear most in the news, each with its own lesson.'],
+ ['ipo','新闻里的 IPO：Bursa 公布 2026 年 IPO 市值超出目标，香港 IPO 热潮则随 AI 热度降温而放缓。IPO 热的时候，定价往往偏贵。','IPOs in the news: Bursa said 2026 IPOs beat its market-value target, while Hong Kong’s IPO boom cooled as AI hype faded. When IPOs are hot, pricing tends to be rich.']
+].forEach(([id,zh,en])=>{if(EXTRA[id])EXTRA[id].deep.push(zh);if(EXTRA_EN[id])EXTRA_EN[id].deep.push(en);});
+// ===== Learn together: topic tracks that cut across units
+const LTRACKS=[
+ ['news','📰','读懂新闻','Read the news',['macro','rates','fx','commodity','shock','sentiment']],
+ ['rate','🏦','利率一条线','Follow the rate',['rates','fd','bond','reit','gold','fx']],
+ ['hot','🔥','追热点之前','Before chasing hype',['theme','chase','fomo','leek','pumpdump','position']],
+ ['fall','📉','大跌的时候','When markets fall',['correction','bullbear','volatility','shock','stuck','dca']],
+ ['value','⚖️','贵不贵','Is it expensive?',['pe','value','fundamental','statements','earnings','moat']],
+ ['corp','📢','公司公告','Announcements',['statements','earnings','takeover','dividend','ipo','tags']],
+ ['abroad','🌏','投资海外','Investing abroad',['fx','etf','fees','diversify']],
+ ['scam','🛡️','防骗','Avoiding scams',['scam','circle','pumpdump','borrow']]].map(t=>[t[0],t[1],t[2],t[3],t[4].filter(id=>byId[id])]);
+const trN=t=>tr(t[2],t[3]);
+function tracksHTML(){return '<div class="tracks"><h3>🔗 '+tr('一起学','Learn together')+'</h3><div class="trow">'+LTRACKS.map(t=>{const k=t[4].filter(id=>S.known[id]).length;
+ return '<button class="track" data-track="'+t[0]+'"><span>'+t[1]+'</span><b>'+esc(trN(t))+'</b><small>'+k+' / '+t[4].length+'</small></button>';}).join('')+'</div></div>';}
+function openTrack(key){const t=LTRACKS.find(x=>x[0]===key);if(!t)return;const id=t[4].find(x=>!S.known[x])||t[4][0];window._track=key;lastTab='intro';openCard(id);}
+function bindTracks(root){root.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>openTrack(b.dataset.track));}
+// Lesson footer: the lessons that go with this one, and live headlines on the topic
+function relHTML(id){const ts=LTRACKS.filter(t=>t[4].includes(id));const pref=ts.find(t=>t[0]===window._track)||ts[0];if(!pref)return '';
+ const ids=[...new Set([].concat(...[pref].concat(ts.filter(t=>t!==pref)).map(t=>t[4])))].filter(x=>x!==id).slice(0,8);
+ return '<div class="relbox"><h4>🔗 '+tr('一起学','Learn together')+' · '+esc(trN(pref))+'</h4><div class="relrow">'+ids.map(x=>{const v=cv(byId[x]);return '<button class="pill'+(S.known[x]?' done':'')+'" data-rel-l="'+x+'">'+byId[x][2]+' '+esc(v.t.replace(/[（(:：].*$/,'').trim())+'</button>';}).join('')+'</div></div>';}
+function newsWords(id){const t=TERMS.find(x=>x[0]===id);return t?t[1].filter(w=>/^[A-Za-z\u4e00-\u9fff][\w \u4e00-\u9fff-]*$/.test(w)&&w.length>1):[];}
+function relNews(box,id){const ws=newsWords(id);if(!ws.length||!isApp()){box.remove();return;}
+ const or=ws.slice(0,6).map(w=>/^[A-Za-z]/.test(w)?'title_en.ilike.*'+w+'*':'title_zh.ilike.*'+w+'*').join(',');
+ nGet('news_items?select=id,day,title_zh,title_en&or=('+encodeURIComponent(or)+')&order=published_at.desc&limit=3').then(rows=>{if(!rows||!rows.length){box.remove();return;}
+  box.innerHTML='<h4>📰 '+tr('最近新闻里的它','In recent news')+'</h4>'+rows.map(r=>'<button class="nrel" data-nrel="'+esc(String(r.id))+'"><small>'+esc(r.day||'')+'</small>'+esc((isEN()?r.title_en:r.title_zh)||r.title_en||'')+'</button>').join('');
+  box.querySelectorAll('[data-nrel]').forEach(b=>b.onclick=()=>{closeCard();openArticle(b.dataset.nrel);});}).catch(()=>box.remove());}
 // ===== Learn: unit cards -> lesson list (replaces the concept map view)
 function unitStats(b){const cs=inBranch(b),k=cs.filter(c=>S.known[c[0]]).length,p=cs.filter(c=>!S.known[c[0]]&&stateOf(c[0])!=='unseen').length,m=cs.filter(c=>isMarked(c[0])).length;return {n:cs.length,k,p,m};}
 function renderUnits(){const el=$('#units');if(!el)return;const tot=C.length,kn=C.filter(c=>S.known[c[0]]).length;
  el.innerHTML='<div class="uhead"><h2>📚 '+tr('课程','Lessons')+'</h2><span>'+tr('已懂 ','Understood ')+kn+' / '+tot+'</span></div><div class="ugrid">'+ORDER.map(b=>{const st=unitStats(b),pc=st.n?Math.round(st.k/st.n*100):0;
-  return '<button class="unit b-'+b+'" data-unit="'+b+'"><span class="uico">'+BR[b].ico+'</span><b>'+esc(brN(b))+'</b><small>'+esc(brW(b))+'</small><span class="ubar"><i style="width:'+pc+'%"></i></span><span class="umeta">'+st.k+' / '+st.n+(st.p?' · ◐ '+st.p:'')+(st.m?' · ⭐ '+st.m:'')+'</span></button>';}).join('')+'</div>'+practiceHub();
- el.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openUnit(b.dataset.unit));bindHub(el);
+  return '<button class="unit b-'+b+'" data-unit="'+b+'"><span class="uico">'+BR[b].ico+'</span><b>'+esc(brN(b))+'</b><small>'+esc(brW(b))+'</small><span class="ubar"><i style="width:'+pc+'%"></i></span><span class="umeta">'+st.k+' / '+st.n+(st.p?' · ◐ '+st.p:'')+(st.m?' · ⭐ '+st.m:'')+'</span></button>';}).join('')+'</div>'+tracksHTML()+practiceHub();
+ el.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openUnit(b.dataset.unit));bindHub(el);bindTracks(el);
  if(window._curUnit&&$('#unitList')&&!$('#artView').hidden)renderUnitList(window._curUnit);}
 function renderUnitList(b){const el=$('#unitList');if(!el)return;
  el.innerHTML=inBranch(b).map((c,i)=>{const st=S.known[c[0]]?'done':stateOf(c[0])==='unseen'?'new':'part';const v=cv(c);
@@ -3541,8 +3720,8 @@ function openCard(id){
     '<div class="quiz"><div class="blk"><h4>'+tr('✏️ 小测验','✏️ Quick quiz')+'</h4></div><p class="q">'+esc(q[0])+'</p><div class="opts">'+q[1].map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><p class="why" id="qWhy" aria-live="polite"></p></div>'];
   const S2=ex.deep.map((d,k)=>'<div class="deepcard">'+deepVisual(d,c,k)+'<div class="dtext"><span class="dnum">'+(k+1)+'</span>'+deepText(d)+'</div></div>');
   const S3=ex.cases.map(k=>'<div class="case"><span class="ctag '+k.tag+'">'+TAGN[k.tag]+'</span><h3>'+esc(k.t)+'</h3>'+(k.c?'<div class="cbox">'+chartSVG(k.c)+'</div>'+(k.c.src?'<p class="src">'+tr('资料：','Source: ')+esc(k.c.src)+'</p>':''):'')+'<p>'+esc(k.x)+'</p><p class="lesson">👉 '+esc(k.l)+'</p></div>');
-  const S4=ex.drills.map((d,j)=>'<div class="drillcard chat"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><div class="cscene">'+sceneEmoji(d[0]+' '+d[1],c,j)+'</div><div class="cmsg me"><span class="cav">🙋</span><p class="cbub">'+esc(d[0])+'</p></div><details class="drill chatd"><summary><span>💭 '+tr('想好了，点开看答案','Tap to see the answer')+'</span></summary><div class="cmsg coach"><span class="cav">🧑‍🏫</span><p class="cbub">'+esc(d[1])+'</p></div></details></div>');
-  const S5=misHTML(id)+drillHTML(id)+'<button class="btn primary dnext">'+tr('完成，下一课 →','Done, next lesson →')+'</button>';
+  const S4=ex.drills.map((d,j)=>'<div class="drillcard chat"><span class="k">'+tr('情境 ','Scenario ')+(j+1)+'</span><div class="cscene">'+sceneEmoji(d[0]+' '+d[1],c,j)+'</div><div class="cmsg me"><span class="cav">🙋</span><p class="cbub">'+esc(d[0])+'</p></div><details class="drill chatd"><summary><span>💭 '+tr('看答案','Show answer')+'</span></summary><div class="cmsg coach"><span class="cav">🧑‍🏫</span><p class="cbub">'+esc(d[1])+'</p></div></details></div>');
+  const S5=misHTML(id)+drillHTML(id)+relHTML(id)+'<div class="relnews"></div><button class="btn primary dnext">'+tr('下一课 →','Next lesson →')+'</button>';
   const NEXT={intro:'deep',deep:'cases',cases:'drills',drills:null};
   const deck=(k,arr)=>'<div class="slides" data-s="'+k+'">'+arr.map((h,n)=>'<section class="slide"><div class="sno">'+(n+1)+' / '+arr.length+'</div>'+h+'</section>').join('')+'</div><div class="snav"><button class="btn sprev" aria-label="'+tr('上一张','Previous')+'">←</button><div class="sdots">'+arr.map((_,n)=>'<i'+(n?'':' class="on"')+'></i>').join('')+'</div><button class="btn primary snext"></button></div>';
   const P={intro:deck('intro',S1),deep:deck('deep',S2),cases:deck('cases',S3),drills:deck('drills',S4),do:'<div class="dopanel">'+S5+'</div>'};
@@ -3555,12 +3734,12 @@ function openCard(id){
   const nearest=sl=>{let b=0,d=1e9;for(let i=0;i<sl.children.length;i++){const x=Math.abs(posOf(sl,i)-sl.scrollLeft);if(x<d){d=x;b=i;}}return b;};
   const goTo=(sl,i)=>{i=Math.max(0,Math.min(sl.children.length-1,i));sl.dataset.i=i;sl.scrollTo({left:posOf(sl,i),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});upd(sl,i);};
   const upd=(sl,force)=>{const p=sl.closest('.lpanel'),n=sl.children.length,idx=force!=null?force:nearest(sl),k=sl.dataset.s;sl.dataset.i=idx;p.querySelectorAll('.sdots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
-    const nb=p.querySelector('.snext'),pb=p.querySelector('.sprev');pb.disabled=idx===0;nb.textContent=idx<n-1?tr('下一张 →','Next →'):NEXT[k]?({deep:tr('下一步：深入 →','Next: Deeper →'),cases:tr('下一步：案例 →','Next: Cases →'),drills:tr('下一步：练习 →','Next: Practice →')}[NEXT[k]]):k==='drills'?tr('下一步：实战 →','Next: Do it →'):tr('完成，下一课 →','Done, next lesson →');nb.dataset.end=idx>=n-1?'1':'';};
+    const nb=p.querySelector('.snext'),pb=p.querySelector('.sprev');pb.disabled=idx===0;nb.textContent=idx<n-1?tr('下一张 →','Next →'):NEXT[k]?({deep:tr('深入 →','Deeper →'),cases:tr('案例 →','Cases →'),drills:tr('练习 →','Practice →')}[NEXT[k]]):k==='drills'?tr('实战 →','Do it →'):tr('下一课 →','Next lesson →');nb.dataset.end=idx>=n-1?'1':'';};
   $('#dBody').querySelectorAll('.ltab').forEach(b=>b.onclick=()=>showT(b.dataset.t));
   $('#dBody').querySelectorAll('.slides').forEach(sl=>{let h;sl.addEventListener('scroll',()=>{clearTimeout(h);h=setTimeout(()=>upd(sl),90);},{passive:true});const p=sl.closest('.lpanel');
     p.querySelector('.sprev').onclick=()=>goTo(sl,(+sl.dataset.i||0)-1);
     p.querySelector('.snext').onclick=e=>{if(e.currentTarget.dataset.end){markViewed(id,sl.dataset.s);const nx=NEXT[sl.dataset.s];if(nx){showT(nx);$('#dBody').scrollTop=0;}else{if(!S.known[id]){S.known[id]=true;srsLearn(id);save();updateProgress();setKnowBtn();celebrate(tr('学完一课！','Lesson complete!'));}showT('do');$('#dBody').scrollTop=0;}}else goTo(sl,(+sl.dataset.i||0)+1);};});
-  bindMission($('#dBody'),id);const dn=$('#dBody').querySelector('.dnext');if(dn)dn.onclick=()=>{markViewed(id,'do');lastTab='intro';step(1);};
+  bindMission($('#dBody'),id);$('#dBody').querySelectorAll('[data-rel-l]').forEach(b=>b.onclick=()=>{lastTab='intro';openCard(b.dataset.relL);$('#dBody').scrollTop=0;});{const rn=$('#dBody').querySelector('.relnews');if(rn)relNews(rn,id);}const dn=$('#dBody').querySelector('.dnext');if(dn)dn.onclick=()=>{markViewed(id,'do');lastTab='intro';step(1);};
   showT(lastTab);
   $('#dBody').querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
     const k=+btn.dataset.k, ok=k===q[2];
@@ -3756,7 +3935,7 @@ try{const q=new URLSearchParams(location.search).get('stk');if(q){history.replac
 </script>
 
 <script>
-window.APP_V='ig-v17';
+window.APP_V='ig-v18';
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
